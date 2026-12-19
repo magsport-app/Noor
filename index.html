@@ -27,7 +27,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg-3)}
 body{
-  margin:0;padding:0 0 calc(78px + env(safe-area-inset-bottom));
+  margin:0;padding:0 0 calc(26px + env(safe-area-inset-bottom));
   color:var(--text);font-family:var(--kufi);font-size:15px;line-height:1.6;
   -webkit-font-smoothing:antialiased;min-height:100dvh;overflow-x:hidden;
   background:
@@ -43,7 +43,7 @@ body::before{
   mask-image:radial-gradient(120% 70% at 50% 20%,#000 30%,transparent 78%);
   -webkit-mask-image:radial-gradient(120% 70% at 50% 20%,#000 30%,transparent 78%);
 }
-main,.top,.tabbar{position:relative;z-index:1}
+main,.top{position:relative;z-index:1}
 button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,p{margin:0}
@@ -56,19 +56,21 @@ h1,h2,h3,p{margin:0}
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   padding:calc(12px + env(safe-area-inset-top)) 0 14px;
 }
-.top .wrap{display:flex;align-items:center;gap:12px}
-.brand{display:flex;align-items:center;gap:11px;min-width:0}
-.brand .mark{width:40px;height:40px;flex:0 0 auto;filter:drop-shadow(0 3px 10px rgba(217,185,106,.3))}
-.brand b{display:block;font-size:22px;color:var(--gold-2);line-height:1.15;letter-spacing:.5px}
-.brand span{display:block;font-size:12px;color:var(--gold);opacity:.82;line-height:1.5;margin-top:1px}
-.icon-btn{
-  margin-inline-start:auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
-  background:radial-gradient(circle at 50% 30%,rgba(217,185,106,.14),rgba(217,185,106,.03));
+.top .wrap{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;gap:8px}
+.brand{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0}
+.brand .mark{width:34px;height:34px;flex:0 0 auto;filter:drop-shadow(0 3px 10px rgba(217,185,106,.3))}
+.brand b{display:block;font-size:21px;color:var(--gold-2);line-height:1.15;letter-spacing:.5px;white-space:nowrap}
+.brand span{display:block;font-size:11.5px;color:var(--gold);opacity:.82;line-height:1.45;margin-top:1px;white-space:nowrap}
+.top-orn{display:grid;place-items:center;color:var(--gold);opacity:.45}
+.top-orn svg{width:19px;height:19px}
+.menu-btn{
+  width:46px;height:46px;border-radius:15px;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 28%,rgba(217,185,106,.15),rgba(217,185,106,.03));
   border:1.5px solid var(--line);color:var(--gold-2);
   box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);
 }
-.icon-btn:active{transform:scale(.95)}
-.icon-btn svg{width:21px;height:21px}
+.menu-btn:active{transform:scale(.95)}
+.menu-btn svg{width:20px;height:20px}
 
 /* ---------- views ---------- */
 .view{display:none;padding-top:8px;animation:fade .3s ease}
@@ -260,19 +262,44 @@ h1,h2,h3,p{margin:0}
   font-family:var(--kufi);font-size:.52em;line-height:1;vertical-align:middle;font-variant-numeric:tabular-nums;
 }
 
-/* ---------- tabbar ---------- */
-.tabbar{
-  position:fixed;bottom:0;inset-inline:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);
-  background:linear-gradient(180deg,rgba(9,30,23,.96),rgba(7,22,17,.99));
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border-top:1px solid var(--line-soft);padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+/* ---------- drawer ---------- */
+.drawer{position:fixed;inset:0;z-index:45;display:none}
+.drawer.open{display:block}
+.d-scrim{position:absolute;inset:0;background:rgba(3,12,9,.62);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);animation:fade .22s ease}
+.d-panel{
+  position:absolute;top:0;bottom:0;inset-inline-start:0;width:min(84vw,320px);
+  display:flex;flex-direction:column;overflow-y:auto;
+  background:radial-gradient(120% 40% at 78% -8%,rgba(217,185,106,.11),rgba(217,185,106,0) 62%),
+             linear-gradient(180deg,#123a2e,#0a2018 62%,#081c15);
+  border-inline-end:1.5px solid var(--line);
+  box-shadow:0 0 70px rgba(0,0,0,.66);
+  padding:calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));
+  animation:slidein .32s cubic-bezier(.2,.9,.3,1);
 }
-.tab{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 4px 4px;border-radius:14px;color:var(--muted-2);font-size:11px;font-weight:600;position:relative}
-.tab svg{width:27px;height:27px;color:var(--muted);opacity:.88}
-.tab.on{color:var(--gold-2)}
-.tab.on svg{color:var(--gold-2);opacity:1;filter:drop-shadow(0 2px 8px rgba(217,185,106,.35))}
-.tab.on::before{content:"";position:absolute;top:-9px;width:38px;height:3px;border-radius:9px;background:linear-gradient(90deg,transparent,var(--gold),transparent);box-shadow:0 0 10px rgba(217,185,106,.5)}
-.tab:active{background:rgba(217,185,106,.05)}
+@keyframes slidein{from{transform:translateX(100%)}to{transform:none}}
+.d-head{display:flex;align-items:center;gap:10px;padding:2px 4px 12px}
+.d-head .mark{width:36px;height:36px;flex:0 0 auto;filter:drop-shadow(0 3px 10px rgba(217,185,106,.3))}
+.d-head b{display:block;font-size:20px;color:var(--gold-2);line-height:1.2;letter-spacing:.5px}
+.d-head span{display:block;font-size:11.5px;color:var(--gold);opacity:.82;line-height:1.4;margin-top:1px}
+.d-rule{position:relative;display:grid;place-items:center;height:12px;margin:0 2px 12px}
+.d-rule::before{content:"";position:absolute;inset-inline:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,var(--line-soft),transparent)}
+.d-rule::after{content:"";width:6px;height:6px;transform:rotate(45deg);background:var(--gold);opacity:.8;box-shadow:0 0 9px rgba(217,185,106,.5)}
+.d-list{display:flex;flex-direction:column;gap:6px}
+.d-item{
+  display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:15px;
+  border:1px solid transparent;background:none;color:var(--muted);
+  font-family:inherit;font-size:15px;font-weight:600;text-align:start;position:relative;
+  transition:background .18s,border-color .18s,color .18s;
+}
+.d-item svg{width:23px;height:23px;flex:0 0 auto;color:var(--muted-2);transition:color .18s}
+.d-item span{flex:1}
+.d-item:active{background:rgba(217,185,106,.06)}
+.d-item.on{color:var(--gold-2);border-color:var(--line-soft);background:linear-gradient(90deg,rgba(217,185,106,.16),rgba(217,185,106,.03))}
+.d-item.on svg{color:var(--gold-2);filter:drop-shadow(0 2px 7px rgba(217,185,106,.35))}
+.d-item.on::before{content:"";position:absolute;inset-inline-start:0;top:9px;bottom:9px;width:3px;border-radius:3px 0 0 3px;background:linear-gradient(180deg,var(--gold-2),var(--gold-3));box-shadow:0 0 10px rgba(217,185,106,.5)}
+.d-item.on::after{content:"";width:5px;height:5px;transform:rotate(45deg);background:var(--gold);opacity:.85;margin-inline-end:2px}
+.d-sep{height:1px;background:linear-gradient(90deg,transparent,var(--line-faint),transparent);margin:14px 6px}
+.d-foot{margin-top:auto;padding:16px 6px 2px;font-size:11px;line-height:1.65;color:var(--muted-2);text-align:center}
 
 /* ---------- sheet ---------- */
 .sheet{position:fixed;inset:0;z-index:40;display:none}
@@ -303,7 +330,7 @@ hr.sep{border:0;height:1px;background:var(--line-faint);margin:16px 0}
 
 /* ---------- toast ---------- */
 .toast{
-  position:fixed;bottom:calc(90px + env(safe-area-inset-bottom));inset-inline:16px;z-index:50;max-width:500px;margin:0 auto;
+  position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));inset-inline:16px;z-index:50;max-width:500px;margin:0 auto;
   display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:16px;
   background:linear-gradient(180deg,#17422f,#0d2a20);border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.55);
   font-size:13.5px;color:var(--text);opacity:0;transform:translateY(14px);pointer-events:none;transition:.3s;
@@ -313,11 +340,46 @@ hr.sep{border:0;height:1px;background:var(--line-faint);margin:16px 0}
 .empty{padding:28px 18px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.9}
 @media (min-width:600px){.hero-time{font-size:70px}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
-</style>
-</head>
+
+/* ---------- عالج نفسك بالقرآن ---------- */
+.empty-heal{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:28px 20px 24px}
+.empty-heal .eh-orn{
+  width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin-bottom:4px;
+  border:1.5px solid var(--line-soft);color:var(--gold-2);
+  background:radial-gradient(circle at 50% 28%,rgba(217,185,106,.16),rgba(217,185,106,.02));
+  box-shadow:0 8px 22px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.05);
+}
+.empty-heal .eh-orn svg{width:27px;height:27px}
+.empty-heal b{font-size:17px;color:var(--gold-2);letter-spacing:.2px}
+.empty-heal p{font-size:13.5px;line-height:1.95;color:var(--muted);max-width:36ch}
+.empty-heal .eh-note{
+  margin-top:6px;font-size:11.5px;line-height:1.7;color:var(--gold);opacity:.72;
+  padding-top:10px;border-top:1px solid var(--line-faint);width:100%;
+}
+.heal-h{
+  font-size:17px;font-weight:700;color:var(--gold-2);line-height:1.6;
+  position:relative;padding-inline-start:17px;margin-bottom:7px;
+}
+.heal-h::before{
+  content:"";position:absolute;inset-inline-start:1px;top:.62em;width:7px;height:7px;
+  transform:rotate(45deg);background:var(--gold);opacity:.85;box-shadow:0 0 8px rgba(217,185,106,.45);
+}
+.heal-p{font-size:14.5px;line-height:1.95;color:var(--text);opacity:.93}
+.vblock{
+  margin-top:13px;padding:13px 14px;border-radius:15px;
+  border:1px solid var(--line-faint);background:rgba(217,185,106,.05);
+}
+.vtxt{font-family:var(--naskh);font-size:19px;line-height:2.05;color:var(--gold-2);text-align:center}
+.vref{margin-top:7px;font-size:11.5px;color:var(--muted-2);text-align:center;letter-spacing:.2px}
+</style></head>
 <body>
 <header class="top">
   <div class="wrap">
+    <button class="menu-btn" id="btnMenu" aria-label="الأقسام" aria-expanded="false" aria-controls="drawer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <path d="M3.6 7.2h16.8M3.6 12h16.8M3.6 16.8h16.8"/>
+      </svg>
+    </button>
     <div class="brand">
       <svg class="mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <defs>
@@ -335,11 +397,12 @@ hr.sep{border:0;height:1px;background:var(--line-faint);margin:16px 0}
         <span id="hijri">—</span>
       </div>
     </div>
-    <button class="icon-btn" id="btnSettings" aria-label="الإعدادات">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-        <circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>
+    <span class="top-orn" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M12 2.6l3.9 9.4-3.9 9.4-3.9-9.4z"/>
+        <circle cx="12" cy="12" r="1.35" fill="currentColor" stroke="none"/>
       </svg>
-    </button>
+    </span>
   </div>
 </header>
 
@@ -390,6 +453,15 @@ hr.sep{border:0;height:1px;background:var(--line-faint);margin:16px 0}
     </div>
   </section>
 
+  <section class="view" id="view-heal">
+    <div class="wrap">
+      <div class="sec-title"><span>عالج نفسك بالقرآن</span><i></i></div>
+      <div id="healList"></div>
+      <div class="sec-title"><span>المصدر</span><i></i></div>
+      <div class="card" style="padding:16px 18px"><p class="src" id="healSrc"></p></div>
+    </div>
+  </section>
+
   <section class="view" id="view-quran">
     <div class="wrap">
       <div class="search">
@@ -417,42 +489,38 @@ hr.sep{border:0;height:1px;background:var(--line-faint);margin:16px 0}
   <div class="reader-body" id="readerBody"></div>
 </div>
 
-<nav class="tabbar" id="tabbar">
-  <button class="tab on" data-tab="prayer">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 3.4c2.5 1.9 3.8 3.5 3.8 5.2H8.2c0-1.7 1.3-3.3 3.8-5.2z"/>
-      <path d="M7.4 8.6h9.2v9.3H7.4z"/><path d="M4 21.2V10.4M20 21.2V10.4"/>
-      <path d="M2.6 21.2h18.8"/><path d="M12 13.6v4.3"/>
-      <circle cx="4" cy="8.6" r="1.3"/><circle cx="20" cy="8.6" r="1.3"/>
-    </svg>
-    <span>الصلاة</span>
-  </button>
-  <button class="tab" data-tab="qibla">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
-      <path d="M12 1.9l2.7 1.5h3.1v3.1l1.5 2.7-1.5 2.7v3.1h-3.1L12 16.5l-2.7-1.5H6.2v-3.1L4.7 9.2l1.5-2.7V3.4h3.1z" opacity=".5"/>
-      <path d="M12 6.6l4.6 2.1v6.1L12 16.9l-4.6-2.1V8.7z"/>
-      <path d="M7.4 8.7L12 10.8l4.6-2.1"/><path d="M12 10.8v6.1"/>
-    </svg>
-    <span>القبلة</span>
-  </button>
-  <button class="tab" data-tab="adhkar">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 20.6c-2.4-1.6-6.7-4.8-6.7-8.5A3.8 3.8 0 0 1 12 9.5a3.8 3.8 0 0 1 6.7 2.6c0 3.7-4.3 6.9-6.7 8.5z"/>
-      <path d="M12 3.2c2 0 3.7 1.3 4.2 3.1M7.8 6.3c.5-1.8 2.2-3.1 4.2-3.1" opacity=".6"/>
-      <path d="M6.5 20.9h11" opacity=".5"/>
-    </svg>
-    <span>الأذكار</span>
-  </button>
-  <button class="tab" data-tab="quran">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 6.6C9.9 4.9 6.7 4.4 3.6 5v13.2c3.1-.6 6.3-.1 8.4 1.6 2.1-1.7 5.3-2.2 8.4-1.6V5c-3.1-.6-6.3-.1-8.4 1.6z"/>
-      <path d="M12 6.6v13.2"/>
-      <path d="M6.4 8.6c1.3-.1 2.6.1 3.8.6M6.4 11.8c1.3-.1 2.6.1 3.8.6" opacity=".7"/>
-      <path d="M17.6 8.6c-1.3-.1-2.6.1-3.8.6M17.6 11.8c-1.3-.1-2.6.1-3.8.6" opacity=".7"/>
-    </svg>
-    <span>القرآن</span>
-  </button>
-</nav>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="d-scrim" data-dclose></div>
+  <div class="d-panel" role="dialog" aria-modal="true" aria-label="الأقسام">
+    <div class="d-head">
+      <svg class="mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="mg2" x1="10" y1="8" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#fbf1cf"/><stop offset=".45" stop-color="#e2c47c"/><stop offset="1" stop-color="#a9843a"/>
+          </linearGradient>
+          <mask id="mc2"><rect width="64" height="64" fill="#fff"/><circle cx="44" cy="26" r="20.5" fill="#000"/></mask>
+        </defs>
+        <circle cx="30" cy="34" r="24" fill="url(#mg2)" mask="url(#mc2)"/>
+        <path d="M48 11l1.9 4.8 5 .4-3.9 3.3 1.2 4.9-4.2-2.6-4.2 2.6 1.2-4.9-3.9-3.3 5-.4z" fill="#f3e3b0"/>
+      </svg>
+      <div>
+        <b>نور</b>
+        <span id="dHijri">—</span>
+      </div>
+    </div>
+    <div class="d-rule"></div>
+    <nav class="d-list" id="navList"></nav>
+    <div class="d-sep"></div>
+    <button class="d-item" id="btnSettings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3.2"/>
+        <path d="M12 2.6l1.7 2.5 2.9-.6.7 2.9 2.6 1.5-1.3 2.7 1.3 2.7-2.6 1.5-.7 2.9-2.9-.6L12 21.4l-1.7-2.5-2.9.6-.7-2.9-2.6-1.5 1.3-2.7-1.3-2.7 2.6-1.5.7-2.9 2.9.6z"/>
+      </svg>
+      <span>الإعدادات</span>
+    </button>
+    <div class="d-foot">نور — مواقيت وأذكار ومصحف<br>يعمل بدون إنترنت</div>
+  </div>
+</aside>
 
 <div class="sheet" id="sheet">
   <div class="scrim" data-close></div>
@@ -1072,23 +1140,131 @@ function checkReminder() {
     chime();
   }
 }
+/* ---------- عالج نفسك بالقرآن ---------- */
+/* المحتوى هنا بيتكتب بمعرفة صاحب التطبيق، وبيتضاف كعناصر في المصفوفة دي:
+     HEAL = [
+       { h: 'العنوان', t: 'الكلام', v: [[2,255],[3,26,27]] }
+     ]
+   h = العنوان، t = النص، v = الآيات بترتيب [السورة, من آية, لآية اختياري].
+   نص الآية ما بيتكتبش هنا أبدًا — بيتقرأ من QURAN (نص تنزيل العثماني المثبت في التطبيق). */
+var HEAL = [];
+
+function healOrn() {
+  return '<span class="eh-orn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M12 7.2C10.2 5.8 7.5 5.4 5 5.9v11c2.5-.5 5.2-.1 7 1.3 1.8-1.4 4.5-1.8 7-1.3v-11c-2.5-.5-5.2-.1-7 1.3z"/>' +
+    '<path d="M12 7.2v11"/>' +
+    '<path d="M17.6 2.2l.8 1.9 2 .2-1.5 1.4.4 2-1.7-1-1.7 1 .4-2-1.5-1.4 2-.2z" stroke-width="1.1"/>' +
+    '</svg></span>';
+}
+
+function verseBlock(ref) {
+  var s = ref[0], from = ref[1], to = ref[2] || ref[1];
+  var surah = QURAN[s - 1];
+  if (!surah || !from) return '';
+  var parts = [], a;
+  for (a = from; a <= to; a++) if (surah[2][a - 1]) parts.push(surah[2][a - 1]);
+  if (!parts.length) return '';
+  var ref_txt = from === to
+    ? 'الآية ' + arNum(from)
+    : 'الآيات ' + arNum(from) + '–' + arNum(to);
+  return '<div class="vblock">' +
+    '<div class="vtxt">﴿ ' + parts.join(' ﴾ ﴿ ') + ' ﴾</div>' +
+    '<div class="vref">سورة ' + esc(surah[0]) + ' — ' + ref_txt + '</div>' +
+  '</div>';
+}
+
+function renderHeal() {
+  var out = '';
+  if (!HEAL.length) {
+    out = '<div class="card empty-heal">' + healOrn() +
+      '<b>المحتوى لسه بيتكتب</b>' +
+      '<p>القسم ده هيتجمع فيه الكلام عن علاج النفس بالقرآن، حالة حالة: العنوان، والكلام، والآيات.</p>' +
+      '<p>أول ما المحتوى يوصل هينزل هنا على طول — بنفس تنسيق بطاقات الأذكار.</p>' +
+      '<span class="eh-note">الآيات بتتقرأ من نص المصحف اللي جوه التطبيق، مش مكتوبة بإيد.</span>' +
+    '</div>';
+  } else {
+    HEAL.forEach(function (it) {
+      var vs = '';
+      (it.v || []).forEach(function (r) { vs += verseBlock(r); });
+      out += '<div class="card heal">' +
+        (it.h ? '<div class="heal-h">' + esc(it.h) + '</div>' : '') +
+        (it.t ? '<p class="heal-p">' + esc(it.t) + '</p>' : '') +
+        vs +
+      '</div>';
+    });
+  }
+  el('healList').innerHTML = out;
+  el('healSrc').innerHTML = 'الكلام من محتوى صاحب التطبيق. الآيات منقولة من <b>نص المصحف المُثبت في التطبيق</b> — ' +
+    'الرسم العثماني، رواية حفص عن عاصم، من مشروع تنزيل (tanzil.net) — وبتتعرض من نفس النص، من غير إعادة كتابة.';
+}
+
+/* ---------- sections ---------- */
+/* To add a section: add one entry here, add its <section class="view" id="view-<id>"> in the
+   markup, and give it a render function called from go(). Nothing else changes. */
+var SECTIONS = [
+  {
+    id: 'prayer', label: 'الصلاة',
+    icon: '<path d="M12 3.4c2.5 1.9 3.8 3.5 3.8 5.2H8.2c0-1.7 1.3-3.3 3.8-5.2z"/><path d="M7.4 8.6h9.2v9.3H7.4z"/><path d="M4 21.2V10.4M20 21.2V10.4"/><path d="M2.6 21.2h18.8"/><path d="M12 13.6v4.3"/><circle cx="4" cy="8.6" r="1.3"/><circle cx="20" cy="8.6" r="1.3"/>'
+  },
+  {
+    id: 'qibla', label: 'القبلة',
+    icon: '<path d="M12 1.9l2.7 1.5h3.1v3.1l1.5 2.7-1.5 2.7v3.1h-3.1L12 16.5l-2.7-1.5H6.2v-3.1L4.7 9.2l1.5-2.7V3.4h3.1z" opacity=".5"/><path d="M12 6.6l4.6 2.1v6.1L12 16.9l-4.6-2.1V8.7z"/><path d="M7.4 8.7L12 10.8l4.6-2.1"/><path d="M12 10.8v6.1"/>'
+  },
+  {
+    id: 'adhkar', label: 'الأذكار',
+    icon: '<path d="M12 20.6c-2.4-1.6-6.7-4.8-6.7-8.5A3.8 3.8 0 0 1 12 9.5a3.8 3.8 0 0 1 6.7 2.6c0 3.7-4.3 6.9-6.7 8.5z"/><path d="M12 3.2c2 0 3.7 1.3 4.2 3.1M7.8 6.3c.5-1.8 2.2-3.1 4.2-3.1" opacity=".6"/><path d="M6.5 20.9h11" opacity=".5"/>'
+  },
+  {
+    id: 'heal', label: 'عالج نفسك بالقرآن',
+    icon: '<path d="M12 7.2C10.2 5.8 7.5 5.4 5 5.9v11c2.5-.5 5.2-.1 7 1.3 1.8-1.4 4.5-1.8 7-1.3v-11c-2.5-.5-5.2-.1-7 1.3z"/><path d="M12 7.2v11"/><path d="M17.4 2.6l.7 1.7 1.8.2-1.4 1.2.4 1.8-1.5-.9-1.5.9.4-1.8-1.4-1.2 1.8-.2z" stroke-width="1.1"/>'
+  },
+  {
+    id: 'quran', label: 'القرآن',
+    icon: '<path d="M12 6.6C9.9 4.9 6.7 4.4 3.6 5v13.2c3.1-.6 6.3-.1 8.4 1.6 2.1-1.7 5.3-2.2 8.4-1.6V5c-3.1-.6-6.3-.1-8.4 1.6z"/><path d="M12 6.6v13.2"/><path d="M6.4 8.6c1.3-.1 2.6.1 3.8.6M6.4 11.8c1.3-.1 2.6.1 3.8.6" opacity=".7"/><path d="M17.6 8.6c-1.3-.1-2.6.1-3.8.6M17.6 11.8c-1.3-.1-2.6.1-3.8.6" opacity=".7"/>'
+  }
+];
+var TABS = SECTIONS.map(function (s) { return s.id; });
+
+function buildNav() {
+  el('navList').innerHTML = SECTIONS.map(function (s) {
+    return '<button class="d-item" data-tab="' + s.id + '">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + s.icon + '</svg>' +
+      '<span>' + s.label + '</span></button>';
+  }).join('');
+  el('navList').querySelectorAll('.d-item').forEach(function (b) {
+    b.onclick = function () { go(b.dataset.tab); closeDrawer(); };
+  });
+}
+
+function openDrawer() {
+  el('drawer').classList.add('open');
+  el('drawer').setAttribute('aria-hidden', 'false');
+  el('btnMenu').setAttribute('aria-expanded', 'true');
+  var h = el('dHijri');
+  if (h) h.textContent = hijri(new Date());
+}
+function closeDrawer() {
+  el('drawer').classList.remove('open');
+  el('drawer').setAttribute('aria-hidden', 'true');
+  el('btnMenu').setAttribute('aria-expanded', 'false');
+}
 
 /* ---------- routing ---------- */
-var TABS = ['prayer', 'qibla', 'adhkar', 'quran'];
 function go(tab) {
   if (TABS.indexOf(tab) < 0) tab = 'prayer';
   TABS.forEach(function (t) {
     el('view-' + t).classList.toggle('active', t === tab);
-    var b = document.querySelector('.tab[data-tab="' + t + '"]');
+    var b = el('navList') && el('navList').querySelector('.d-item[data-tab="' + t + '"]');
     if (b) b.classList.toggle('on', t === tab);
   });
   if (location.hash !== '#/' + tab) history.replaceState(null, '', '#/' + tab);
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   if (tab === 'qibla') renderQibla();
   if (tab === 'adhkar') renderAdhkar();
+  if (tab === 'heal') renderHeal();
 }
 function renderAll() {
-  renderHero(); renderTimes(); renderQibla(); renderAdhkar(); renderSurahs();
+  renderHero(); renderTimes(); renderQibla(); renderAdhkar(); renderSurahs(); renderHeal();
   el('hijri').textContent = hijri(new Date());
 }
 
@@ -1142,10 +1318,13 @@ function boot() {
   renderAll();
   lastKey = (nowSchedule().next || {}).k || '';
 
-  document.querySelectorAll('.tab').forEach(function (b) {
-    b.onclick = function () { go(b.dataset.tab); };
+  buildNav();
+  el('btnMenu').onclick = openDrawer;
+  el('drawer').querySelectorAll('[data-dclose]').forEach(function (x) { x.onclick = closeDrawer; });
+  el('btnSettings').onclick = function () { closeDrawer(); openSheet(); };
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeDrawer(); closeSheet(); }
   });
-  el('btnSettings').onclick = openSheet;
   el('sheet').querySelectorAll('[data-close]').forEach(function (x) { x.onclick = closeSheet; });
   el('btnGeo').onclick = useGeo;
   el('btnNotify').onclick = askNotify;
