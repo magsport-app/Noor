@@ -365,12 +365,47 @@ hr.sep{border:0;height:1px;background:var(--line-faint);margin:16px 0}
   transform:rotate(45deg);background:var(--gold);opacity:.85;box-shadow:0 0 8px rgba(217,185,106,.45);
 }
 .heal-p{font-size:14.5px;line-height:1.95;color:var(--text);opacity:.93}
-.vblock{
-  margin-top:13px;padding:13px 14px;border-radius:15px;
-  border:1px solid var(--line-faint);background:rgba(217,185,106,.05);
+.heal{position:relative;padding:20px 18px 16px;margin-bottom:12px;border-radius:20px;border:1px solid var(--line-soft)}
+.heal::before{content:"";position:absolute;inset:6px;border:1px solid var(--line-faint);border-radius:15px;pointer-events:none}
+.heal>*{position:relative}
+.heal-intro{
+  font-size:13.5px;line-height:1.9;color:var(--muted);
+  padding:0 2px 14px;margin-bottom:2px;
 }
+.vblock{margin-top:14px;padding-top:13px;border-top:1px solid var(--line-faint)}
 .vtxt{font-family:var(--naskh);font-size:19px;line-height:2.05;color:var(--gold-2);text-align:center}
 .vref{margin-top:7px;font-size:11.5px;color:var(--muted-2);text-align:center;letter-spacing:.2px}
+
+/* ---------- أبواب القسم ---------- */
+.cat{
+  display:flex;align-items:center;gap:13px;width:100%;text-align:start;
+  padding:16px 15px;margin-bottom:11px;border-radius:20px;position:relative;
+  border:1px solid var(--line-soft);color:var(--text);
+  background:linear-gradient(180deg,rgba(27,64,50,.85),rgba(18,47,37,.85));
+  box-shadow:0 12px 26px rgba(0,0,0,.3);
+  transition:border-color .18s,transform .12s;
+}
+.cat::before{content:"";position:absolute;inset:6px;border:1px solid var(--line-faint);border-radius:15px;pointer-events:none}
+.cat:active{transform:scale(.988);border-color:var(--line)}
+.cat .c-ico{
+  width:44px;height:44px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+  border:1.5px solid var(--line-soft);color:var(--gold-2);
+  background:radial-gradient(circle at 50% 28%,rgba(217,185,106,.16),rgba(217,185,106,.02));
+}
+.cat .c-ico svg{width:22px;height:22px}
+.cat .c-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.cat .c-txt b{font-size:16.5px;color:var(--gold-2);line-height:1.45;font-weight:700}
+.cat .c-txt small{font-size:11.5px;color:var(--muted-2)}
+.cat .c-arrow{width:18px;height:18px;flex:0 0 auto;color:var(--gold);opacity:.75}
+.back-row{
+  display:inline-flex;align-items:center;gap:7px;padding:8px 14px 8px 11px;margin-bottom:14px;
+  border-radius:99px;border:1px solid var(--line-soft);color:var(--gold-2);
+  background:rgba(217,185,106,.07);font-size:12.5px;font-weight:600;
+}
+.back-row svg{width:15px;height:15px}
+.cat-head{margin:0 2px 14px;display:flex;flex-direction:column;gap:3px}
+.cat-head b{font-size:19px;color:var(--gold-2);line-height:1.4}
+.cat-head small{font-size:11.5px;color:var(--muted-2)}
 </style></head>
 <body>
 <header class="top">
@@ -1141,13 +1176,18 @@ function checkReminder() {
   }
 }
 /* ---------- عالج نفسك بالقرآن ---------- */
-/* المحتوى هنا بيتكتب بمعرفة صاحب التطبيق، وبيتضاف كعناصر في المصفوفة دي:
-     HEAL = [
-       { h: 'العنوان', t: 'الكلام', v: [[2,255],[3,26,27]] }
-     ]
-   h = العنوان، t = النص، v = الآيات بترتيب [السورة, من آية, لآية اختياري].
+/* بنية القسم: قائمة أبواب (HEAL_CATS)، كل باب فيه بطاقات.
+   إضافة باب = عنصر واحد في المصفوفة دي، مش إعادة بناء.
+   كل بطاقة: { h: 'اسم السورة', t: 'نص (اختياري)', v: [[السورة, من آية, لآية اختياري], ...] }
    نص الآية ما بيتكتبش هنا أبدًا — بيتقرأ من QURAN (نص تنزيل العثماني المثبت في التطبيق). */
-var HEAL = [];
+var HEAL_CATS = [
+  {
+    id: 'nafs',
+    title: 'علاج الأمراض النفسية',
+    items: []
+  }
+];
+var healCat = '';
 
 function healOrn() {
   return '<span class="eh-orn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">' +
@@ -1164,38 +1204,79 @@ function verseBlock(ref) {
   var parts = [], a;
   for (a = from; a <= to; a++) if (surah[2][a - 1]) parts.push(surah[2][a - 1]);
   if (!parts.length) return '';
-  var ref_txt = from === to
-    ? 'الآية ' + arNum(from)
-    : 'الآيات ' + arNum(from) + '–' + arNum(to);
+  var ref_txt = from === to ? 'الآية ' + arNum(from) : 'الآيات ' + arNum(from) + '–' + arNum(to);
   return '<div class="vblock">' +
     '<div class="vtxt">﴿ ' + parts.join(' ﴾ ﴿ ') + ' ﴾</div>' +
     '<div class="vref">سورة ' + esc(surah[0]) + ' — ' + ref_txt + '</div>' +
   '</div>';
 }
 
+function catStats(cat) {
+  if (!cat.items.length) return 'الآيات لسه ماوصلتش';
+  var ay = 0;
+  cat.items.forEach(function (it) {
+    (it.v || []).forEach(function (r) { ay += ((r[2] || r[1]) - r[1] + 1); });
+  });
+  return cat.items.length + ' بطاقات · ' + ay + ' آية';
+}
+
 function renderHeal() {
-  var out = '';
-  if (!HEAL.length) {
-    out = '<div class="card empty-heal">' + healOrn() +
+  if (healCat) { renderHealCat(healCat); return; }
+  var out = '<p class="heal-intro">آيات من القرآن الكريم، مقسّمة أبواب. النص بنص المصحف اللي جوه التطبيق، من غير زيادة.</p>';
+  if (!HEAL_CATS.length) {
+    out += '<div class="card empty-heal">' + healOrn() +
       '<b>المحتوى لسه بيتكتب</b>' +
-      '<p>القسم ده هيتجمع فيه الكلام عن علاج النفس بالقرآن، حالة حالة: العنوان، والكلام، والآيات.</p>' +
-      '<p>أول ما المحتوى يوصل هينزل هنا على طول — بنفس تنسيق بطاقات الأذكار.</p>' +
+      '<p>القسم ده هيتجمع فيه الكلام عن علاج النفس بالقرآن، باب باب.</p>' +
       '<span class="eh-note">الآيات بتتقرأ من نص المصحف اللي جوه التطبيق، مش مكتوبة بإيد.</span>' +
     '</div>';
   } else {
-    HEAL.forEach(function (it) {
-      var vs = '';
-      (it.v || []).forEach(function (r) { vs += verseBlock(r); });
-      out += '<div class="card heal">' +
-        (it.h ? '<div class="heal-h">' + esc(it.h) + '</div>' : '') +
-        (it.t ? '<p class="heal-p">' + esc(it.t) + '</p>' : '') +
-        vs +
-      '</div>';
+    HEAL_CATS.forEach(function (c) {
+      out += '<button class="cat" data-cat="' + c.id + '">' +
+        '<span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M12 7.2C10.2 5.8 7.5 5.4 5 5.9v11c2.5-.5 5.2-.1 7 1.3 1.8-1.4 4.5-1.8 7-1.3v-11c-2.5-.5-5.2-.1-7 1.3z"/>' +
+          '<path d="M12 7.2v11"/></svg></span>' +
+        '<span class="c-txt"><b>' + esc(c.title) + '</b><small>' + catStats(c) + '</small></span>' +
+        '<svg class="c-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>' +
+      '</button>';
     });
   }
   el('healList').innerHTML = out;
-  el('healSrc').innerHTML = 'الكلام من محتوى صاحب التطبيق. الآيات منقولة من <b>نص المصحف المُثبت في التطبيق</b> — ' +
-    'الرسم العثماني، رواية حفص عن عاصم، من مشروع تنزيل (tanzil.net) — وبتتعرض من نفس النص، من غير إعادة كتابة.';
+  el('healList').querySelectorAll('.cat').forEach(function (b) {
+    b.onclick = function () { go('heal/' + b.dataset.cat); };
+  });
+  el('healSrc').innerHTML = 'الآيات منقولة من <b>نص المصحف المُثبت في التطبيق</b> — الرسم العثماني، رواية حفص عن عاصم، ' +
+    'من مشروع تنزيل (tanzil.net) — وبتتعرض من نفس النص، من غير إعادة كتابة. ' +
+    'الأبواب بأسماء السور وأرقام الآيات، من غير شرح أو أحكام.';
+}
+
+function renderHealCat(id) {
+  var cat = null;
+  HEAL_CATS.forEach(function (c) { if (c.id === id) cat = c; });
+  if (!cat) { healCat = ''; renderHeal(); return; }
+  var out = '<button class="back-row" id="healBack">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>' +
+    '<span>كل الأبواب</span></button>' +
+    '<div class="cat-head"><b>' + esc(cat.title) + '</b><small>' + catStats(cat) + '</small></div>';
+  if (!cat.items.length) {
+    out += '<div class="card empty-heal">' + healOrn() +
+      '<b>الآيات هتتضاف هنا</b>' +
+      '<p>الباب ده لسه فاضي. أول ما الآيات توصل هتنزل هنا بطاقة بطاقة، كل بطاقة باسم السورة ورقم الآية.</p>' +
+      '<span class="eh-note">النص بيتقرأ من المصحف اللي جوه التطبيق، مش مكتوب هنا.</span>' +
+    '</div>';
+  }
+  cat.items.forEach(function (it) {
+    var vs = '';
+    (it.v || []).forEach(function (r) { vs += verseBlock(r); });
+    out += '<div class="card heal">' +
+      (it.h ? '<div class="heal-h">' + esc(it.h) + '</div>' : '') +
+      (it.t ? '<p class="heal-p">' + esc(it.t) + '</p>' : '') +
+      vs +
+    '</div>';
+  });
+  el('healList').innerHTML = out;
+  el('healBack').onclick = function () { go('heal'); };
+  el('healSrc').innerHTML = 'الآيات منقولة من <b>نص المصحف المُثبت في التطبيق</b> — الرسم العثماني، رواية حفص عن عاصم، ' +
+    'من مشروع تنزيل (tanzil.net) — وبتتعرض من نفس النص، من غير إعادة كتابة.';
 }
 
 /* ---------- sections ---------- */
@@ -1250,18 +1331,21 @@ function closeDrawer() {
 }
 
 /* ---------- routing ---------- */
-function go(tab) {
-  if (TABS.indexOf(tab) < 0) tab = 'prayer';
+function go(path) {
+  var parts = String(path || '').split('/');
+  var tab = parts[0], sub = parts[1] || '';
+  if (TABS.indexOf(tab) < 0) { tab = 'prayer'; sub = ''; }
   TABS.forEach(function (t) {
     el('view-' + t).classList.toggle('active', t === tab);
     var b = el('navList') && el('navList').querySelector('.d-item[data-tab="' + t + '"]');
     if (b) b.classList.toggle('on', t === tab);
   });
-  if (location.hash !== '#/' + tab) history.replaceState(null, '', '#/' + tab);
+  var hp = '#/' + tab + (sub ? '/' + sub : '');
+  if (location.hash !== hp) history.replaceState(null, '', hp);
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   if (tab === 'qibla') renderQibla();
   if (tab === 'adhkar') renderAdhkar();
-  if (tab === 'heal') renderHeal();
+  if (tab === 'heal') { healCat = sub; renderHeal(); }
 }
 function renderAll() {
   renderHero(); renderTimes(); renderQibla(); renderAdhkar(); renderSurahs(); renderHeal();
@@ -1350,8 +1434,7 @@ function boot() {
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { tick(); renderAll(); } });
   window.addEventListener('focus', function () { tick(); });
 
-  var startTab = (location.hash || '').replace('#/', '');
-  go(TABS.indexOf(startTab) > -1 ? startTab : 'prayer');
+  go((location.hash || '').replace('#/', '') || 'prayer');
 
   setInterval(tick, 1000);
   pruneFired();
