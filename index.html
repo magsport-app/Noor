@@ -411,6 +411,8 @@ hr.sep{border:0;height:1px;background:var(--line-faint);margin:16px 0}
 /* ---------- بطاقات الباب ---------- */
 .heal-lead{margin-top:2px;margin-bottom:4px}
 .heal-mid{margin-top:20px;margin-bottom:2px}
+.heal-pv{line-height:2.2}
+.vinline{font-family:var(--naskh);font-size:18px;color:var(--gold-2);white-space:normal}
 .heal-pts{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
 .heal-pts>li{position:relative;padding-inline-start:19px}
 .heal-pts>li::before{
@@ -1238,6 +1240,24 @@ var HEAL_CATS = [
   {
     id: 'ism',
     title: 'علاج كل داء باسم الله الأعظم',
+    items: [
+      {
+        blocks: [
+          { pv: [
+              'عن أسماء بنت يزيد أن النبي ﷺ قال: «اسم الله الأعظم في هاتين الآيتين: ',
+              [2, 163],
+              '، وفاتحة آل عمران: ',
+              [3, 1, 2],
+              '»'
+          ] },
+          { p: 'ويكون ذلك بعد قيام الليل ونام الناس وتنوي الصيام لهذا اليوم، ويا حبذا الاثنين والخميس وتتضرع ببركة اسم الله الأعظم داعياً المولى عزَّ وجلَّ أن يشفيك أو يشفى من تريد.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'suda',
+    title: 'علاج الصداع',
     items: []
   }
 ];
@@ -1279,6 +1299,7 @@ function catStats(cat) {
   function count(list) {
     (list || []).forEach(function (b) {
       if (b.v) ay += ((b.v[2] || b.v[1]) - b.v[1] + 1);
+      if (b.pv) b.pv.forEach(function (x) { if (typeof x !== 'string') ay += ((x[2] || x[1]) - x[1] + 1); });
       if (b.bullet) count(b.bullet);
     });
   }
@@ -1317,10 +1338,30 @@ function renderHeal() {
     '<span class="src-note">' + NOTE_NUM + '</span>';
 }
 
+function verseText(ref) {
+  var s = ref[0], from = ref[1], to = ref[2] || ref[1];
+  var surah = QURAN[s - 1];
+  if (!surah || !from) return '';
+  var parts = [], a;
+  for (a = from; a <= to; a++) if (surah[2][a - 1]) parts.push(surah[2][a - 1]);
+  return parts.join(' ﴾ ﴿ ');
+}
+function inlineVerse(ref) {
+  var t = verseText(ref);
+  return t ? '<span class="vinline">﴿ ' + t + ' ﴾</span>' : '';
+}
+function inlineHtml(parts) {
+  var out = '';
+  (parts || []).forEach(function (x) {
+    out += (typeof x === 'string') ? esc(x) : inlineVerse(x);
+  });
+  return out;
+}
 function blocksHtml(list, top) {
   var out = '';
   (list || []).forEach(function (b) {
     if (b.p) out += '<p class="heal-p' + (top ? ' heal-mid' : '') + '">' + esc(b.p) + '</p>';
+    else if (b.pv) out += '<p class="heal-p heal-pv' + (top ? ' heal-mid' : '') + '">' + inlineHtml(b.pv) + '</p>';
     else if (b.v) out += verseBlock(b.v);
     else if (b.bullet) out += blocksHtml(b.bullet);
   });
@@ -1366,7 +1407,8 @@ function renderHealCat(id) {
   el('healList').innerHTML = out;
   el('healBack').onclick = function () { go('heal'); };
   el('healSrc').innerHTML = 'الآيات منقولة من <b>نص المصحف المُثبت في التطبيق</b> — الرسم العثماني، رواية حفص عن عاصم، ' +
-    'من مشروع تنزيل (tanzil.net) — وبتتعرض من نفس النص، من غير إعادة كتابة.' +
+    'من مشروع تنزيل (tanzil.net) — وبتتعرض من نفس النص، من غير إعادة كتابة. ' +
+    'أي كلام تاني في البطاقات هو نص المصدر زي ما هو، من غير تعديل ولا شرح من التطبيق.' +
     '<span class="src-note">' + NOTE_NUM + '</span>';
 }
 
