@@ -418,6 +418,7 @@ hr.sep{border:0;height:1px;background:var(--line-faint);margin:16px 0}
 
 .heal-mid{margin-top:20px;margin-bottom:2px}
 .heal-pv{line-height:2.2}
+.vinline.nw{white-space:nowrap}
 .vinline{font-family:var(--naskh);font-size:18px;color:var(--gold-2);white-space:normal}
 .heal-pts{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
 .heal-pts>li{position:relative;padding-inline-start:19px}
@@ -1385,6 +1386,36 @@ var HEAL_CATS = [
   {
     id: 'sadr',
     title: 'علاج الأمراض الصدرية',
+    items: [
+      {
+        h: 'للأمراض الصدرية',
+        n: 4,
+        blocks: [
+          { pv: [
+              'تُقرأ سورة الانشراح، وقوله تعالى: ',
+              { a: [20, 25], part: ['رَبِّ اشْرَحْ لِي صَدْرِي', null] }
+          ] },
+          { v: [20, 25, 28] },
+          { p: 'وفي أثناء القراءة تمسح بيدك اليمنى على صدر المريض كالمساج (التدليك).' },
+          { p: 'وقراءة فاتحة الكتاب على ماء زمزم وغسل الصدر بها والشرب منها تُقوّي الصدر وتُزيل ما به من آلام، واحذر يا عبد الله التدخين ومجالسة المدخنين وكثرة الكلام.' },
+          { p: 'احرص دوماً على حفظ كتاب الله واملأ صدرك بآياته والعمل لإعلاء كلمة الله بقول الحق والأمر بالمعروف والنهي عن المنكر، وأكثر من قيام الليل، فإنه دأب الصالحين، وسترى من العافية والصحة ما يؤكد لك أن القرآن حقاً هو شفاء لما في الصدور.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'khafaqan',
+    title: 'علاج الخفقان',
+    items: []
+  },
+  {
+    id: 'maida',
+    title: 'علاج آلام المعدة',
+    items: []
+  },
+  {
+    id: 'kibd',
+    title: 'علاج أمراض الكبد',
     items: []
   }
 ];
@@ -1414,7 +1445,7 @@ function verseBlock(ref, lead, part, flow) {
   var ref_txt = from === to ? 'الآية ' + arNum(from) : 'الآيات ' + arNum(from) + '–' + arNum(to);
   return '<div class="vblock">' +
     (lead ? '<div class="vlead">' + esc(lead) + '</div>' : '') +
-    '<div class="vtxt">﴿ ' + parts.join(flow ? ' \u06DE ' : ' ﴾ ﴿ ') + ' ﴾</div>' +
+    '<div class="vtxt">﴿\u00A0' + parts.join(flow ? ' \u06DE ' : ' ﴾ ﴿ ') + '\u00A0﴾</div>' +
     '<div class="vref">سورة ' + esc(surah[0]) + ' — ' + ref_txt + '</div>' +
   '</div>';
 }
@@ -1527,7 +1558,8 @@ function inlineVerse(ref) {
   } else {
     t = verseText(ref);
   }
-  return t ? '<span class="vinline">﴿ ' + t + ' ﴾</span>' : '';
+  var nw = t.length <= 34 ? ' nw' : '';
+  return t ? '<span class="vinline' + nw + '">﴿\u00A0' + t + '\u00A0﴾</span>' : '';
 }
 function inlineHtml(parts) {
   var out = '';
