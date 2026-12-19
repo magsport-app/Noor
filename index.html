@@ -1449,6 +1449,20 @@ var HEAL_CATS = [
   {
     id: 'summ',
     title: 'إبطال السم وعلاج الرجفة',
+    items: [
+      {
+        h: 'لإبطال السم وعلاج الرجفة',
+        blocks: [
+          { p: 'تُقرأ بسم الله الرحمن الرحيم:' },
+          { v: [106, 1, 2], ref: 'الآيتان ١، ٢' },
+          { p: 'على المريض سبع مرات، وتُكتبها له بالزعفران في إناء أبيض، وبعد أن تجفّ الكتابة تمحى بماء المطر أو ماء زمزم ويشربها المريض لمدة أسبوع يوميًّا على الريق.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'ladgha',
+    title: 'علاج لدغة الثعبان والعقرب',
     items: []
   }
 ];
@@ -1472,7 +1486,7 @@ function healOrn() {
     '</svg></span>';
 }
 
-function verseBlock(ref, lead, part, flow) {
+function verseBlock(ref, lead, part, flow, refTxt) {
   var s = ref[0], from = ref[1], to = ref[2] || ref[1];
   var surah = QURAN[s - 1];
   if (!surah || !from) return '';
@@ -1488,7 +1502,7 @@ function verseBlock(ref, lead, part, flow) {
   return '<div class="vblock">' +
     (lead ? '<div class="vlead">' + esc(lead) + '</div>' : '') +
     '<div class="vtxt">﴿\u00A0' + parts.join(flow ? ' \u06DE ' : ' ﴾ ﴿ ') + '\u00A0﴾</div>' +
-    '<div class="vref">سورة ' + esc(surah[0]) + ' — ' + ref_txt + '</div>' +
+    '<div class="vref">سورة ' + esc(surah[0]) + ' — ' + esc(refTxt || ref_txt) + '</div>' +
   '</div>';
 }
 
@@ -1628,7 +1642,7 @@ function blocksHtml(list, top) {
     else if (b.note) out += '<p class="heal-note">' + esc(b.note) + '</p>';
     else if (b.h2) out += '<p class="heal-h2">' + esc(b.h2) + '</p>';
     else if (b.pv) out += '<p class="heal-p heal-pv' + (top ? ' heal-mid' : '') + '">' + inlineHtml(b.pv) + '</p>';
-    else if (b.v) out += verseBlock(b.v, b.lead, b.part, b.flow);
+    else if (b.v) out += verseBlock(b.v, b.lead, b.part, b.flow, b.ref);
     else if (b.rec) out += recBlock(b.rec);
     else if (b.bullet) out += blocksHtml(b.bullet);
   });
