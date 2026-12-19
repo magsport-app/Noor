@@ -326,6 +326,7 @@ h1,h2,h3,p{margin:0}
 .cities .opt{text-align:center}
 .src{font-size:11.5px;color:var(--muted-2);line-height:1.95}
 .src b{color:var(--muted)}
+.src-note{display:block;margin-top:7px;padding-top:7px;border-top:1px solid var(--line-faint);opacity:.86}
 hr.sep{border:0;height:1px;background:var(--line-faint);margin:16px 0}
 
 /* ---------- toast ---------- */
@@ -406,6 +407,18 @@ hr.sep{border:0;height:1px;background:var(--line-faint);margin:16px 0}
 .cat-head{margin:0 2px 14px;display:flex;flex-direction:column;gap:3px}
 .cat-head b{font-size:19px;color:var(--gold-2);line-height:1.4}
 .cat-head small{font-size:11.5px;color:var(--muted-2)}
+
+/* ---------- بطاقات الباب ---------- */
+.heal-lead{margin-top:2px;margin-bottom:4px}
+.heal-mid{margin-top:20px;margin-bottom:2px}
+.heal-pts{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+.heal-pts>li{position:relative;padding-inline-start:19px}
+.heal-pts>li::before{
+  content:"";position:absolute;inset-inline-start:2px;top:.72em;width:6px;height:6px;
+  transform:rotate(45deg);background:var(--gold);opacity:.85;box-shadow:0 0 7px rgba(217,185,106,.4);
+}
+.heal-pts .heal-p{font-size:14.5px;line-height:1.95}
+.heal-pts .vblock{margin-top:11px;padding-top:11px}
 </style></head>
 <body>
 <header class="top">
@@ -1178,15 +1191,52 @@ function checkReminder() {
 /* ---------- عالج نفسك بالقرآن ---------- */
 /* بنية القسم: قائمة أبواب (HEAL_CATS)، كل باب فيه بطاقات.
    إضافة باب = عنصر واحد في المصفوفة دي، مش إعادة بناء.
-   كل بطاقة: { h: 'اسم السورة', t: 'نص (اختياري)', v: [[السورة, من آية, لآية اختياري], ...] }
+   كل بطاقة: { h: 'العنوان', blocks: [...] }
+   blocks: عناصر بالترتيب، كل عنصر واحد من:
+     { p: 'فقرة نصية' }                      فقرة بين النقاط
+     { v: [السورة, من آية, لآية اختياري] }    آية
+     { bullet: [ عناصر زي دي جوه نقطة ] }     نقطة في القائمة
    نص الآية ما بيتكتبش هنا أبدًا — بيتقرأ من QURAN (نص تنزيل العثماني المثبت في التطبيق). */
 var HEAL_CATS = [
   {
     id: 'nafs',
     title: 'علاج الأمراض النفسية',
-    items: []
+    items: [
+      {
+        h: 'القرآن أعظم دواء للأمراض النفسية',
+        blocks: [
+          { p: 'قال الإمام جعفر الصادق — رضي الله عنه —:' },
+          { bullet: [
+              { p: 'عجبتُ لمن خاف ولم يفزع إلى قوله تعالى:' },
+              { v: [3, 173] },
+              { p: 'فإني رأيت بعدها قوله تعالى:' },
+              { v: [3, 174] }
+          ] },
+          { bullet: [
+              { p: 'عجبتُ لمن اغتمَّ (أصابهُ الحُزن) ولم يفزع إلى قوله تعالى:' },
+              { v: [21, 87] },
+              { p: 'فإني رأيت قوله تعالى بعدها:' },
+              { v: [21, 88] }
+          ] },
+          { bullet: [
+              { p: 'عجبتُ لمن تعرَّض لمَكْر الماكرين، وخداع المخادعين ولم يفزع لقوله تعالى:' },
+              { v: [40, 44] },
+              { p: 'فإني رأيت قوله تعالى بعدها:' },
+              { v: [40, 45] }
+          ] },
+          { p: 'وأزيد أنا عبد الله المُقر بذنبه الفقير لربه الراجى عفوه ورحمته:' },
+          { bullet: [
+              { p: 'عجبتُ لمن أصابه المرض ولم يفزع لقوله تعالى:' },
+              { v: [21, 83] },
+              { p: 'فإني رأيت قوله تعالى بعدها:' },
+              { v: [21, 84] }
+          ] }
+        ]
+      }
+    ]
   }
 ];
+var NOTE_NUM = 'أرقام الآيات على ترقيم المصحف؛ وإذا اختلف رقم مطبوع في النسخة الورقية، فالمعروض في التطبيق هو رقم المصحف.';
 var healCat = '';
 
 function healOrn() {
@@ -1211,13 +1261,25 @@ function verseBlock(ref) {
   '</div>';
 }
 
+function arPlural(n, one, two, few, many) {
+  var k = n % 100;
+  if (n === 1) return one;
+  if (n === 2) return two;
+  if (k >= 3 && k <= 10) return arNum(n) + ' ' + few;
+  return arNum(n) + ' ' + many;
+}
 function catStats(cat) {
   if (!cat.items.length) return 'الآيات لسه ماوصلتش';
   var ay = 0;
-  cat.items.forEach(function (it) {
-    (it.v || []).forEach(function (r) { ay += ((r[2] || r[1]) - r[1] + 1); });
-  });
-  return cat.items.length + ' بطاقات · ' + ay + ' آية';
+  function count(list) {
+    (list || []).forEach(function (b) {
+      if (b.v) ay += ((b.v[2] || b.v[1]) - b.v[1] + 1);
+      if (b.bullet) count(b.bullet);
+    });
+  }
+  cat.items.forEach(function (it) { if (it.v) it.v.forEach(function (r) { ay += ((r[2] || r[1]) - r[1] + 1); }); count(it.blocks); });
+  return arPlural(cat.items.length, 'بطاقة واحدة', 'بطاقتان', 'بطاقات', 'بطاقة') +
+    ' · ' + arPlural(ay, 'آية واحدة', 'آيتان', 'آيات', 'آية');
 }
 
 function renderHeal() {
@@ -1246,7 +1308,18 @@ function renderHeal() {
   });
   el('healSrc').innerHTML = 'الآيات منقولة من <b>نص المصحف المُثبت في التطبيق</b> — الرسم العثماني، رواية حفص عن عاصم، ' +
     'من مشروع تنزيل (tanzil.net) — وبتتعرض من نفس النص، من غير إعادة كتابة. ' +
-    'الأبواب بأسماء السور وأرقام الآيات، من غير شرح أو أحكام.';
+    'أي كلام تاني في البطاقات هو نص المصدر زي ما هو، من غير تعديل ولا شرح من التطبيق.' +
+    '<span class="src-note">' + NOTE_NUM + '</span>';
+}
+
+function blocksHtml(list, top) {
+  var out = '';
+  (list || []).forEach(function (b) {
+    if (b.p) out += '<p class="heal-p' + (top ? ' heal-mid' : '') + '">' + esc(b.p) + '</p>';
+    else if (b.v) out += verseBlock(b.v);
+    else if (b.bullet) out += blocksHtml(b.bullet);
+  });
+  return out;
 }
 
 function renderHealCat(id) {
@@ -1267,6 +1340,18 @@ function renderHealCat(id) {
   cat.items.forEach(function (it) {
     var vs = '';
     (it.v || []).forEach(function (r) { vs += verseBlock(r); });
+    if (it.lead) vs += '<p class="heal-p heal-lead">' + esc(it.lead) + '</p>';
+    if (it.blocks && it.blocks.length) {
+      var buf = [];
+      var flush = function () {
+        if (buf.length) { vs += '<ul class="heal-pts">' + buf.join('') + '</ul>'; buf = []; }
+      };
+      it.blocks.forEach(function (b) {
+        if (b.bullet) { buf.push('<li>' + blocksHtml(b.bullet) + '</li>'); }
+        else { flush(); vs += blocksHtml([b], true); }
+      });
+      flush();
+    }
     out += '<div class="card heal">' +
       (it.h ? '<div class="heal-h">' + esc(it.h) + '</div>' : '') +
       (it.t ? '<p class="heal-p">' + esc(it.t) + '</p>' : '') +
@@ -1276,7 +1361,8 @@ function renderHealCat(id) {
   el('healList').innerHTML = out;
   el('healBack').onclick = function () { go('heal'); };
   el('healSrc').innerHTML = 'الآيات منقولة من <b>نص المصحف المُثبت في التطبيق</b> — الرسم العثماني، رواية حفص عن عاصم، ' +
-    'من مشروع تنزيل (tanzil.net) — وبتتعرض من نفس النص، من غير إعادة كتابة.';
+    'من مشروع تنزيل (tanzil.net) — وبتتعرض من نفس النص، من غير إعادة كتابة.' +
+    '<span class="src-note">' + NOTE_NUM + '</span>';
 }
 
 /* ---------- sections ---------- */
