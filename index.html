@@ -417,6 +417,7 @@ hr.sep{border:0;height:1px;background:var(--line-faint);margin:16px 0}
 .heal-note{font-size:12.5px;line-height:1.85;color:var(--muted-2);margin-top:14px;padding-top:11px;border-top:1px solid var(--line-faint)}
 
 .heal-mid{margin-top:20px;margin-bottom:2px}
+.heal-h2{font-family:var(--naskh);font-size:17.5px;line-height:1.9;color:var(--gold-2);margin-top:16px}
 .heal-pv{line-height:2.2}
 .vinline.nw{white-space:nowrap}
 .vinline{font-family:var(--naskh);font-size:18px;color:var(--gold-2);white-space:normal}
@@ -1428,6 +1429,26 @@ var HEAL_CATS = [
   {
     id: 'qawlon',
     title: 'علاج القولون',
+    items: [
+      {
+        h: 'علاج القولنج (القولون)',
+        n: 0,
+        blocks: [
+          { p: 'هذا الداء منتشر في كثير جدًا من الناس وأسبابه متعدّدة، فمنها ما هو نفسي، ومنها ما هو عضوي، ومنها ما هو غذائي، ولم يصل الطب الكيميائي حتى الآن لعلاج ينهيه تماماً، فما هي إلّا مُسكِّنات (كاسيازمومكينلس — سبازمو سيبالجين)، ولكن في الطب الإسلامي وُجِد من قديم علاج يريح القولون تماماً، ولكن من الحمية من مثيراته كالغضب، والإرهاق، والتوابل الحارة، والمشروبات الغازية؛ ولذا كان اليقطين، والكَمّون، والهليلج الكابلي، وزيت كبد الحوت من العلاجات الغذائية للقولون، وفوق ذلك يتم علاجه بالقرآن ولننظر:' },
+          { h2: 'ما يُكتب من القرآن للقَوْلَنْج:' },
+          { pv: [
+              'الفاتحة ... حتى قوله تعالى: ',
+              { a: [1, 7], part: ['وَلَا الضَّالِّينَ', null] },
+              '، (لأن آمين في الصلاة)، والإخلاص، والمعوذتين، وبعد ذلك يُكتب:'
+          ] },
+          { p: 'أعوذ بوجه الله العظيم وبعزّته التي لا ترام، وبقدرته التي لا يُمتنع منها شيء من شرّ هذا الوجع، ومن شرّ ما فيه (وتكون الكتابة بزعفران وماء ورد على صحن زجاجي أو صيني لا نقش فيه، ويُمحى بعد أن يجفّ بماء زمزم أو ماء المطر).' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'summ',
+    title: 'إبطال السم وعلاج الرجفة',
     items: []
   }
 ];
@@ -1493,7 +1514,7 @@ function catStats(cat) {
     });
   }
   cat.items.forEach(function (it) {
-    if (it.n) { ay += it.n; return; }
+    if (typeof it.n === 'number') { ay += it.n; return; }
     if (it.v) it.v.forEach(function (r) { ay += ((r[2] || r[1]) - r[1] + 1); });
     count(it.blocks);
   });
@@ -1605,6 +1626,7 @@ function blocksHtml(list, top) {
   (list || []).forEach(function (b) {
     if (b.p) out += '<p class="heal-p' + (b.q ? ' heal-quote' : '') + (top ? ' heal-mid' : '') + '">' + esc(b.p) + '</p>';
     else if (b.note) out += '<p class="heal-note">' + esc(b.note) + '</p>';
+    else if (b.h2) out += '<p class="heal-h2">' + esc(b.h2) + '</p>';
     else if (b.pv) out += '<p class="heal-p heal-pv' + (top ? ' heal-mid' : '') + '">' + inlineHtml(b.pv) + '</p>';
     else if (b.v) out += verseBlock(b.v, b.lead, b.part, b.flow);
     else if (b.rec) out += recBlock(b.rec);
