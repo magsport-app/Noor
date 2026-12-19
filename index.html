@@ -1276,6 +1276,23 @@ var HEAL_CATS = [
         ]
       }
     ]
+  },
+  {
+    id: 'uyun',
+    title: 'علاج العيون وتقوية النظر',
+    items: [
+      {
+        h: 'لأمراض العيون وتقوية النظر',
+        blocks: [
+          { pv: [
+              'يقرأ على ظهر الإبهام من إصبع اليدين: ',
+              { a: [50, 22], part: ['فكشفنا عنك غطاءك', null] },
+              ' — سورة ق، الآية ٢٢ — سبع مرات.'
+          ] },
+          { p: 'مع الصلاة على رسول الله ﷺ في كل مرة، ثم يتفل على إبهاميه ويمسح بهما عينيه، ببركة الله يأمن الرمد وأمراض العيون ويقوى نظره بإذن الله وبركة كتاب الله.' }
+        ]
+      }
+    ]
   }
 ];
 var NOTE_NUM = 'أرقام الآيات على ترقيم المصحف؛ وإذا اختلف رقم مطبوع في النسخة الورقية، فالمعروض في التطبيق هو رقم المصحف.';
@@ -1316,7 +1333,11 @@ function catStats(cat) {
   function count(list) {
     (list || []).forEach(function (b) {
       if (b.v) ay += ((b.v[2] || b.v[1]) - b.v[1] + 1);
-      if (b.pv) b.pv.forEach(function (x) { if (typeof x !== 'string') ay += ((x[2] || x[1]) - x[1] + 1); });
+      if (b.pv) b.pv.forEach(function (x) {
+        if (typeof x === 'string') return;
+        var r = x.a ? x.a : x;
+        ay += ((r[2] || r[1]) - r[1] + 1);
+      });
       if (b.bullet) count(b.bullet);
     });
   }
@@ -1400,7 +1421,12 @@ function verseText(ref) {
   return parts.join(' ﴾ ﴿ ');
 }
 function inlineVerse(ref) {
-  var t = verseText(ref);
+  var t;
+  if (ref && ref.a) {
+    t = ref.part ? sliceAyah(ref.a[0], ref.a[1], ref.part[0] || null, ref.part[1] || null) : verseText(ref.a);
+  } else {
+    t = verseText(ref);
+  }
   return t ? '<span class="vinline">﴿ ' + t + ' ﴾</span>' : '';
 }
 function inlineHtml(parts) {
