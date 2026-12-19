@@ -375,6 +375,7 @@ hr.sep{border:0;height:1px;background:var(--line-faint);margin:16px 0}
 }
 .vblock{margin-top:14px;padding-top:13px;border-top:1px solid var(--line-faint)}
 .vtxt{font-family:var(--naskh);font-size:19px;line-height:2.05;color:var(--gold-2);text-align:center}
+.vlead{font-size:13.5px;color:var(--gold);opacity:.92;text-align:right;margin-bottom:5px;letter-spacing:.2px}
 .vref{margin-top:7px;font-size:11.5px;color:var(--muted-2);text-align:center;letter-spacing:.2px}
 .rec{margin-top:17px;padding-top:15px}
 .rec-bas{font-family:var(--naskh);font-size:14.5px;line-height:1.7;color:var(--gold);opacity:.82;text-align:center;margin-bottom:9px}
@@ -412,6 +413,9 @@ hr.sep{border:0;height:1px;background:var(--line-faint);margin:16px 0}
 
 /* ---------- بطاقات الباب ---------- */
 .heal-lead{margin-top:2px;margin-bottom:4px}
+.heal-quote{background:rgba(217,185,106,.07);border-inline-start:2px solid var(--gold-3);border-radius:10px;padding:10px 12px;margin-top:6px}
+.heal-note{font-size:12.5px;line-height:1.85;color:var(--muted-2);margin-top:14px;padding-top:11px;border-top:1px solid var(--line-faint)}
+
 .heal-mid{margin-top:20px;margin-bottom:2px}
 .heal-pv{line-height:2.2}
 .vinline{font-family:var(--naskh);font-size:18px;color:var(--gold-2);white-space:normal}
@@ -1307,6 +1311,35 @@ var HEAL_CATS = [
         ]
       }
     ]
+  },
+  {
+    id: 'halq',
+    title: 'علاج وجع الحلق',
+    items: [
+      {
+        h: 'لوجع الحلق',
+        blocks: [
+          { q: 1, p: 'أخرج البيهقي في «شعب الإيمان» عن واثلة بن الأسقع: أن رجلًا شكا إلى النبي \uFDFA وجع حلقه، فقال له رسول الله \uFDFA: «عليك بقراءة القرآن».' },
+          { p: 'فذِكْرُ تلاوةِ كتاب الله يُنزِلُ السكينةَ والرحمةَ على المريض، فيغمر جسده الهدوء فيؤدي كل عضو وظيفته على أكمل وجه، وبأمر الله تأتيه الصحة والعافية فيشفيه الله عزَّ وجلَّ، وكلما واصل الترتيل كلما انسجمت أحباله الصوتية وتشبعت نفسه بالاطمئنان وانزاحت ورحلت عنه كل عوامل المرض؛ لأنه لا يجتمع الطيب مع الخبيث، وما أطيب كلام القرآن الذي هو بلسم وشفاء ورحمة لعباد الرحمن الذين يتمسكون بالكتاب تلاوة وعملًا ويأتمون بهدى رسول الله \uFDFA.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'raaf',
+    title: 'علاج نزيف الأنف',
+    items: [
+      {
+        h: 'للرعاف',
+        blocks: [
+          { p: 'كان شيخ الإسلام ابن تيمية — رحمه الله — يكتب على جبهته (أي المصاب بالرعاف، وهو نزيف ينساب من الأنف):' },
+          { v: [11, 44], part: [null, 'وقضي الأمر'] },
+          { p: 'وسمعته يقول: كتبتها لغير واحد فبرأ (بإذن الله).' },
+          { p: 'ولا يجوز كتابتها بدم الراعف كما يفعله الجهال، فإن الدم نجس، فلا يجوز أن يُكتب به كلام الله تعالى.' },
+          { note: '(هكذا ذكره ابن قيم الجوزية في «الطب النبوي» ص ٢٧٨، ويُكتب على جهة الراعف بقلم حبر مُعبأ بنقيع الزعفران المُركَّز الذي يكون بمثابة مداد).' }
+        ]
+      }
+    ]
   }
 ];
 var NOTE_NUM = 'أرقام الآيات على ترقيم المصحف؛ وإذا اختلف رقم مطبوع في النسخة الورقية، فالمعروض في التطبيق هو رقم المصحف.';
@@ -1320,12 +1353,17 @@ function healOrn() {
     '</svg></span>';
 }
 
-function verseBlock(ref, lead) {
+function verseBlock(ref, lead, part) {
   var s = ref[0], from = ref[1], to = ref[2] || ref[1];
   var surah = QURAN[s - 1];
   if (!surah || !from) return '';
   var parts = [], a;
-  for (a = from; a <= to; a++) if (surah[2][a - 1]) parts.push(surah[2][a - 1].replace(/^[\s\u06DE]+/, ''));
+  if (part) {
+    var one = sliceAyah(s, from, part[0] || null, part[1] || null);
+    if (one) parts.push(one);
+  } else {
+    for (a = from; a <= to; a++) if (surah[2][a - 1]) parts.push(surah[2][a - 1].replace(/^[\s\u06DE]+/, ''));
+  }
   if (!parts.length) return '';
   var ref_txt = from === to ? 'الآية ' + arNum(from) : 'الآيات ' + arNum(from) + '–' + arNum(to);
   return '<div class="vblock">' +
@@ -1361,8 +1399,9 @@ function catStats(cat) {
     if (it.v) it.v.forEach(function (r) { ay += ((r[2] || r[1]) - r[1] + 1); });
     count(it.blocks);
   });
-  return arPlural(cat.items.length, 'بطاقة واحدة', 'بطاقتان', 'بطاقات', 'بطاقة') +
-    ' · ' + arPlural(ay, 'آية واحدة', 'آيتان', 'آيات', 'آية');
+  var cw = arPlural(cat.items.length, 'بطاقة واحدة', 'بطاقتان', 'بطاقات', 'بطاقة');
+  if (!ay) return cw;
+  return cw + ' · ' + arPlural(ay, 'آية واحدة', 'آيتان', 'آيات', 'آية');
 }
 
 function renderHeal() {
@@ -1465,9 +1504,10 @@ function recBlock(b) {
 function blocksHtml(list, top) {
   var out = '';
   (list || []).forEach(function (b) {
-    if (b.p) out += '<p class="heal-p' + (top ? ' heal-mid' : '') + '">' + esc(b.p) + '</p>';
+    if (b.p) out += '<p class="heal-p' + (b.q ? ' heal-quote' : '') + (top ? ' heal-mid' : '') + '">' + esc(b.p) + '</p>';
+    else if (b.note) out += '<p class="heal-note">' + esc(b.note) + '</p>';
     else if (b.pv) out += '<p class="heal-p heal-pv' + (top ? ' heal-mid' : '') + '">' + inlineHtml(b.pv) + '</p>';
-    else if (b.v) out += verseBlock(b.v, b.lead);
+    else if (b.v) out += verseBlock(b.v, b.lead, b.part);
     else if (b.rec) out += recBlock(b.rec);
     else if (b.bullet) out += blocksHtml(b.bullet);
   });
