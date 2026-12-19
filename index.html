@@ -1293,6 +1293,20 @@ var HEAL_CATS = [
         ]
       }
     ]
+  },
+  {
+    id: 'durs',
+    title: 'وجع الضرس',
+    items: [
+      {
+        h: 'لوجع الضرس',
+        blocks: [
+          { p: 'يُكتب على الخد الذي يلي الوجع: بسم الله الرحمن الرحيم' },
+          { v: [67, 23] },
+          { v: [6, 13], lead: 'وكذلك:' }
+        ]
+      }
+    ]
   }
 ];
 var NOTE_NUM = 'أرقام الآيات على ترقيم المصحف؛ وإذا اختلف رقم مطبوع في النسخة الورقية، فالمعروض في التطبيق هو رقم المصحف.';
@@ -1306,15 +1320,16 @@ function healOrn() {
     '</svg></span>';
 }
 
-function verseBlock(ref) {
+function verseBlock(ref, lead) {
   var s = ref[0], from = ref[1], to = ref[2] || ref[1];
   var surah = QURAN[s - 1];
   if (!surah || !from) return '';
   var parts = [], a;
-  for (a = from; a <= to; a++) if (surah[2][a - 1]) parts.push(surah[2][a - 1]);
+  for (a = from; a <= to; a++) if (surah[2][a - 1]) parts.push(surah[2][a - 1].replace(/^[\s\u06DE]+/, ''));
   if (!parts.length) return '';
   var ref_txt = from === to ? 'الآية ' + arNum(from) : 'الآيات ' + arNum(from) + '–' + arNum(to);
   return '<div class="vblock">' +
+    (lead ? '<div class="vlead">' + esc(lead) + '</div>' : '') +
     '<div class="vtxt">﴿ ' + parts.join(' ﴾ ﴿ ') + ' ﴾</div>' +
     '<div class="vref">سورة ' + esc(surah[0]) + ' — ' + ref_txt + '</div>' +
   '</div>';
@@ -1417,7 +1432,7 @@ function verseText(ref) {
   var surah = QURAN[s - 1];
   if (!surah || !from) return '';
   var parts = [], a;
-  for (a = from; a <= to; a++) if (surah[2][a - 1]) parts.push(surah[2][a - 1]);
+  for (a = from; a <= to; a++) if (surah[2][a - 1]) parts.push(surah[2][a - 1].replace(/^[\s\u06DE]+/, ''));
   return parts.join(' ﴾ ﴿ ');
 }
 function inlineVerse(ref) {
@@ -1452,7 +1467,7 @@ function blocksHtml(list, top) {
   (list || []).forEach(function (b) {
     if (b.p) out += '<p class="heal-p' + (top ? ' heal-mid' : '') + '">' + esc(b.p) + '</p>';
     else if (b.pv) out += '<p class="heal-p heal-pv' + (top ? ' heal-mid' : '') + '">' + inlineHtml(b.pv) + '</p>';
-    else if (b.v) out += verseBlock(b.v);
+    else if (b.v) out += verseBlock(b.v, b.lead);
     else if (b.rec) out += recBlock(b.rec);
     else if (b.bullet) out += blocksHtml(b.bullet);
   });
