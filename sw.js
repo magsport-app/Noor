@@ -1,4 +1,4 @@
-const CACHE = 'noor-v27';
+const CACHE = 'noor-v29';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 self.addEventListener('install', function (e) {
   self.skipWaiting();
