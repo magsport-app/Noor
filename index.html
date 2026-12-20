@@ -81,6 +81,14 @@ h1,h2,h3,p{margin:0}
 .hbtns{display:flex;align-items:flex-start;gap:8px;justify-self:start}
 .hcol{display:flex;flex-direction:column;align-items:center;gap:10px}
 .menu-btn[hidden],.d-item[hidden]{display:none!important}
+/* كلمة «المزيد» تحت زر القائمة في الرئيسية بس — الهامش السفلي بيكبر في الرئيسية بس
+   عشان نازل الياء ما يتقطعش من كارت الصلاة اللي تحته */
+.hcol{position:relative}
+.hcol .menu-cap{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);
+  margin-top:1px;font-size:9.5px;font-weight:600;line-height:1.5;letter-spacing:.2px;
+  color:var(--muted);white-space:nowrap;pointer-events:none}
+body:not(.inner) .hcol .menu-cap{display:block}
+body:not(.inner) .top{padding-bottom:20px}
 @media (max-width:369px){
   :root{--btn:43px}
   .menu-btn{width:43px;height:43px;border-radius:14px}
@@ -1326,6 +1334,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
         <button class="menu-btn sback" id="btnBack" type="button" aria-label="رجوع" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 12h13.6"/><path d="M12.2 5.9l6.1 6.1-6.1 6.1"/></svg>
         </button>
+        <span class="menu-cap" id="menuCap" aria-hidden="true">المزيد</span>
       </div>
       <button class="menu-btn" id="btnInstall" aria-label="تثبيت التطبيق" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -2080,7 +2089,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v133</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v135</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
   </div>
 </div>
