@@ -1821,7 +1821,7 @@ body.inner .top-orn{display:none}
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v115</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v116</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
   </div>
 </div>
@@ -2228,16 +2228,6 @@ function renderTimes() {
       '<span class="tm">' + fmtTime(p.at) + '</span>' +
     '</div>';
   });
-  /* لو الصلاة القادمة بكرا، بنضيف سطر ليها في الجدول بنفس الوقت اللي في الكارت الكبير،
-     عشان الرقمين ما يختلفوش قدام المستخدم */
-  if (sc.next && hcalIsTomorrow(sc.next.at)) {
-    out += '<div class="row next">' +
-      '<span class="ico">' + icon(sc.next.k) + '</span>' +
-      '<span class="nm">' + esc((sc.next.name || 'الصلاة') + ' (بكرة)') + '</span>' +
-      '<span class="st">القادمة</span>' +
-      '<span class="tm">' + fmtTime(sc.next.at) + '</span>' +
-    '</div>';
-  }
   el('times').innerHTML = out;
   el('methodCard').innerHTML =
     '<p class="src">المواقيت محسوبة على طريقة <b>الهيئة المصرية العامة للمساحة</b>: الفجر ١٩.٥°، العشاء ١٧.٥°، ' +
