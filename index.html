@@ -2580,28 +2580,29 @@ function ayahCanvas(ref) {
   var fs = 56, lh = 104;
   g.font = '600 ' + fs + 'px ' + naskh;
   var lines = wrapCanvas(g, txt, 800);
-  while ((lines.length - 1) * lh > 300 && fs > 32) {
-    fs -= 4; lh = Math.round(fs * 1.857);
+  while ((lines.length - 1) * lh > 275 && fs > 22) {
+    fs -= 2; lh = Math.round(fs * 1.857);
     g.font = '600 ' + fs + 'px ' + naskh;
     lines = wrapCanvas(g, txt, 800);
   }
-  var y = 630 - (lines.length - 1) * lh / 2;
-  if (y < 500) y = 500;
-  if (y + (lines.length - 1) * lh > 800) y = 800 - (lines.length - 1) * lh;
+  var blockH = (lines.length - 1) * lh;
+  var y = 620 - blockH / 2;
+  if (y < 480) y = 480;
+  if (y + blockH > 755) y = 755 - blockH;
   lines.forEach(function (l, i) { g.fillText(l, W / 2, y + i * lh); });
 
   /* surah line */
   g.fillStyle = '#e8b84b';
   g.font = '500 34px ' + naskh;
-  g.fillText('سورة ' + su[0] + ' — آية ' + arNum(ref[1]), W / 2, 866);
+  g.fillText('سورة ' + su[0] + ' — آية ' + arNum(ref[1]), W / 2, 806);
 
   /* tagline */
   g.fillStyle = 'rgba(232,184,75,.82)';
   g.font = '500 28px ' + naskh;
-  g.fillText('تذكّروا صغيري بدعوة', W / 2, 922);
+  g.fillText('تذكّروا صغيري بدعوة', W / 2, 860);
 
   /* QR on white card */
-  var qs = 165, qpad = 7, card = qs + qpad * 2, cTop = 1130 - card, cX = Math.round(W / 2 - card / 2);
+  var qs = 231, qpad = 9, card = qs + qpad * 2, cTop = 884, cX = Math.round(W / 2 - card / 2);
   g.fillStyle = '#ffffff';
   g.beginPath();
   var r = 22;
