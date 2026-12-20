@@ -118,7 +118,9 @@ h1,h2,h3,p{margin:0}
   background:rgba(232,184,75,.10);border:1px solid var(--line-soft);font-size:12px;color:var(--gold-2);
 }
 .chip svg{width:14px;height:14px;color:var(--gold)}
-.chip b{color:var(--gold-2);font-weight:600}
+.chip b{color:var(--gold-2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.chip .cdot{flex:0 0 auto;width:3.5px;height:3.5px;border-radius:50%;background:currentColor;opacity:.55}
+.chip .cdate{flex:0 0 auto;font-size:11px;color:var(--gold);opacity:.92;white-space:nowrap;letter-spacing:.1px}
 .hero-label{position:relative;z-index:1;margin-top:18px;font-size:12.5px;color:var(--muted);letter-spacing:.6px}
 .hero-name{position:relative;z-index:1;font-size:24px;font-weight:700;color:var(--gold-2);line-height:1.3;margin-top:2px}
 .hero-time{
@@ -547,6 +549,54 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
 #view-quran .ayrow .ex b{color:#ffe9a8;font-weight:700;background:rgba(232,184,75,.16);border-radius:4px;padding:0 2px}
 #view-quran .ayrow .ex i{font-style:normal;color:#a99a7c}
 #view-quran .empty{padding:34px 18px}
+/* ================= ruqya page (same frame, own content) ================= */
+#view-ruqya{display:none}
+#view-ruqya.active{position:fixed;inset:0;z-index:3;display:block;overflow:hidden;
+  background:radial-gradient(120% 70% at 50% 0%,#100d09 0%,#08080a 52%,#040405 100%)}
+#view-ruqya .qbody{padding:0 0 112px}
+#view-ruqya .rhead{flex:0 0 auto;text-align:center;padding:96px 24px 14px}
+#view-ruqya .rhead h2{margin:0;font-size:23px;font-weight:700;color:#f8f1e0;letter-spacing:.3px;
+  text-shadow:0 0 20px rgba(245,197,66,.28)}
+#view-ruqya .rhead p{margin:56px auto 0;max-width:345px;font-size:12.5px;line-height:1.95;color:#cdbb95}
+#view-ruqya .rscroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  margin-top:4px;padding:0 0 10px;scrollbar-width:none;position:relative}
+#view-ruqya .rscroll::before{content:"";position:sticky;top:0;z-index:2;display:block;height:18px;
+  margin-bottom:-18px;pointer-events:none;
+  background:linear-gradient(to bottom,#090a09 0%,rgba(9,10,9,.82) 45%,rgba(9,10,9,0) 100%)}
+#view-ruqya .rtx .av{color:#e8b84b;font-size:12px;padding:0 3px;opacity:.85}
+#view-ruqya .rscroll::-webkit-scrollbar{width:0;height:0}
+#view-ruqya .rscroll>.sec-title{margin:20px 18px 12px}
+#view-ruqya .rcard{margin:0 16px 10px;padding:13px 14px 12px;border-radius:14px;
+  border:1px solid rgba(232,184,75,.42);
+  background:linear-gradient(180deg,rgba(232,184,75,.055),rgba(255,255,255,.012))}
+#view-ruqya .rchd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+#view-ruqya .rt{font-size:13.5px;font-weight:700;color:#f5c542;letter-spacing:.2px}
+#view-ruqya .rcopy{display:inline-flex;align-items:center;gap:5px;height:29px;padding:0 11px;border-radius:99px;
+  border:1px solid rgba(232,184,75,.62);background:rgba(232,184,75,.07);color:#f5c542;
+  font-size:11.5px;font-weight:700;flex:0 0 auto}
+#view-ruqya .rcopy:active{background:rgba(232,184,75,.17)}
+#view-ruqya .rcopy svg{width:13px;height:13px}
+#view-ruqya .rtx{font-family:var(--naskh);font-size:17.5px;line-height:2.12;color:#f2e9d6;text-align:center;white-space:pre-line}
+#view-ruqya .rsrc{margin-top:10px;font-size:11px;color:#c8ab74;text-align:center}
+#view-ruqya .rnote{margin-top:5px;font-size:11.5px;color:#e0b25a;text-align:center}
+#view-ruqya .rstep{display:flex;gap:12px;margin:0 16px 9px;padding:12px 14px;border-radius:14px;
+  border:1px solid rgba(232,184,75,.38);
+  background:linear-gradient(180deg,rgba(232,184,75,.045),rgba(255,255,255,.01))}
+#view-ruqya .rstep .sn{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  border:1.6px solid rgba(232,184,75,.72);color:#ffe9a8;font-size:13px;font-weight:700;
+  background:rgba(232,184,75,.09);box-shadow:0 0 14px rgba(232,184,75,.16)}
+#view-ruqya .rstep .sb{flex:1;min-width:0}
+#view-ruqya .rstep b{display:block;font-size:13.5px;color:#f8f1e0;margin-bottom:3px}
+#view-ruqya .rstep p{margin:0;font-size:12.5px;line-height:1.9;color:#cdbb95}
+@media (max-width:370px){
+  #view-ruqya .rhead{padding-top:88px}
+  #view-ruqya .rhead p{margin-top:48px;font-size:12px}
+}
+
+@media (max-width:380px){
+  .chip{font-size:11.5px;padding:6px 10px;gap:5px}
+  .chip .cdate{font-size:10px}
+}
 @media (max-width:400px){
   .hbtns{gap:6px}
   body.qmode.has-install .top .wrap{padding:0 12px}
@@ -596,7 +646,7 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
       </svg>
       <div>
         <b class="lat">ISLAMIC</b>
-        <span id="hijri">—</span>
+        <span id="hijri">تذكّروا صغيري بدعوة</span>
       </div>
     </div>
     <span class="top-orn" aria-hidden="true">
@@ -807,6 +857,152 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
       </div>
     </div>
   </section>
+  <section class="view" id="view-ruqya">
+    <div class="qframe" aria-hidden="true">
+      <span class="qf-sides"></span>
+      <svg class="qf-arch" viewBox="0 0 430 176" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <pattern id="arab2" width="40" height="40" patternUnits="userSpaceOnUse">
+          <g fill="none" stroke="rgba(232,184,75,.45)" stroke-width=".95" stroke-linecap="round">
+            <path d="M26 6C35 14 35 22 26 30C17 22 17 14 26 6Z"/>
+            <path d="M26 46C35 38 35 30 26 22C17 30 17 38 26 46Z"/>
+            <path d="M6 26C14 35 22 35 30 26C22 17 14 17 6 26Z"/>
+            <path d="M46 26C38 35 30 35 22 26C30 17 38 17 46 26Z"/>
+            <circle cx="26" cy="26" r="2.1" fill="rgba(232,184,75,.75)" stroke="none"/>
+            <circle cx="26" cy="1" r="1.5" fill="rgba(232,184,75,.6)" stroke="none"/>
+            <circle cx="26" cy="51" r="1.5" fill="rgba(232,184,75,.6)" stroke="none"/>
+            <circle cx="1" cy="26" r="1.5" fill="rgba(232,184,75,.6)" stroke="none"/>
+            <circle cx="51" cy="26" r="1.5" fill="rgba(232,184,75,.6)" stroke="none"/>
+          </g>
+        </pattern>
+        <linearGradient id="agold2" x1="8" y1="10" x2="422" y2="166" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#8a6a26"/><stop offset=".28" stop-color="#f8d67a"/><stop offset=".5" stop-color="#e8b84b"/>
+          <stop offset=".72" stop-color="#f8d67a"/><stop offset="1" stop-color="#8a6a26"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 0H430V176H422A162 162 0 0 0 215 10.4A162 162 0 0 0 8 166H0Z" fill="url(#arab2)"/>
+      <path d="M8 166A162 162 0 0 1 215 10.4A162 162 0 0 1 422 166" stroke="url(#agold2)" stroke-width="3.4" fill="none"/>
+      <path d="M14 170A156 156 0 0 1 215 19A156 156 0 0 1 416 170" stroke="rgba(232,184,75,.42)" stroke-width="1" fill="none"/>
+      <circle cx="8" cy="166" r="3.6" fill="#f5c542"/>
+      <circle cx="422" cy="166" r="3.6" fill="#f5c542"/>
+    </svg>
+      <span class="qf-c tl"></span><span class="qf-c tr"></span><span class="qf-c bl"></span><span class="qf-c br"></span>
+      <span class="qf-lant l1"><svg viewBox="0 0 48 176" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="lgL2" x1="24" y1="34" x2="24" y2="124" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#fbe39a"/><stop offset=".5" stop-color="#e8b84b"/><stop offset="1" stop-color="#7d5f22"/>
+        </linearGradient>
+        <radialGradient id="flL2" cx="0" cy="0" r="1" gradientTransform="translate(24 82) scale(10 18)" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#fff8dc" stop-opacity=".95"/><stop offset=".45" stop-color="#f5c542" stop-opacity=".6"/><stop offset="1" stop-color="#f5c542" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <path d="M24 2v20" stroke="#e8b84b" stroke-width="1.4"/>
+      <circle cx="24" cy="8" r="1.9" stroke="#e8b84b" stroke-width="1.1"/>
+      <circle cx="24" cy="15" r="1.9" stroke="#e8b84b" stroke-width="1.1"/>
+      <circle cx="24" cy="24" r="3.7" stroke="#e8b84b" stroke-width="1.4"/>
+      <path d="M24 28v5" stroke="#e8b84b" stroke-width="1.4"/>
+      <path d="M13 34h22l5 12H8z" fill="url(#lgL2)"/>
+      <path d="M10 47h28" stroke="#8a6a26" stroke-width="1"/>
+      <path d="M12 50C4 63 4 92 16 112h16c12-20 12-49 4-62z" fill="rgba(46,31,9,.95)" stroke="url(#lgL2)" stroke-width="1.8"/>
+      <ellipse cx="24" cy="82" rx="13" ry="24" fill="url(#flL2)"/>
+      <ellipse cx="24" cy="82" rx="6" ry="13" fill="#ffe9a8" opacity=".55"/>
+      <path d="M17 54v54M24 52v58M31 54v54" stroke="rgba(232,184,75,.55)" stroke-width=".9"/>
+      <path d="M12 74c4 3 20 3 24 0M12 90c4 3 20 3 24 0" stroke="rgba(232,184,75,.4)" stroke-width=".9"/>
+      <path d="M14 112h20l4 11H10z" fill="url(#lgL2)"/>
+      <path d="M24 123v7" stroke="#e8b84b" stroke-width="1.3"/>
+      <circle cx="24" cy="133" r="3" fill="#f5c542"/>
+      <circle cx="24" cy="143" r="2.4" fill="#e8b84b"/>
+      <circle cx="24" cy="152" r="1.9" fill="#b78e3e"/>
+    </svg></span><span class="qf-lant l2"><svg viewBox="0 0 48 176" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="lgM2" x1="24" y1="34" x2="24" y2="124" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#fbe39a"/><stop offset=".5" stop-color="#e8b84b"/><stop offset="1" stop-color="#7d5f22"/>
+        </linearGradient>
+        <radialGradient id="flM2" cx="0" cy="0" r="1" gradientTransform="translate(24 82) scale(10 18)" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#fff8dc" stop-opacity=".95"/><stop offset=".45" stop-color="#f5c542" stop-opacity=".6"/><stop offset="1" stop-color="#f5c542" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <path d="M24 2v20" stroke="#e8b84b" stroke-width="1.4"/>
+      <circle cx="24" cy="8" r="1.9" stroke="#e8b84b" stroke-width="1.1"/>
+      <circle cx="24" cy="15" r="1.9" stroke="#e8b84b" stroke-width="1.1"/>
+      <circle cx="24" cy="24" r="3.7" stroke="#e8b84b" stroke-width="1.4"/>
+      <path d="M24 28v5" stroke="#e8b84b" stroke-width="1.4"/>
+      <path d="M13 34h22l5 12H8z" fill="url(#lgM2)"/>
+      <path d="M10 47h28" stroke="#8a6a26" stroke-width="1"/>
+      <path d="M12 50C4 63 4 92 16 112h16c12-20 12-49 4-62z" fill="rgba(46,31,9,.95)" stroke="url(#lgM2)" stroke-width="1.8"/>
+      <ellipse cx="24" cy="82" rx="13" ry="24" fill="url(#flM2)"/>
+      <ellipse cx="24" cy="82" rx="6" ry="13" fill="#ffe9a8" opacity=".55"/>
+      <path d="M17 54v54M24 52v58M31 54v54" stroke="rgba(232,184,75,.55)" stroke-width=".9"/>
+      <path d="M12 74c4 3 20 3 24 0M12 90c4 3 20 3 24 0" stroke="rgba(232,184,75,.4)" stroke-width=".9"/>
+      <path d="M14 112h20l4 11H10z" fill="url(#lgM2)"/>
+      <path d="M24 123v7" stroke="#e8b84b" stroke-width="1.3"/>
+      <circle cx="24" cy="133" r="3" fill="#f5c542"/>
+      <circle cx="24" cy="143" r="2.4" fill="#e8b84b"/>
+      <circle cx="24" cy="152" r="1.9" fill="#b78e3e"/>
+    </svg></span><span class="qf-lant r"><svg viewBox="0 0 48 176" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="lgR2" x1="24" y1="34" x2="24" y2="124" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#fbe39a"/><stop offset=".5" stop-color="#e8b84b"/><stop offset="1" stop-color="#7d5f22"/>
+        </linearGradient>
+        <radialGradient id="flR2" cx="0" cy="0" r="1" gradientTransform="translate(24 82) scale(10 18)" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#fff8dc" stop-opacity=".95"/><stop offset=".45" stop-color="#f5c542" stop-opacity=".6"/><stop offset="1" stop-color="#f5c542" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <path d="M24 2v20" stroke="#e8b84b" stroke-width="1.4"/>
+      <circle cx="24" cy="8" r="1.9" stroke="#e8b84b" stroke-width="1.1"/>
+      <circle cx="24" cy="15" r="1.9" stroke="#e8b84b" stroke-width="1.1"/>
+      <circle cx="24" cy="24" r="3.7" stroke="#e8b84b" stroke-width="1.4"/>
+      <path d="M24 28v5" stroke="#e8b84b" stroke-width="1.4"/>
+      <path d="M13 34h22l5 12H8z" fill="url(#lgR2)"/>
+      <path d="M10 47h28" stroke="#8a6a26" stroke-width="1"/>
+      <path d="M12 50C4 63 4 92 16 112h16c12-20 12-49 4-62z" fill="rgba(46,31,9,.95)" stroke="url(#lgR2)" stroke-width="1.8"/>
+      <ellipse cx="24" cy="82" rx="13" ry="24" fill="url(#flR2)"/>
+      <ellipse cx="24" cy="82" rx="6" ry="13" fill="#ffe9a8" opacity=".55"/>
+      <path d="M17 54v54M24 52v58M31 54v54" stroke="rgba(232,184,75,.55)" stroke-width=".9"/>
+      <path d="M12 74c4 3 20 3 24 0M12 90c4 3 20 3 24 0" stroke="rgba(232,184,75,.4)" stroke-width=".9"/>
+      <path d="M14 112h20l4 11H10z" fill="url(#lgR2)"/>
+      <path d="M24 123v7" stroke="#e8b84b" stroke-width="1.3"/>
+      <circle cx="24" cy="133" r="3" fill="#f5c542"/>
+      <circle cx="24" cy="143" r="2.4" fill="#e8b84b"/>
+      <circle cx="24" cy="152" r="1.9" fill="#b78e3e"/>
+    </svg></span>
+      <svg class="qf-mosque" viewBox="0 0 430 124" fill="none" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <defs>
+        <linearGradient id="mgq2" x1="215" y1="30" x2="215" y2="124" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#f8d67a"/><stop offset=".55" stop-color="#e8b84b"/><stop offset="1" stop-color="#6f551d"/>
+        </linearGradient>
+      </defs>
+      <path d="M26 124C26 62 110 22 215 22C320 22 404 62 404 124" stroke="rgba(232,184,75,.45)" stroke-width="1.6"/>
+      <path d="M40 124C40 70 118 34 215 34C312 34 390 70 390 124" stroke="rgba(232,184,75,.22)" stroke-width="1"/>
+      <g fill="url(#mgq2)">
+        <rect x="20" y="118" width="390" height="6" rx="2"/>
+        <path d="M92 118V64h7v54z"/><path d="M88 64h15l-7.5-12z"/>
+        <path d="M331 118V64h7v54z"/><path d="M327 64h15l-7.5-12z"/>
+        <path d="M120 118V86c0-9 7-16 16-16s16 7 16 16v32z"/>
+        <path d="M278 118V86c0-9 7-16 16-16s16 7 16 16v32z"/>
+        <path d="M154 118V92c0-26 27-46 61-46s61 20 61 46v26z"/>
+        <path d="M215 40c-4-6-4-12 0-18 4 6 4 12 0 18z"/>
+        <path d="M141 118V96c0-7 5-12 12-12s12 5 12 12v22z"/>
+        <path d="M265 118V96c0-7 5-12 12-12s12 5 12 12v22z"/>
+      </g>
+      <path d="M215 46v-8" stroke="#f5c542" stroke-width="1.4"/>
+    </svg>
+    </div>
+    <div class="qbody rbody">
+      <div class="rhead">
+        <h2>الرقية الشرعية</h2>
+        <p>الرقية الشرعية هي القرآن وأدعية النبي صلى الله عليه وسلم الصحيحة. انت اللي بتقراها على نفسك، وانت واثق إن الله هو اللي يشفي.</p>
+      </div>
+      <div class="rscroll">
+        <div class="sec-title"><span>من القرآن</span><i></i></div>
+        <div id="ruqyaQuran"></div>
+        <div class="sec-title"><span>من السنة</span><i></i></div>
+        <div id="ruqyaSunna"></div>
+        <div class="sec-title"><span>طريقة الرقية</span><i></i></div>
+        <div id="ruqyaSteps"></div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <div class="reader" id="reader">
@@ -839,7 +1035,7 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
       </svg>
       <div>
         <b class="lat">ISLAMIC</b>
-        <span id="dHijri">—</span>
+        <span id="dHijri">تذكّروا صغيري بدعوة</span>
       </div>
     </div>
     <div class="d-rule"></div>
@@ -1034,9 +1230,11 @@ function cityDate(tz) {
 }
 function hijri(dt) {
   try {
-    return new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura-nu-latn', {
+    var t = new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura-nu-latn', {
       timeZone: S.tz, day: 'numeric', month: 'long', year: 'numeric'
-    }).format(dt) + ' هـ';
+    }).format(dt);
+    t = t.replace(/هـ/g, ' ').replace(/\s+/g, ' ').trim();
+    return t + ' هـ';
   } catch (e) { return ''; }
 }
 var AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
@@ -1104,7 +1302,7 @@ function renderHero() {
   var t = fmtTime(n.at).split(' ');
   el('hero').innerHTML = corners() +
     '<div class="hero-top">' +
-      '<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>' + esc(S.place) + '</b></span>' +
+      '<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>' + esc(S.place) + '</b><i class="cdot"></i><span class="cdate">' + esc(hijri(new Date())) + '</span></span>' +
     '</div>' +
     '<div class="hero-label">الصلاة القادمة</div>' +
     '<div class="hero-name">' + n.name + '</div>' +
@@ -2127,6 +2325,146 @@ function renderHealCat(id) {
     '<span class="src-note">' + NOTE_NUM + '</span>';
 }
 
+/* ---------- الرقية الشرعية ---------- */
+/* الآيات بمراجع سورة:آية بس، والنص بيتقرأ من QURAN (نص تنزيل المثبت في التطبيق).
+   الأدعية نصها من الصحيحين والسنن زي ما هو مكتوب في المصدر، والمصدر تحت كل واحد. */
+var RUQYA_QURAN = [
+  { t: 'الفاتحة', s: 1, a: 1, b: 7 },
+  { t: 'آية الكرسي', s: 2, a: 255, b: 255 },
+  { t: 'أواخر سورة البقرة', s: 2, a: 285, b: 286 },
+  { t: 'سورة الإخلاص', s: 112, a: 1, b: 4 },
+  { t: 'سورة الفلق', s: 113, a: 1, b: 5 },
+  { t: 'سورة الناس', s: 114, a: 1, b: 6 }
+];
+
+var RUQYA_SUNNA = [
+  {
+    t: 'دعاء المرض',
+    x: 'أَذْهِبِ الْبَاسَ رَبَّ النَّاسِ، اشْفِ وَأَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا',
+    src: 'متفق عليه — رواه البخاري ومسلم'
+  },
+  {
+    t: 'رقية جبريل عليه السلام',
+    x: 'بِاسْمِ اللَّهِ أَرْقِيكَ، مِنْ كُلِّ شَيْءٍ يُؤْذِيكَ، مِنْ شَرِّ كُلِّ نَفْسٍ أَوْ عَيْنِ حَاسِدٍ، اللَّهُ يَشْفِيكَ، بِاسْمِ اللَّهِ أَرْقِيكَ',
+    src: 'رواه مسلم'
+  },
+  {
+    t: 'الاستعاذة بكلمات الله التامات',
+    x: 'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',
+    src: 'رواه مسلم'
+  },
+  {
+    t: 'بسم الله الذي لا يضر مع اسمه شيء',
+    x: 'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',
+    src: 'رواه أبو داود والترمذي'
+  },
+  {
+    t: 'دعاء المريض',
+    x: 'أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ',
+    note: 'تقال سبع مرات',
+    src: 'رواه الترمذي'
+  },
+  {
+    t: 'الرقية عند موضع الألم',
+    x: 'بِسْمِ اللَّهِ\nأَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ',
+    note: 'تحط يدك على موضع الألم، وتقول «بسم الله» ثلاث مرات، وبعدها «أعوذ بالله وقدرته من شر ما أجد وأحاذر» سبع مرات',
+    src: 'رواه مسلم'
+  }
+];
+
+var RUQYA_STEPS = [
+  { t: 'اقرأ على نفسك', d: 'اقعد في مكان هادي، واستحضر إنك بتستشفي بالله، واقرأ الآيات والأدعية بصوت تسمعه.' },
+  { t: 'انفث في كفيك وامسح', d: 'بعد القراءة انفث نفَس خفيف في كفيك، وامسح بيهم على اللي بيتألم من جسمك — تلات مرات.' },
+  { t: 'اقرأ على ماء أو زيت', d: 'اقرأ على ماء أو زيت، واشرب منه أو ادهن بيه الموضع اللي بيتألم.' },
+  { t: 'كرر عند الألم', d: 'كل ما تحس بالألم ارجع اقرأ تاني، وكمان الصبح وقبل النوم.' }
+];
+
+function ruqyaVerse(ref) {
+  var su = QURAN[ref[0] - 1], from = ref[1], to = ref[2] || ref[1], parts = [], a;
+  if (!su) return { html: '', text: '' };
+  for (a = from; a <= to; a++) {
+    if (su[2][a - 1]) parts.push(su[2][a - 1].replace(/^[\s\u06DE]+/, ''));
+  }
+  return {
+    html: parts.join(' <span class="av">\u06DE</span> '),
+    text: parts.join(' ')
+  };
+}
+
+function rcopyHtml() {
+  return '<button class="rcopy" type="button">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+    '<rect x="8.4" y="8.4" width="11" height="11" rx="2.2"/><path d="M15.6 5.4H6.6a1.8 1.8 0 0 0-1.8 1.8v9"/></svg>' +
+    '<span>نسخ</span></button>';
+}
+
+function copyRuqya(t) {
+  function ok() { toast('تم النسخ'); }
+  function fb() {
+    var ta = document.createElement('textarea');
+    ta.value = t;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var good = false;
+    try { good = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    toast(good ? 'تم النسخ' : 'مش قادر أنسخ — حدد النص وانسخه بإيدك');
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(ok, fb);
+  } else fb();
+}
+
+function bindRuqyaCopy(id, texts) {
+  var box = el(id);
+  if (!box) return;
+  box.querySelectorAll('.rcopy').forEach(function (b, i) {
+    b.onclick = function () { copyRuqya(texts[i]); };
+  });
+}
+
+function renderRuqya() {
+  var i, q = '', qt = [], st = '', qd = '', dt = [];
+
+  for (i = 0; i < RUQYA_QURAN.length; i++) {
+    var it = RUQYA_QURAN[i], su = QURAN[it.s - 1];
+    if (!su) continue;
+    var vv = ruqyaVerse([it.s, it.a, it.b]);
+    if (!vv.text) continue;
+    var rng = it.a === it.b ? 'الآية ' + arNum(it.a) : 'الآيات ' + arNum(it.a) + '–' + arNum(it.b);
+    qt.push(vv.text);
+    q += '<div class="rcard">' +
+      '<div class="rchd"><b class="rt">' + esc(it.t) + '</b>' + rcopyHtml() + '</div>' +
+      '<div class="rtx">﴿\u00A0' + vv.html + '\u00A0﴾</div>' +
+      '<div class="rsrc">سورة ' + esc(su[0]) + ' — ' + rng + '</div>' +
+    '</div>';
+  }
+  el('ruqyaQuran').innerHTML = q;
+  bindRuqyaCopy('ruqyaQuran', qt);
+
+  for (i = 0; i < RUQYA_SUNNA.length; i++) {
+    var d = RUQYA_SUNNA[i];
+    dt.push(d.x + (d.note ? '\n' + d.note : ''));
+    qd += '<div class="rcard">' +
+      '<div class="rchd"><b class="rt">' + esc(d.t) + '</b>' + rcopyHtml() + '</div>' +
+      '<div class="rtx">' + esc(d.x) + '</div>' +
+      (d.note ? '<div class="rnote">' + esc(d.note) + '</div>' : '') +
+      '<div class="rsrc">' + esc(d.src) + '</div>' +
+    '</div>';
+  }
+  el('ruqyaSunna').innerHTML = qd;
+  bindRuqyaCopy('ruqyaSunna', dt);
+
+  RUQYA_STEPS.forEach(function (s, n) {
+    st += '<div class="rstep"><span class="sn">' + arNum(n + 1) + '</span>' +
+      '<div class="sb"><b>' + esc(s.t) + '</b><p>' + esc(s.d) + '</p></div></div>';
+  });
+  el('ruqyaSteps').innerHTML = st;
+}
+
 /* ---------- sections ---------- */
 /* To add a section: add one entry here, add its <section class="view" id="view-<id>"> in the
    markup, and give it a render function called from go(). Nothing else changes. */
@@ -2146,6 +2484,10 @@ var SECTIONS = [
   {
     id: 'heal', label: 'عالج نفسك بالقرآن',
     icon: '<path d="M12 7.2C10.2 5.8 7.5 5.4 5 5.9v11c2.5-.5 5.2-.1 7 1.3 1.8-1.4 4.5-1.8 7-1.3v-11c-2.5-.5-5.2-.1-7 1.3z"/><path d="M12 7.2v11"/><path d="M17.4 2.6l.7 1.7 1.8.2-1.4 1.2.4 1.8-1.5-.9-1.5.9.4-1.8-1.4-1.2 1.8-.2z" stroke-width="1.1"/>'
+  },
+  {
+    id: 'ruqya', label: 'الرقية الشرعية',
+    icon: '<path d="M12 3.1l6.7 2.6v6.1c0 4.1-2.8 7.1-6.7 8.9-3.9-1.8-6.7-4.8-6.7-8.9V5.7z"/><path d="M13.7 9.1a3.1 3.1 0 1 0 0 5.6 3.9 3.9 0 1 1 0-5.6z" stroke-width="1.2"/><path d="M9.4 6.6l.5 1.2 1.3.1-.9.9.3 1.3-1.2-.6-1.2.6.3-1.3-.9-.9 1.3-.1z" stroke-width=".9"/>'
   },
   {
     id: 'quran', label: 'القرآن',
@@ -2169,8 +2511,6 @@ function openDrawer() {
   el('drawer').classList.add('open');
   el('drawer').setAttribute('aria-hidden', 'false');
   el('btnMenu').setAttribute('aria-expanded', 'true');
-  var h = el('dHijri');
-  if (h) h.textContent = hijri(new Date());
 }
 function closeDrawer() {
   el('drawer').classList.remove('open');
@@ -2188,17 +2528,17 @@ function go(path) {
     var b = el('navList') && el('navList').querySelector('.d-item[data-tab="' + t + '"]');
     if (b) b.classList.toggle('on', t === tab);
   });
-  document.body.classList.toggle('qmode', tab === 'quran');
+  document.body.classList.toggle('qmode', tab === 'quran' || tab === 'ruqya');
   var hp = '#/' + tab + (sub ? '/' + sub : '');
   if (location.hash !== hp) history.replaceState(null, '', hp);
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   if (tab === 'qibla') renderQibla();
   if (tab === 'adhkar') renderAdhkar();
   if (tab === 'heal') { healCat = sub; renderHeal(); }
+  if (tab === 'ruqya') renderRuqya();
 }
 function renderAll() {
   renderHero(); renderTimes(); renderQibla(); renderAdhkar(); renderSurahs(); renderHeal();
-  el('hijri').textContent = hijri(new Date());
 }
 
 /* ---------- geolocation ---------- */
