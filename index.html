@@ -770,10 +770,6 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
       <div class="qscroll">
         <div id="resumeBox"></div>
         <div class="qcard"><div class="surahs" id="surahList"></div></div>
-        <div class="sec-title"><span>النص</span><i></i></div>
-        <div class="card" style="padding:16px 18px">
-          <p class="src" id="quranSrc"></p>
-        </div>
       </div>
     </div>
   </section>
@@ -1302,7 +1298,8 @@ function renderSurahs() {
   el('resumeBox').innerHTML = r;
   var rb = el('resumeBtn');
   if (rb) rb.onclick = function () { openSurah(S.last.s, S.last.a); };
-  el('quranSrc').innerHTML = 'نص المصحف الشريف بالرسم العثماني، رواية حفص عن عاصم، من <b>مشروع تنزيل</b> (tanzil.net) ' +
+  var qs = el('quranSrc');
+  if (qs) qs.innerHTML = 'نص المصحف الشريف بالرسم العثماني، رواية حفص عن عاصم، من <b>مشروع تنزيل</b> (tanzil.net) ' +
     'عن طريق واجهة alquran.cloud ‎(/v1/quran/quran-uthmani)‎ — ١١٤ سورة، ٦٢٣٦ آية. ' +
     'اتقارن النص بطبعة عثمانية تانية (quran.com) وطلع مطابق في الحروف بعد تجاهل التشكيل.';
 }
