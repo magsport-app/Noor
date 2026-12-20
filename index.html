@@ -1650,7 +1650,7 @@ body.inner .top-orn{display:none}
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v86</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v88</b></div>
     <div class="ab-srcs">
       <p class="ab-src">نص القرآن الكريم من مشروع تنزيل <bdi>tanzil.net</bdi></p>
       <p class="ab-src">التلاوات من <bdi>mp3quran.net</bdi> و <bdi>cdn.islamic.network</bdi></p>
@@ -4639,7 +4639,7 @@ function renderMualem() {
     h += '</div>';
     body.innerHTML = h;
     var bk = el('muBack');
-    if (bk) bk.onclick = function () { MU.view = 'sheikhs'; renderMualem(); };
+    if (bk) bk.onclick = function () { MU.view = 'sheikhs'; dropLevel('mualem-su'); renderMualem(); };
     body.querySelectorAll('.mu-srow').forEach(function (b) {
       b.onclick = function () {
         var n = +b.getAttribute('data-s');
@@ -4659,6 +4659,7 @@ function renderMualem() {
         MU.recId = b.getAttribute('data-mid');
         try { localStorage.setItem(MU_KEY, MU.recId); } catch (e) {}
         MU.view = 'surahs';
+        pushLevel('mualem-su', function () { MU.view = 'sheikhs'; renderMualem(); });
         renderMualem();
       };
     });
@@ -4727,7 +4728,8 @@ function auUrl(g, it) {
 function auRender() {
   var bar = el('rplayer'); if (!bar) return;
   bar.hidden = !AU.on;
-  if (!AU.on) return;
+  if (!AU.on) { dropLevel('player'); return; }
+  pushLevel('player', function () { auStop(); });
   var it = AU.list[AU.i];
   var pv = el('rpPrev'), nx = el('rpNext');
   if (pv) pv.hidden = AU.list.length <= 1;
@@ -4865,6 +4867,7 @@ function auStop() {
   AU.on = false; AU.playing = false; AU.loading = false; AU.done = false; AU.err = '';
   AU.list = []; AU.i = 0;
   if (AU.url) { try { URL.revokeObjectURL(AU.url); } catch (e) {} AU.url = null; }
+  dropLevel('player');
   var p = el('rplayer'); if (p) p.hidden = true;
   document.body.classList.remove('playing');
   document.querySelectorAll('#muBody .mu-srow.on').forEach(function (x) { x.classList.remove('on'); });
@@ -5019,6 +5022,9 @@ function closeDrawer() {
    an open sheet first, then the previous screen. History holds at most one guard entry,
    so the app can still be exited with back once you are home with nothing open. */
 var NAV = { stack: [], overlays: [], cur: '', lock: 0, unwind: 0, guard: false, fromBack: false };
+/* مستويات جوّه الصفحة نفسها (مش شاشات ومش شيتات): قائمة سور الشيخ، مشغّل الصوت…
+   كل واحد بيتسجّل هنا بدالة بتقفل مستوى واحد، والرجوع بيفكّهم واحد واحد. */
+var LEVELS = [];
 
 function normPath(path) {
   var parts = String(path || '').split('/');
@@ -5048,7 +5054,7 @@ function paint(path) {
   if (tab === 'fasting') renderFasting();
   if (tab === 'ruqya') renderRuqya();
   if (tab === 'ruqya-audio') renderRuqyaAudio();
-  if (tab === 'mualem') { MU.view = 'sheikhs'; renderMualem(); }
+  if (tab === 'mualem') { MU.view = 'sheikhs'; dropLevel('mualem-su', true); renderMualem(); }
   if (tab === 'fav') renderFav();
   updateSubBar();
 }
@@ -5126,7 +5132,16 @@ function closeTopOverlay() {
    المتصفح مش محتاج سطر لكل خطوة: بنسيب سطر واحد احتياطي (guard) طول ما فيه خطوة
    ممكن نرجعها، وكل ضغطة رجوع بتاكل السطر ده وترجع خطوة واحدة وترجّعه تاني.
    كده الرجوع ما يقفزش لمكان غلط، وما بيطلعش من التطبيق وفيه حاجة يرجعلها. */
-function hasStep() { return NAV.overlays.length > 0 || NAV.stack.length > 1; }
+function hasStep() { return LEVELS.length > 0 || NAV.overlays.length > 0 || NAV.stack.length > 1; }
+function pushLevel(id, fn) {
+  dropLevel(id, true);
+  LEVELS.push({ id: id, fn: fn });
+  ensureGuard();
+}
+function dropLevel(id, quiet) {
+  for (var i = LEVELS.length - 1; i >= 0; i--) if (LEVELS[i].id === id) LEVELS.splice(i, 1);
+  if (!quiet) ensureGuard();
+}
 function ensureGuard() {
   if (NAV.guard || !hasStep()) return;
   NAV.guard = true;
@@ -5137,6 +5152,12 @@ function backOne() {
   var dr = el('drawer');
   if (dr && dr.classList.contains('open')) { closeDrawer(); return true; }
   if (closeTopOverlay()) return true;
+  if (LEVELS.length) {
+    var L = LEVELS.pop();
+    try { L.fn(); } catch (e) {}
+    ensureGuard();
+    return true;
+  }
   if (NAV.stack.length > 1) {
     NAV.stack.pop();
     paint(NAV.stack[NAV.stack.length - 1]);
