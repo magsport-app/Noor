@@ -114,13 +114,13 @@ h1,h2,h3,p{margin:0}
 .hero .cn4{bottom:10px;right:10px}
 .hero-top{display:flex;align-items:center;gap:8px;position:relative;z-index:1}
 .chip{
-  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;
+  display:inline-flex;flex-direction:row;direction:rtl;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;
   background:rgba(232,184,75,.10);border:1px solid var(--line-soft);font-size:12px;color:var(--gold-2);
 }
 .chip svg{width:14px;height:14px;color:var(--gold)}
-.chip b{color:var(--gold-2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.chip b{color:var(--gold-2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;unicode-bidi:isolate}
 .chip .cdot{flex:0 0 auto;width:3.5px;height:3.5px;border-radius:50%;background:currentColor;opacity:.55}
-.chip .cdate{flex:0 0 auto;font-size:11px;color:var(--gold);opacity:.92;white-space:nowrap;letter-spacing:.1px}
+.chip .cdate{flex:0 0 auto;font-size:11px;color:var(--gold);opacity:.92;white-space:nowrap;letter-spacing:.1px;unicode-bidi:isolate;direction:rtl}
 .hero-label{position:relative;z-index:1;margin-top:18px;font-size:12.5px;color:var(--muted);letter-spacing:.6px}
 .hero-name{position:relative;z-index:1;font-size:24px;font-weight:700;color:var(--gold-2);line-height:1.3;margin-top:2px}
 .hero-time{
@@ -1228,6 +1228,9 @@ function cityDate(tz) {
   var a = p.split('-');
   return { y: +a[0], m: +a[1], d: +a[2], key: p };
 }
+function arDigits(t) {
+  return String(t).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+}
 function hijri(dt) {
   try {
     var t = new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura-nu-latn', {
@@ -1302,7 +1305,7 @@ function renderHero() {
   var t = fmtTime(n.at).split(' ');
   el('hero').innerHTML = corners() +
     '<div class="hero-top">' +
-      '<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>' + esc(S.place) + '</b><i class="cdot"></i><span class="cdate">' + esc(hijri(new Date())) + '</span></span>' +
+      '<span class="chip" dir="rtl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b class="cplace" dir="rtl">' + esc(S.place) + '</b><i class="cdot"></i><span class="cdate" dir="rtl">' + esc(arDigits(hijri(new Date()))) + '</span></span>' +
     '</div>' +
     '<div class="hero-label">الصلاة القادمة</div>' +
     '<div class="hero-name">' + n.name + '</div>' +
