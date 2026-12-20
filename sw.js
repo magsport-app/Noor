@@ -1,8 +1,16 @@
-const CACHE = 'noor-v88';
+const CACHE = 'noor-v89';
 const AUDIO_CACHE = 'noor-audio-v1';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './fonts/KFGQPC-HAFS.ttf', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).catch(function () {}));
+  /* الإصدار الجديد بياخد المكان على طول، والملفات بتتجاب من الشبكة مش من كاش المتصفح */
+  self.skipWaiting();
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return Promise.all(ASSETS.map(function (u) {
+      return fetch(new Request(u, { cache: 'reload' })).then(function (res) {
+        if (res && res.ok) return c.put(u, res);
+      }).catch(function () {});
+    }));
+  }).catch(function () {}));
 });
 self.addEventListener('message', function (e) {
   if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();

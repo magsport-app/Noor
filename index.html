@@ -1650,7 +1650,7 @@ body.inner .top-orn{display:none}
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v88</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v89</b></div>
     <div class="ab-srcs">
       <p class="ab-src">نص القرآن الكريم من مشروع تنزيل <bdi>tanzil.net</bdi></p>
       <p class="ab-src">التلاوات من <bdi>mp3quran.net</bdi> و <bdi>cdn.islamic.network</bdi></p>
@@ -5403,46 +5403,57 @@ function bindPageSwipe() {
   pruneFired();
 
 
-  var swUpdating = false;
-  function showUpd(w) {
-    var bar = el('updBar');
-    if (!bar || !bar.hidden) return;
-    bar.hidden = false;
-    bar.onclick = function () {
-      bar.hidden = true;
-      swUpdating = true;
-      try { w.postMessage({ type: 'SKIP_WAITING' }); } catch (e) {}
-    };
+  /* ---------- تحديث ذاتي ----------
+     التطبيق المثبّت ممكن يفضل مفتوح أيام، فالنسخة القديمة تفضل شغالة من الكاش.
+     عشان كده: بنسجّل الـ sw من غير كاش، بنسأل عن تحديث مع كل فتحة ومع كل رجوع
+     للتطبيق، ولو نزل إصدار جديد بنفعّله فوراً وبنعمل reload مرة واحدة بس. */
+  var swReloading = false;
+  function swAutoReload() {
+    if (swReloading) return;
+    var last = 0;
+    try { last = +(sessionStorage.getItem('noorReloadAt') || 0); } catch (e) {}
+    if (last && Date.now() - last < 8000) return;      /* حماية من حلقة reload */
+    swReloading = true;
+    try { sessionStorage.setItem('noorReloadAt', String(Date.now())); } catch (e) {}
+    try { location.reload(); } catch (e) {}
   }
-  function watchSW(reg) {
-    if (reg.waiting && navigator.serviceWorker.controller) showUpd(reg.waiting);
+  function swActivate(w) {
+    try { w.postMessage({ type: 'SKIP_WAITING' }); } catch (e) {}
+  }
+  function swWatch(reg) {
+    if (reg.waiting && navigator.serviceWorker.controller) swActivate(reg.waiting);
     reg.addEventListener('updatefound', function () {
       var nw = reg.installing;
       if (!nw) return;
       nw.addEventListener('statechange', function () {
-        if (nw.state === 'installed' && navigator.serviceWorker.controller) showUpd(nw);
+        if (nw.state === 'installed' && navigator.serviceWorker.controller) swActivate(nw);
       });
     });
+  }
+  function swCheck() {
+    var reg = window.__swReg;
+    if (!reg) return;
+    try { reg.update().catch(function () {}); } catch (e) {}
+    if (reg.waiting) swActivate(reg.waiting);
   }
   bindAyahSheet();
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-    var reloading = false, hadCtrl = !!navigator.serviceWorker.controller;
+    var hadCtrl = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange', function () {
-      if (reloading || (!hadCtrl && !swUpdating)) return;
-      reloading = true;
-      location.reload();
+      if (!hadCtrl) return;      /* أول تثبيت: مفيش نسخة قديمة نحدّثها */
+      swAutoReload();
     });
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js', { scope: './' }).then(function (reg) {
+      navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).then(function (reg) {
         window.__swReg = reg;
-        watchSW(reg);
-        reg.update().catch(function () {});
+        swWatch(reg);
+        swCheck();
       }).catch(function () {});
     });
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden && window.__swReg) window.__swReg.update().catch(function () {});
-    });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) swCheck(); });
+    window.addEventListener('focus', swCheck);
+    setInterval(swCheck, 30 * 60 * 1000);
   }
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
