@@ -2106,7 +2106,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v137</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v138</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
   </div>
 </div>
@@ -2905,14 +2905,14 @@ function renderSalah() {
     var total = 0, doneAll = 0, riqIdx = -1, st0 = adhState('salah');
     var rs0 = el('salahReset'); if (rs0) rs0.style.display = '';
     for (i = 0; i < gs.length; i++) if (gs[i].h === RIZQ_H) { riqIdx = i; break; }
-    /* «دعاء الرزق» أول قسم في الأدعية */
+    /* «أدعيتي» أول قسم في الأدعية، بعده «دعاء الرزق» */
+    out += catRow('mine', 'أدعيتي', MINE.length ? arPlural(MINE.length, 'دعاء واحد', 'دعاءان', 'أدعية', 'دعاءً') : 'لسه فاضي', SALAH_ICO);
     if (riqIdx >= 0) {
       gr = gs[riqIdx];
       gr.items.forEach(function (it) { if ((st0[it.id] || 0) >= it.r) doneAll++; });
       total += gr.items.length;
       out += catRow('c' + riqIdx, gr.h, groupSmall(gr.items, st0, true), SALAH_ICO);
     }
-    out += catRow('mine', 'أدعيتي', MINE.length ? arPlural(MINE.length, 'دعاء واحد', 'دعاءان', 'أدعية', 'دعاءً') : 'لسه فاضي', SALAH_ICO);
     out += catRow('dua', 'أدعية الأنبياء', arPlural(ISLAM.dua.length, 'دعاء واحد', 'دعاءان', 'أدعية', 'دعاءً'), SALAH_ICO);
     for (i = 0; i < gs.length; i++) {
       if (i === riqIdx) continue;
