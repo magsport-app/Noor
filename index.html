@@ -894,13 +894,23 @@ body.playing #view-quran .qscroll{padding-bottom:104px}#view-ruqya .rplay.on, #v
 /* ---------- مشغّل التلاوة ---------- */
 .reader-body{flex:1 1 auto;min-height:0}
 .rplayer{position:fixed;left:0;right:0;bottom:0;z-index:62;flex:0 0 auto;border-top:1px solid rgba(232,184,75,.18);
-  background:linear-gradient(180deg,rgba(16,15,12,.97),rgba(6,6,6,.99));
+  background:linear-gradient(180deg,#100f0c,#060606);
   box-shadow:0 -10px 26px rgba(0,0,0,.45);
   padding:9px 16px calc(9px + env(safe-area-inset-bottom))}
 .rplayer[hidden]{display:none}
 .rp-top{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:7px}
 .rp-t.err{color:#f0a35a}
-.rp-bar{height:4px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.rp-bar{height:4px;border-radius:99px;background:rgba(255,255,255,.09);overflow:visible;position:relative;direction:ltr}
+.rp-seek{position:absolute;left:-2px;right:-2px;top:-10px;width:calc(100% + 4px);height:26px;margin:0;background:transparent;
+  -webkit-appearance:none;appearance:none;opacity:1;touch-action:pan-y;direction:ltr}
+.rp-seek:disabled{opacity:.35}
+.rp-seek::-webkit-slider-runnable-track{height:26px;background:transparent}
+.rp-seek::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:5.5px;border-radius:50%;
+  background:#f8da84;border:2px solid #17110a;box-shadow:0 0 0 1px rgba(232,184,75,.55),0 2px 6px rgba(0,0,0,.5)}
+.rp-seek::-moz-range-track{height:26px;background:transparent}
+.rp-seek::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#f8da84;border:2px solid #17110a}
+.rp-times{display:flex;align-items:center;justify-content:space-between;direction:ltr;margin-top:6px;
+  font-size:11px;color:#d6c193;letter-spacing:.5px;text-shadow:0 1px 3px rgba(0,0,0,.9)}
 .rp-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#dfa93a,#f8da84);border-radius:99px;transition:width .2s linear}
 .rp-b[hidden]{display:none!important}
 .rp-btns{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:9px}
@@ -1522,7 +1532,7 @@ body.inner .top-orn{display:none}
   <section class="view" id="view-ruqya-audio">
     <div class="qbody">
       <div class="rhead">
-        <h2>الرقية الشرعية صوت</h2>
+        <h2>الرقية الشرعية صوتى</h2>
       </div>
       <div class="rscroll">
         <div id="ruqyaAudioTop"></div>
@@ -1571,7 +1581,10 @@ body.inner .top-orn{display:none}
       <span class="rp-t" id="rpState">متوقف</span>
       <span class="rp-c" id="rpCount"></span>
     </div>
-    <div class="rp-bar"><i id="rpFill"></i></div>
+    <div class="rp-bar"><i id="rpFill"></i>
+      <input class="rp-seek" id="rpSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="التقدّم في التلاوة">
+    </div>
+    <div class="rp-times"><span id="rpCur">٠:٠٠</span><span id="rpDur">—</span></div>
     <div class="rp-btns">
       <button class="rp-b" id="rpPrev" type="button" aria-label="الآية السابقة">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.4 5.6v12.8c0 .5-.6.8-1 .5L8.6 12.5c-.4-.3-.4-.9 0-1.2l7.8-6.2c.4-.3 1 0 1 .5z"/><rect x="5.6" y="5.2" width="1.9" height="13.6" rx=".9"/></svg>
@@ -1738,7 +1751,7 @@ body.inner .top-orn{display:none}
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v102</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v103</b></div>
     <div class="ab-srcs">
       <p class="ab-src">نص القرآن الكريم من مشروع تنزيل <bdi>tanzil.net</bdi></p>
       <p class="ab-src">التلاوات من <bdi>mp3quran.net</bdi> و <bdi>cdn.islamic.network</bdi></p>
@@ -4694,7 +4707,9 @@ var QA_LIST = [
   { id: 'ghamdi',   n: 'سعد الغامدي',          srv: 'https://cdn.mp3quran.net/audio/saad-ghamdi/r1/' },
   { id: 'dosari',   n: 'ياسر الدوسري',         srv: 'https://cdn.mp3quran.net/audio/yasser-dosari/r1/' },
   { id: 'basit',    n: 'عبدالباسط عبدالصمد',   srv: 'https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/' },
-  { id: 'jalil',    n: 'خالد الجليل',          srv: 'https://cdn.mp3quran.net/audio/khalid-jalil/r1/' }
+  { id: 'jalil',    n: 'خالد الجليل',          srv: 'https://cdn.mp3quran.net/audio/khalid-jalil/r1/' },
+  { id: 'mousa',    n: 'عبدالله الموسى',       srv: 'https://cdn.mp3quran.net/audio/abdullah-mousa/r1/' },
+  { id: 'baleela',  n: 'بندر بليله',           srv: 'https://cdn.mp3quran.net/audio/bandar-baleela/r1/' }
 ];
 var QA_KEY = 'noor_reciter_qaudio';
 var QA = { recId: 'afasy', view: 'reciters', playingRec: '' };
@@ -4712,6 +4727,7 @@ function qaLoadReciter() {
 function qaPlay(s) {
   auStop();
   QA.playingRec = QA.recId;
+  /* سورة واحدة في المشغّل: مفيش «التالي/السابق»، واللي تخلص بيقف عندها */
   AU.list = [{ s: s, a: 1, g: 0 }];
   AU.on = true; AU.mode = 'qaudio';
   auLoad(0, true);
@@ -5002,11 +5018,36 @@ function auRender() {
   if (fill && !AU.playing && !AU.loading) fill.style.width = '0%';
 }
 
+function auFmtTime(sec) {
+  var s = Math.round(sec || 0);
+  if (!isFinite(s) || s < 0) s = 0;
+  var m = Math.floor(s / 60), r = s % 60;
+  return arNum(m) + ':' + (r < 10 ? '٠' : '') + arNum(r);
+}
 function auProgress() {
-  var fill = el('rpFill'), a = AU_AUDIO;
-  if (!fill || !a) return;
-  var d = a.duration || 0;
-  fill.style.width = d ? Math.min(100, (a.currentTime / d) * 100).toFixed(1) + '%' : '0%';
+  var a = AU_AUDIO;
+  if (!a) return;
+  var fill = el('rpFill'), inp = el('rpSeek'), cur = el('rpCur'), dur = el('rpDur');
+  var d = a.duration, t = a.currentTime || 0;
+  var has = !!(d && isFinite(d) && d > 0);
+  if (fill) fill.style.width = has ? Math.min(100, (t / d) * 100).toFixed(1) + '%' : '0%';
+  if (inp) {
+    inp.disabled = !has;
+    inp.style.opacity = has ? '1' : '.35';
+    if (has && document.activeElement !== inp) inp.value = Math.round((t / d) * 1000);
+  }
+  if (cur) cur.textContent = auFmtTime(t);
+  if (dur) dur.textContent = has ? auFmtTime(d) : '—';
+}
+/* سحب شريط التقدّم بأصبعه لأي نقطة في السورة */
+function auSeek() {
+  var a = AU_AUDIO, inp = el('rpSeek');
+  if (!a || !inp) return;
+  var d = a.duration;
+  if (!d || !isFinite(d) || d <= 0) return;
+  var v = +inp.value / 1000;
+  try { a.currentTime = Math.max(0, Math.min(d - 0.15, v * d)); } catch (e) {}
+  auProgress();
 }
 
 function auScrollTo(node) {
@@ -5074,7 +5115,8 @@ function auPrev() { if (AU.i > 0) auLoad(AU.i - 1, true); }
 function auFinish() {
   AU.playing = false; AU.loading = false; AU.done = true;
   auRender();
-  toast(AU.mode === 'ruqya-audio' && auRuqFile() ? 'خلصت التلاوة — ربنا يتقبل' : 'خلص ورد النهاردة — ربنا يتقبل');
+  toast(AU.mode === 'qaudio' || (AU.mode === 'ruqya-audio' && auRuqFile())
+    ? 'خلصت التلاوة — ربنا يتقبل' : 'خلص ورد النهاردة — ربنا يتقبل');
 }
 function auToggle() {
   if (!AU.on) return;
@@ -5625,7 +5667,7 @@ var SECTIONS = [
     icon: '<path d="M12 6.6C9.9 4.9 6.7 4.4 3.6 5v13.2c3.1-.6 6.3-.1 8.4 1.6 2.1-1.7 5.3-2.2 8.4-1.6V5c-3.1-.6-6.3-.1-8.4 1.6z"/><path d="M12 6.6v13.2"/><path d="M6.4 8.6c1.3-.1 2.6.1 3.8.6M6.4 11.8c1.3-.1 2.6.1 3.8.6" opacity=".7"/><path d="M17.6 8.6c-1.3-.1-2.6.1-3.8.6M17.6 11.8c-1.3-.1-2.6.1-3.8.6" opacity=".7"/>'
   },
   {
-    id: 'quran-audio', label: 'المصحف الشريف صوت',
+    id: 'quran-audio', label: 'المصحف الشريف صوتى',
     icon: '<path d="M12 6.6C9.9 4.9 6.7 4.4 3.6 5v13.2c3.1-.6 6.3-.1 8.4 1.6 2.1-1.7 5.3-2.2 8.4-1.6V5c-3.1-.6-6.3-.1-8.4 1.6z"/><path d="M12 6.6v13.2"/><path d="M8.4 11.4l3.6 2-3.6 2z" stroke-width="1.1"/><path d="M14.6 10.8c.9.7.9 3.1 0 3.8" stroke-width="1.1"/>'
   },
   {
@@ -5669,7 +5711,7 @@ var SECTIONS = [
     icon: '<path d="M12 3.1l6.7 2.6v6.1c0 4.1-2.8 7.1-6.7 8.9-3.9-1.8-6.7-4.8-6.7-8.9V5.7z"/><path d="M13.7 9.1a3.1 3.1 0 1 0 0 5.6 3.9 3.9 0 1 1 0-5.6z" stroke-width="1.2"/><path d="M9.4 6.6l.5 1.2 1.3.1-.9.9.3 1.3-1.2-.6-1.2.6.3-1.3-.9-.9 1.3-.1z" stroke-width=".9"/>'
   },
   {
-    id: 'ruqya-audio', label: 'الرقية الشرعية صوت',
+    id: 'ruqya-audio', label: 'الرقية الشرعية صوتى',
     icon: '<path d="M12 3.1l6.7 2.6v6.1c0 4.1-2.8 7.1-6.7 8.9-3.9-1.8-6.7-4.8-6.7-8.9V5.7z"/><path d="M10.2 9.6l4.9 2.6-4.9 2.6z" stroke-width="1.1"/><path d="M8.2 18.9c1.2.6 2.5.9 3.8.9s2.6-.3 3.8-.9" opacity=".5" stroke-width="1"/>'
   },
 ];
@@ -5969,6 +6011,10 @@ function boot() {
   if (el('rpPlay')) el('rpPlay').onclick = auToggle;
   if (el('rpPrev')) el('rpPrev').onclick = auPrev;
   if (el('rpNext')) el('rpNext').onclick = auNext;
+  if (el('rpSeek')) {
+    el('rpSeek').oninput = auSeek;
+    el('rpSeek').onchange = auSeek;
+  }
   if (el('rpRetry')) el('rpRetry').onclick = function () { auLoad(AU.i, true); };
   if (el('rpClose')) el('rpClose').onclick = auStop;
   if (el('pgPrev')) el('pgPrev').onclick = function () { openPage(readerPage - 1); };
