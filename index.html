@@ -157,16 +157,24 @@ body:not(.inner) #btnMenu .menu-cap{display:block}
 /* ---------- times ---------- */
 .times{margin-top:2px}
 .row{
-  position:relative;display:grid;grid-template-columns:30px 1fr auto auto;align-items:center;gap:12px;
+  position:relative;display:grid;grid-template-columns:26px minmax(0,1fr) 46px 78px;align-items:center;gap:10px;
   padding:16px 16px;border-radius:18px;border:1px solid var(--line-soft);
   background:linear-gradient(180deg,rgba(21,18,14,.68),rgba(11,10,8,.84));
   margin-bottom:10px;box-shadow:0 10px 22px rgba(0,0,0,.22);
 }
 .row .ico{width:26px;height:26px;color:var(--gold);display:grid;place-items:center}
 .row .ico svg{width:24px;height:24px}
-.row .nm{font-family:var(--naskh);font-size:22px;font-weight:400;line-height:1.45;color:var(--text)}
-.row .st{font-size:11px;color:var(--gold);opacity:.85}
-.row .tm{font-size:17px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.row .nm{
+  display:block;width:100%;min-width:0;box-sizing:border-box;
+  height:64px;min-height:64px;max-height:64px;line-height:62px;text-align:center;
+  padding:0 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  border-radius:15px;border:1px solid var(--line-soft);
+  background:linear-gradient(180deg,rgba(26,23,18,.86),rgba(18,16,12,.86));
+  box-shadow:0 8px 18px rgba(0,0,0,.26);
+  font-family:var(--naskh);font-size:22px;font-weight:400;line-height:1.45;color:var(--text)
+}
+.row .st{width:46px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;color:var(--gold);opacity:.85}
+.row .tm{width:78px;text-align:center;white-space:nowrap;overflow:hidden;font-size:17px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
 .row.next{
   border-color:var(--line);
   background:linear-gradient(180deg,rgba(232,184,75,.34),rgba(19,17,13,.92));
@@ -242,7 +250,7 @@ body:not(.inner) #btnMenu .menu-cap{display:block}
 .search input:focus{border-color:var(--line);background:rgba(18,16,12,.8)}
 .search svg{position:absolute;inset-inline-start:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--gold);opacity:.8}
 .surahs{display:block}
-.surah{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:13px;padding:13px 15px;border-bottom:1px solid var(--line-faint);text-align:right;width:100%}
+.surah{display:grid;grid-template-columns:44px minmax(0,1fr) 74px;align-items:center;gap:13px;padding:13px 15px;border-bottom:1px solid var(--line-faint);text-align:right;width:100%}
 .surah:last-child{border-bottom:0}
 .surah .num{
   width:38px;height:38px;display:grid;place-items:center;font-size:13px;color:var(--gold-2);
@@ -250,9 +258,17 @@ body:not(.inner) #btnMenu .menu-cap{display:block}
   font-variant-numeric:tabular-nums;transform:rotate(45deg);
 }
 .surah .num span{transform:rotate(-45deg);display:block}
-.surah .nm{display:block;font-size:15.5px;font-weight:600;color:var(--text)}
+.surah .nm{
+  display:block;width:100%;min-width:0;box-sizing:border-box;
+  height:64px;min-height:64px;line-height:62px;text-align:center;
+  padding:0 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  border-radius:15px;border:1px solid var(--line-soft);
+  background:linear-gradient(180deg,rgba(26,23,18,.86),rgba(18,16,12,.86));
+  box-shadow:0 8px 18px rgba(0,0,0,.26);
+  font-size:15.5px;font-weight:600;color:var(--text)
+}
 .surah .meta{display:block;font-size:11px;color:var(--muted-2);margin-top:1px}
-.surah .ct{font-size:11.5px;color:var(--gold);background:rgba(232,184,75,.08);border:1px solid var(--line-faint);padding:3px 10px;border-radius:99px;font-variant-numeric:tabular-nums}
+.surah .ct{width:74px;text-align:center;box-sizing:border-box;white-space:nowrap;font-size:11.5px;color:var(--gold);background:rgba(232,184,75,.08);border:1px solid var(--line-faint);padding:3px 10px;border-radius:99px;font-variant-numeric:tabular-nums}
 .resume{
   display:flex;align-items:center;gap:11px;padding:14px 16px;margin-bottom:14px;border-radius:16px;
   background:linear-gradient(270deg,rgba(232,184,75,.16),rgba(232,184,75,.03));
@@ -708,7 +724,7 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
 #view-quran .qscroll::-webkit-scrollbar{width:0;height:0}
 #view-quran .qcard{border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
 #view-quran .surahs{padding:0}
-#view-quran .surah{grid-template-columns:48px 1fr auto;gap:13px;padding:9px 13px;border-radius:10px;
+#view-quran .surah{grid-template-columns:48px minmax(0,1fr) 84px;gap:13px;padding:9px 13px;border-radius:10px;
   margin:0 14px 4px;width:calc(100% - 28px);box-sizing:border-box;border:1px solid rgba(232,184,75,.42);
   background:linear-gradient(180deg,rgba(232,184,75,.05),var(--card))}
 #view-quran .surah:active{background:rgba(232,184,75,.08)}
@@ -719,7 +735,7 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
 #view-quran .surah .num span{transform:none}
 #view-quran .surah .nm{font-family:var(--naskh);font-size:25px;font-weight:400;line-height:1.45;color:var(--text);letter-spacing:0}
 #view-quran .surah .meta{font-size:11.5px;color:#e0b25a;margin-top:3px}
-#view-quran .surah .ct{font-size:13px;color:var(--gold-2);border:2px solid rgba(232,184,75,.8);
+#view-quran .surah .ct{width:84px;text-align:center;box-sizing:border-box;padding:7px 0;font-size:13px;color:var(--gold-2);border:2px solid rgba(232,184,75,.8);
   background:rgba(232,184,75,.05);padding:7px 16px;border-radius:99px;white-space:nowrap;
   box-shadow:0 0 14px rgba(232,184,75,.16),inset 0 0 10px rgba(245,197,66,.05)}
 #view-quran .qscroll>.sec-title{margin:22px 18px 12px}
@@ -2124,7 +2140,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v141</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v142</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
   </div>
 </div>
