@@ -126,10 +126,11 @@ h1,h2,h3,p{margin:0}
 .chip.chip-date{padding:6px 12px;justify-content:center}
 .chip.chip-date .cdate{font-size:12px;font-weight:600;color:var(--gold-2);opacity:1}
 .hero-label{position:relative;z-index:1;margin-top:18px;font-size:12.5px;color:var(--muted);letter-spacing:.6px}
-.hero-name{position:relative;z-index:1;font-size:24px;font-weight:700;color:var(--gold-2);line-height:1.3;margin-top:2px}
+.hero-name{position:relative;z-index:1;font-size:24px;font-weight:700;color:var(--gold-2);line-height:1.3;margin-top:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hero-time{
   position:relative;z-index:1;display:flex;align-items:baseline;justify-content:center;gap:8px;
   font-size:64px;font-weight:700;line-height:1;letter-spacing:1px;margin:8px 0 4px;
+  max-width:100%;overflow:hidden;flex-wrap:nowrap;
   background:linear-gradient(180deg,#f6efdc,#edc76a 55%,#b78e3e);
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 4px 14px rgba(232,184,75,.28));
@@ -1594,13 +1595,13 @@ function toast(msg) {
 }
 
 /* ---------- schedule ---------- */
-var NAMES = { fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' };
+var PRAY_NAMES = { fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' };
 var ORDER = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
 var PRAYERS = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
 
 function daySchedule(y, m, d) {
   var t = prayerTimes(y, m, d, S.lat, S.lon);
-  return ORDER.map(function (k) { return { k: k, name: NAMES[k], at: t[k] }; });
+  return ORDER.map(function (k) { return { k: k, name: PRAY_NAMES[k] || 'الصلاة', at: t[k] }; });
 }
 function nowSchedule() {
   var cd = cityDate(S.tz);
@@ -1639,7 +1640,14 @@ function corners() {
 
 function renderHero() {
   var sc = nowSchedule(), n = sc.next;
-  if (!n) { el('hero').innerHTML = '<div class="hero-label">تعذر حساب المواقيت لهذا الموقع</div>'; return; }
+  if (!n || !n.at || isNaN(n.at.getTime())) {
+    el('hero').innerHTML = corners() +
+      '<div class="hero-label">الصلاة القادمة</div>' +
+      '<div class="hero-name">تعذر حساب المواقيت</div>' +
+      '<div class="hero-time" style="font-size:34px">—</div>' +
+      '<div class="hero-count"><span>راجع الموقع أو اختار مدينة من الإعدادات</span></div>';
+    return;
+  }
   var diff = n.at.getTime() - Date.now();
   var prev = lastPrayer();
   var span = prev ? (n.at.getTime() - prev.at.getTime()) : 0;
@@ -1651,8 +1659,8 @@ function renderHero() {
       '<span class="chip chip-date" dir="rtl"><span class="cdate" dir="rtl">' + esc(arDigits(hijri(new Date()))) + '</span></span>' +
     '</div>' +
     '<div class="hero-label">الصلاة القادمة</div>' +
-    '<div class="hero-name">' + n.name + '</div>' +
-    '<div class="hero-time">' + t[0] + '<small>' + t[1] + '</small></div>' +
+    '<div class="hero-name">' + esc(n.name || 'الصلاة') + '</div>' +
+    '<div class="hero-time"><span class="ht-main">' + esc(t[0]) + '</span><small>' + esc(t[1]) + '</small></div>' +
     '<div class="hero-count"><span>باقي</span><b id="cd">' + fmtClock(diff) + '</b></div>' +
     '<div class="bar"><i id="heroBar" style="width:' + pct.toFixed(1) + '%"></i>' +
       '<svg class="bar-orn" viewBox="0 0 20 20"><path d="M10 1.5l3.4 8.5-3.4 8.5-3.4-8.5z" fill="currentColor" opacity=".9"/></svg></div>' +
@@ -1660,7 +1668,26 @@ function renderHero() {
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>' +
       '<span>' + (S.remind > 0 ? 'التنبيه قبل الأذان بـ ' + S.remind + ' دقايق' : 'التنبيه قبل الأذان متوقف') + '</span>' +
     '</div>';
+  fitHeroTime();
 }
+
+/* بيصغّر خط الوقت لحد ما يدخل جوه الكارت — عشان أي مقاس شاشة أو تكبير خط في النظام */
+function fitHeroTime() {
+  var hero = el('hero'); if (!hero) return;
+  var ht = hero.querySelector('.hero-time');
+  if (!ht) return;
+  var main = ht.querySelector('.ht-main'), small = ht.querySelector('small');
+  var box = ht.clientWidth;
+  if (!box || !main) return;
+  var max = window.innerWidth >= 600 ? 70 : 64, min = 30, guard = 0;
+  ht.style.fontSize = max + 'px';
+  function tooWide() {
+    return (main.scrollWidth + (small ? small.offsetWidth : 0) + 14) > ht.clientWidth;
+  }
+  while (tooWide() && max > min && guard++ < 40) { max -= 2; ht.style.fontSize = max + 'px'; }
+}
+window.addEventListener('resize', function () { fitHeroTime(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitHeroTime(); });
 
 function lastPrayer() {
   var now = Date.now(), cd = cityDate(S.tz), i;
@@ -1687,7 +1714,7 @@ function renderTimes() {
     else if (past) st = 'مضت';
     out += '<div class="row ' + (isNext ? 'next' : '') + (past && !isNext ? ' past' : '') + (p.k === 'sunrise' ? ' sunrise' : '') + '">' +
       '<span class="ico">' + icon(p.k) + '</span>' +
-      '<span class="nm">' + p.name + '</span>' +
+      '<span class="nm">' + esc(p.name || 'الصلاة') + '</span>' +
       '<span class="st">' + st + '</span>' +
       '<span class="tm">' + fmtTime(p.at) + '</span>' +
     '</div>';
@@ -3297,7 +3324,7 @@ else khatmaInit();
 /* ---------- أسماء الله الحسنى ---------- */
 /* الأسماء ومعانيها من: المقصد الأسنى في شرح أسماء الله الحسنى — دار الفتوى بأستراليا (darulfatwa.org.au)،
    بترتيب رواية الترمذي. الدليل بيتعرض من نص المصحف المثبت في التطبيق، مش مكتوب هنا. */
-var NAMES = [
+var ASMA = [
   {n:'الله',m:'أي من له الأُلوهِيَّةُ وهو أنه تعالى مُستَحِقٌّ للعبادةِ وهي نهايةُ الخشوعِ والخضوعِ',d:[39,62]},
   {n:'الرحمنُ',m:'وهو من الأسماءِ الخاصَّةِ بالله أي أن الله شَمِلَت رحمتُه المؤمنَ والكافرَ في الدنيا وهو الذي يرحم المؤمنين فقط في الآخرة',d:[1,3]},
   {n:'الرحيمُ',m:'أي الذي يرحَم المؤمنينَ فقط في الآخرة',d:[33,43]},
@@ -3404,8 +3431,8 @@ function renderNames() {
   var box = el('namesGrid');
   if (!box) return;
   var out = '';
-  for (var i = 0; i < NAMES.length; i++) {
-    out += '<button class="nm" type="button" data-i="' + i + '">' + esc(NAMES[i].n) + '</button>';
+  for (var i = 0; i < ASMA.length; i++) {
+    out += '<button class="nm" type="button" data-i="' + i + '">' + esc(ASMA[i].n) + '</button>';
   }
   box.innerHTML = out;
   box.querySelectorAll('.nm').forEach(function (b) {
@@ -3413,7 +3440,7 @@ function renderNames() {
   });
 }
 function openNameSheet(i) {
-  var x = NAMES[i]; if (!x) return;
+  var x = ASMA[i]; if (!x) return;
   var sh = el('nameSheet'); if (!sh) return;
   el('nmTitle').textContent = x.n;
   el('nmBody').innerHTML =
