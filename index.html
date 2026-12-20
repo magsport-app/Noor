@@ -997,6 +997,18 @@ body.playing #view-ruqya-audio{padding-bottom:132px}
 
 
 /* ===== v82: مقياس مسافات واحد لكل الصفحات ===== */
+/* ===== عن التطبيق ===== */
+.ab-brand{text-align:center;margin:2px 0 18px}
+.ab-brand b{display:block;font-family:ui-serif,"Iowan Old Style",Georgia,"Times New Roman",serif;font-size:24px;font-weight:600;letter-spacing:4.6px;color:var(--gold-2);padding-inline-start:4.6px}
+.ab-brand span{display:block;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.ab-p{margin:0 0 18px;font-size:13.5px;line-height:2.05;color:var(--text);text-align:center}
+.ab-dua{margin:0 0 20px;font-family:var(--naskh);font-size:17px;line-height:2.15;color:var(--gold-2);text-align:center;direction:rtl}
+.ab-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 2px;border-top:1px solid var(--line-faint);border-bottom:1px solid var(--line-faint);font-size:13px;color:var(--muted)}
+.ab-row b{font-size:13px;font-weight:700;color:var(--gold-2);letter-spacing:.6px;direction:ltr}
+.ab-srcs{margin:18px 0 0}
+.ab-src{margin:0;font-size:12px;line-height:2.05;color:var(--muted-2);text-align:center}
+.ab-src bdi{white-space:nowrap;unicode-bidi:isolate;direction:ltr}
+.ab-foot{margin-top:20px;padding-top:14px;border-top:1px solid var(--line-faint);text-align:center;font-size:11.5px;color:var(--muted-2)}
 .sec-title.dup{display:none!important}
 body.inner .top-orn{display:none}
 #view-ruqya .rhead, #view-ruqya-audio .rhead, #view-mualem .rhead{padding:134px 16px 0}
@@ -1547,6 +1559,14 @@ body.inner .top-orn{display:none}
       </svg>
       <span>الإعدادات</span>
     </button>
+    <button class="d-item" id="btnAbout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 11.2v5.4"/>
+        <circle cx="12" cy="7.9" r=".95" fill="currentColor" stroke="none"/>
+      </svg>
+      <span>عن التطبيق</span>
+    </button>
 
     <div class="qrbox">
       <div class="qrcard"><svg class="qrsvg" viewBox="0 0 33 33" role="img" aria-label="كود QR لتحميل التطبيق"><use href="#qrsym"/></svg></div>
@@ -1615,6 +1635,28 @@ body.inner .top-orn{display:none}
       <div class="srcs-ar" dir="rtl">أسماء الله الحسنى ومعانيها من «المقصد الأسنى في شرح أسماء الله الحسنى» — دار الفتوى بأستراليا (<a href="https://www.darulfatwa.org.au/ar/" target="_blank" rel="noopener">darulfatwa.org.au</a>)، والقائمة على ترتيب رواية الترمذي.</div>
       <div class="srcs-ar" dir="rtl">دعاء ختم القرآن من «التمهيد في علم التجويد» لابن الجزري — فصل «أدعية ختم القرآن الكريم» (ص ٢٢٠–٢٢٣)، المنشور على <a href="https://www.islamweb.net/ar/library/content/230/112/" target="_blank" rel="noopener">إسلام ويب</a>.</div>
     </div>
+  </div>
+</div>
+
+<div class="sheet" id="aboutSheet" aria-hidden="true">
+  <div class="scrim" data-aclose></div>
+  <div class="panel">
+    <button class="sback sheet-back" id="aboutBack" type="button" aria-label="رجوع">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <div class="grip"></div>
+    <h3>عن التطبيق</h3>
+    <div class="sub">الإصدار والمصادر</div>
+    <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
+    <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
+    <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v86</b></div>
+    <div class="ab-srcs">
+      <p class="ab-src">نص القرآن الكريم من مشروع تنزيل <bdi>tanzil.net</bdi></p>
+      <p class="ab-src">التلاوات من <bdi>mp3quran.net</bdi> و <bdi>cdn.islamic.network</bdi></p>
+      <p class="ab-src">خط المصحف <bdi>KFGQPC HAFS</bdi></p>
+    </div>
+    <div class="ab-foot">تذكروا صغيري بدعوة</div>
   </div>
 </div>
 
@@ -5057,6 +5099,7 @@ function updateSubBar() {
 var OV_CLOSE = {
   drawer: function () { closeDrawer(); },
   settings: function () { closeSheet(); },
+  about: function () { closeAboutSheet(); },
   khatma: function () { closeKhatmaSheet(); },
   khdone: function () { closeKhDoneSheet(); },
   name: function () { closeNameSheet(); },
@@ -5119,6 +5162,8 @@ openDrawer = ovWrap(openDrawer, 'drawer', true);
 closeDrawer = ovWrap(closeDrawer, 'drawer', false);
 openSheet = ovWrap(openSheet, 'settings', true);
 closeSheet = ovWrap(closeSheet, 'settings', false);
+openAboutSheet = ovWrap(openAboutSheet, 'about', true);
+closeAboutSheet = ovWrap(closeAboutSheet, 'about', false);
 openKhatmaSheet = ovWrap(openKhatmaSheet, 'khatma', true);
 closeKhatmaSheet = ovWrap(closeKhatmaSheet, 'khatma', false);
 openKhDoneSheet = ovWrap(openKhDoneSheet, 'khdone', true);
@@ -5159,6 +5204,8 @@ function useGeo() {
 
 /* ---------- sheet ---------- */
 function openSheet() { el('sheet').classList.add('open'); }
+function openAboutSheet() { var s = el('aboutSheet'); if (!s) return; s.classList.add('open'); s.setAttribute('aria-hidden', 'false'); }
+function closeAboutSheet() { var s = el('aboutSheet'); if (!s) return; s.classList.remove('open'); s.setAttribute('aria-hidden', 'true'); }
 function closeSheet() { el('sheet').classList.remove('open'); }
 
 /* ---------- tick ---------- */
@@ -5194,6 +5241,9 @@ function boot() {
   el('btnMenu').onclick = openDrawer;
   el('drawer').querySelectorAll('[data-dclose]').forEach(function (x) { x.onclick = closeDrawer; });
   el('btnSettings').onclick = function () { closeDrawer(); openSheet(); };
+  if (el('btnAbout')) el('btnAbout').onclick = function () { closeDrawer(); openAboutSheet(); };
+  if (el('aboutBack')) el('aboutBack').onclick = function () { closeAboutSheet(); };
+  if (el('aboutSheet')) el('aboutSheet').querySelectorAll('[data-aclose]').forEach(function (x) { x.onclick = closeAboutSheet; });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { if (!backOne()) { closeDrawer(); closeSheet(); } }
   });
