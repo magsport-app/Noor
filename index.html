@@ -457,6 +457,7 @@ body.qmode .subbar{border-top-color:rgba(232,184,75,.09)}
 .opts.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .opts.g2c{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .opts.g2c .opt{text-align:center;padding:11px 6px;font-size:12.5px}
+.opts.g2c > .opt:last-child:nth-child(odd){grid-column:1 / -1}
 .opt .avico{width:11px;height:11px;margin-inline-start:6px;vertical-align:-1px;fill:currentColor}
 .opt.playing{border-color:rgba(232,184,75,.6);box-shadow:0 0 0 1px rgba(232,184,75,.18) inset}
 .opt.loading .avico{animation:avspin .9s linear infinite}
@@ -1677,7 +1678,7 @@ body.inner .top-orn{display:none}
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v98</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v99</b></div>
     <div class="ab-srcs">
       <p class="ab-src">نص القرآن الكريم من مشروع تنزيل <bdi>tanzil.net</bdi></p>
       <p class="ab-src">التلاوات من <bdi>mp3quran.net</bdi> و <bdi>cdn.islamic.network</bdi></p>
@@ -1687,6 +1688,9 @@ body.inner .top-orn{display:none}
       <p class="ab-src"><b>«الحرم المكي»</b> — Adhan, Great Mosque of Mecca<br><bdi>Seyfula Islam · CC BY 3.0 · Wikimedia Commons</bdi></p>
       <p class="ab-src"><b>«المسجد النبوي»</b> — Call to prayer from the Prophet's Mosque<br><bdi>ejaz215 · CC BY 3.0 · Wikimedia Commons</bdi></p>
       <p class="ab-src"><b>«فجر المدينة»</b> — Madinah Fajr Azan<br><bdi>Sheikh Faisal Numan · CC0 1.0 · archive.org</bdi></p>
+      <p class="ab-src"><b>«العشاء بالحرم»</b> — 12th Nov 09 Isha Azan<br><bdi>Sheikh Ali Ahmed Mullah · Public Domain · archive.org</bdi></p>
+      <p class="ab-src"><b>«الفجر بالحرم»</b> — 13th Nov 09 Fajr Azan<br><bdi>Sheikh Ali Ahmed Mullah · Public Domain · archive.org</bdi></p>
+      <p class="ab-src"><b>«عيد مالمو»</b> — Eid al-Fitr Fajr azan at Malmö Mosque<br><bdi>Islamic Center Malmö · CC BY 3.0 · Wikimedia Commons</bdi></p>
     </div>
     <div class="ab-foot">تذكروا صغيري بدعوة</div>
   </div>
@@ -5152,7 +5156,10 @@ var ADHAN_VOICES = [
   { id: 'classic', n: 'كلاسيكي',        f: 'audio/adhan.mp3' },
   { id: 'makkah',  n: 'الحرم المكي',     f: 'audio/adhan-makkah.mp3' },
   { id: 'madinah', n: 'المسجد النبوي',   f: 'audio/adhan-madinah.mp3' },
-  { id: 'fajr',    n: 'فجر المدينة',     f: 'audio/adhan-fajr-madinah.mp3' }
+  { id: 'fajr',    n: 'فجر المدينة',     f: 'audio/adhan-fajr-madinah.mp3' },
+  { id: 'isha',    n: 'العشاء بالحرم',   f: 'audio/adhan-isha-makkah.mp3' },
+  { id: 'fajrharam', n: 'الفجر بالحرم',  f: 'audio/adhan-fajr-haram.mp3' },
+  { id: 'eidmalmo', n: 'عيد مالمو',      f: 'audio/adhan-eid-malmo.mp3' }
 ];
 var ADHAN_VOICE_KEY = 'noor.adhan.voice';
 function adhanVoice() {
