@@ -184,6 +184,27 @@ body:not(.inner) #btnMenu .menu-cap{display:block}
 .row.past{opacity:.72}
 .row.sunrise .nm{color:var(--muted)}
 
+/* ---------- صفوف المواقيت: كبسولة واحدة لكل صلاة ---------- */
+.times{display:flex;flex-direction:column;gap:6px;margin-top:2px}
+.prow{
+  display:grid;grid-template-columns:26px minmax(0,1fr) 82px 26px;align-items:center;gap:10px;
+  height:60px;padding:0 14px;border-radius:30px;border:1px solid rgba(232,184,75,.34);
+  background:linear-gradient(180deg,rgba(30,25,17,.94),rgba(10,9,7,.97));
+  box-shadow:0 8px 20px rgba(0,0,0,.32);
+}
+.prow .pico{width:26px;height:26px;color:var(--gold);display:grid;place-items:center}
+.prow .pico svg{width:25px;height:25px}
+.prow .pnm{min-width:0;font-family:var(--naskh);font-size:22px;line-height:1.55;color:var(--gold-2);text-align:start;white-space:nowrap}
+.prow .ptm{display:flex;align-items:baseline;justify-content:center;gap:3px;direction:ltr;white-space:nowrap}
+.prow .ptm b{font-size:25px;font-weight:700;line-height:1.2;color:var(--gold-2);font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.prow .ptm small{font-size:13px;font-weight:600;color:var(--gold)}
+.prow .pbell{width:26px;height:26px;padding:0;border:0;background:none;color:var(--gold);opacity:.9;display:grid;place-items:center}
+.prow .pbell svg{width:21px;height:21px}
+.prow.next{border-color:rgba(232,184,75,.92);box-shadow:0 0 0 1px rgba(232,184,75,.2),0 0 22px rgba(232,184,75,.18),inset 0 0 26px rgba(232,184,75,.07)}
+.prow.past{opacity:.74}
+.pgap{display:grid;place-items:center;margin:2px 0 0;color:rgba(232,184,75,.5)}
+.pgap svg{width:44px;height:12px;display:block}
+
 /* ---------- qibla ---------- */
 .compass-wrap{display:grid;place-items:center;padding:10px 0 2px}
 .compass{position:relative;width:min(80vw,330px);aspect-ratio:1}
@@ -1326,6 +1347,11 @@ body[data-th="olive"] .fday{background:linear-gradient(180deg,rgba(24,32,22,.8),
 /* أسطح كانت غامقة بثبات: كارت الصلاة وأوقات اليوم */
 body[data-th="day"] .hero{background:radial-gradient(110% 80% at 50% 0%,rgba(232,184,75,.26),transparent 58%),linear-gradient(180deg,#FFFFFF,#FBF5E4);box-shadow:0 16px 34px rgba(90,70,30,.16),inset 0 1px 0 #fff}
 body[data-th="day"] .row{background:linear-gradient(180deg,#FFFFFF,rgba(255,255,255,.82));box-shadow:0 8px 18px rgba(90,70,30,.1)}
+body[data-th="day"] .prow{background:linear-gradient(180deg,#FFFFFF,rgba(255,255,255,.84));border-color:rgba(184,140,40,.42);box-shadow:0 8px 18px rgba(90,70,30,.1)}
+body[data-th="day"] .prow .pnm,body[data-th="day"] .prow .ptm b{color:#6d5220}
+body[data-th="sand"] .prow{background:linear-gradient(180deg,rgba(255,252,244,.92),rgba(255,248,232,.78));border-color:rgba(184,140,40,.4)}
+body[data-th="sand"] .prow .pnm,body[data-th="sand"] .prow .ptm b{color:#6d5220}
+body[data-th="olive"] .prow{background:linear-gradient(180deg,rgba(26,34,24,.86),rgba(12,18,11,.92))}
 body[data-th="day"] .qcard{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.7))}
 body[data-th="sand"] .hero{background:radial-gradient(110% 80% at 50% 0%,rgba(232,184,75,.3),transparent 58%),linear-gradient(180deg,#FFF9EA,#F2E3C2);box-shadow:0 16px 34px rgba(90,70,30,.2),inset 0 1px 0 #fff}
 body[data-th="sand"] .row{background:linear-gradient(180deg,rgba(255,252,244,.9),rgba(255,248,232,.72));box-shadow:0 8px 18px rgba(90,70,30,.12)}
@@ -2140,7 +2166,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v142</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v143</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
   </div>
 </div>
@@ -2464,16 +2490,17 @@ function nowSchedule() {
 
 /* ---------- prayer view ---------- */
 var ICONS = {
-  fajr: '<circle cx="12" cy="11.4" r="3.6"/><path d="M12 3.2v2.3M5 7.4l1.6 1.6M19 7.4l-1.6 1.6M2.6 17.6h18.8"/>',
-  sunrise: '<circle cx="12" cy="12" r="3.2"/><path d="M12 15.4v-4.2m0 0L10.2 13M12 11.2l1.8 1.8"/><path d="M2.6 17.6h18.8"/>',
+  fajr: '<path d="M3.4 20.4h17.2"/><path d="M6.2 20.4v-4.4c0-3.1 2.6-5.6 5.8-5.6s5.8 2.5 5.8 5.6v4.4"/><path d="M12 10.4V9"/><circle cx="12" cy="7.8" r="1"/><path d="M10.7 20.4v-1.9a1.3 1.3 0 0 1 2.6 0v1.9"/><path d="M18.9 20.4v-5.6"/><path d="M18.9 13.2l1.1 2.3h-2.2z"/>',
+  sunrise: '<circle cx="12" cy="12.6" r="3.3"/><path d="M12 3.6v2.2M4.6 6.4l1.6 1.6M19.4 6.4l-1.6 1.6M2.8 12.6h2M19.2 12.6h2M2.6 19.4h18.8"/>',
   dhuhr: '<circle cx="12" cy="12" r="4"/><path d="M12 2.4v2.5M12 19.1v2.5M2.4 12h2.5M19.1 12h2.5M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/>',
-  asr: '<circle cx="12" cy="12.6" r="3.5"/><path d="M12 4.4v2.2M4.6 8.6l1.6 1.6M19.4 8.6L17.8 10.2M2.6 20h18.8"/>',
-  maghrib: '<circle cx="12" cy="13.4" r="3.8"/><path d="M2.6 17.6h18.8"/><path d="M12 4v3.6m0 0L10.2 5.8M12 7.6l1.8-1.8"/>',
+  asr: '<circle cx="9.1" cy="9.1" r="3.1"/><path d="M9.1 3.4v1.9M4.4 5.1l1.3 1.3M3.1 9.1h1.9"/><path d="M10.3 18.9h7.3a3.3 3.3 0 0 0 .3-6.6 4.5 4.5 0 0 0-8.5-1.1 3.5 3.5 0 0 0 .9 7.7z"/>',
+  maghrib: '<circle cx="12" cy="13" r="3.6"/><path d="M2.8 17.4h18.4M12 4.4v2.4M6.2 7.2l1.6 1.6M17.8 7.2l-1.6 1.6"/>',
   isha: '<path d="M19.4 14.8A7.7 7.7 0 1 1 10.6 4a6.1 6.1 0 0 0 8.8 10.8z"/><path d="M17.6 4.4l.7 1.8 1.9.2-1.5 1.3.5 1.9-1.6-1-1.6 1 .5-1.9-1.5-1.3 1.9-.2z"/>'
 };
 function icon(k) {
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[k] || ICONS.dhuhr) + '</svg>';
 }
+var BELL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>';
 function corners() {
   return '<span class="cn cn1"></span><span class="cn cn2"></span><span class="cn cn3"></span><span class="cn cn4"></span>';
 }
@@ -2549,17 +2576,19 @@ function renderTimes() {
   sc.today.forEach(function (p) {
     var isNext = !!(sc.next && p.at && sc.next.at && p.at.getTime() === sc.next.at.getTime());
     var past = p.at && p.at.getTime() < now;
-    var st = '';
-    if (isNext) st = 'القادمة';
-    else if (past) st = 'مضت';
-    out += '<div class="row ' + (isNext ? 'next' : '') + (past && !isNext ? ' past' : '') + (p.k === 'sunrise' ? ' sunrise' : '') + '">' +
-      '<span class="ico">' + icon(p.k) + '</span>' +
-      '<span class="nm">' + esc(p.name || 'الصلاة') + '</span>' +
-      '<span class="st">' + st + '</span>' +
-      '<span class="tm">' + fmtTime(p.at) + '</span>' +
+    var t = fmtTime(p.at).split(' ');
+    out += '<div class="prow' + (isNext ? ' next' : '') + (past && !isNext ? ' past' : '') + '">' +
+      '<span class="pico">' + icon(p.k) + '</span>' +
+      '<span class="pnm">' + esc(p.name || 'الصلاة') + '</span>' +
+      '<span class="ptm"><b>' + esc(t[0]) + '</b><small>' + esc(t[1] || '') + '</small></span>' +
+      '<button class="pbell" type="button" aria-label="تنبيه الأذان">' + BELL + '</button>' +
     '</div>';
   });
+  out += '<div class="pgap" aria-hidden="true"><svg viewBox="0 0 44 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10l16-7 16 7"/></svg></div>';
   el('times').innerHTML = out;
+  el('times').querySelectorAll('.pbell').forEach(function (b) {
+    b.onclick = function (e) { e.stopPropagation(); if (typeof openSheet === 'function') openSheet(); };
+  });
   el('methodCard').innerHTML =
     '<p class="src">المواقيت محسوبة على طريقة <b>الهيئة المصرية العامة للمساحة</b>: الفجر ١٩.٥°، العشاء ١٧.٥°، ' +
     'والعصر على مذهب الجمهور، من غير تعديل للارتفاع، والتقريب لأقرب دقيقة. ' +
