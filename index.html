@@ -1725,7 +1725,7 @@ body.inner .top-orn{display:none}
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v100</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v101</b></div>
     <div class="ab-srcs">
       <p class="ab-src">نص القرآن الكريم من مشروع تنزيل <bdi>tanzil.net</bdi></p>
       <p class="ab-src">التلاوات من <bdi>mp3quran.net</bdi> و <bdi>cdn.islamic.network</bdi></p>
@@ -5382,11 +5382,24 @@ function adhanTap() {
    بتجمع اللي عندك، بتخصم اللي عليك، وبتقارن الصافي بالنصاب اللي المستخدم كتبه،
    ولو وصل النصاب بتطلع ٢.٥٪. مفيش أي اتصال بالنت ومفيش أي حاجة بتتبعت. */
 var ZK_DEF = { cash: '', gold: '', silver: '', stocks: '', owed: '', debt: '', basis: 'gold', nisabG: '', nisabS: '' };
-
-function zkS() {
-  if (!S.zk || typeof S.zk !== 'object') S.zk = {};
-  for (var k in ZK_DEF) if (S.zk[k] === undefined) S.zk[k] = ZK_DEF[k];
-  return S.zk;
+/* الأرقام بتعيش في الذاكرة بس — أول ما يخرج من القسم بتتصفّر، ومفيش حاجة بتتحفظ على الجهاز.
+   (v100 كان بيحفظها، فبنمسح أي أثر قديم لو موجود) */
+var ZK = {};
+function zkFresh() { ZK = {}; for (var k in ZK_DEF) ZK[k] = ZK_DEF[k]; return ZK; }
+zkFresh();
+try { if (S && S.zk) { delete S.zk; saveState(); } } catch (e) {}
+function zkS() { return ZK || zkFresh(); }
+function zkReset() {
+  zkFresh();
+  ['cash', 'gold', 'silver', 'stocks', 'owed', 'debt', 'zkNisab'].forEach(function (id) {
+    var i = el(id.charAt(0) === 'z' && id === 'zkNisab' ? 'zkNisab' : 'zk' + id.charAt(0).toUpperCase() + id.slice(1));
+    if (i) i.value = '';
+  });
+  var bb = el('zkBasis');
+  if (bb) bb.querySelectorAll('[data-basis]').forEach(function (x) {
+    x.classList.toggle('on', x.getAttribute('data-basis') === 'gold');
+  });
+  renderZkOut();
 }
 /* بيقبل الأرقام العربية والإنجليزية والفواصل، وبيحوّلها لرقم */
 function zkNum(v) {
@@ -5445,13 +5458,11 @@ function zkOnInput(e) {
   var i = e.target, z = zkS();
   if (i.id === 'zkNisab') { if (z.basis === 'silver') z.nisabS = i.value; else z.nisabG = i.value; }
   else if (i.getAttribute('data-zk')) { z[i.getAttribute('data-zk')] = i.value; }
-  saveState();
   renderZkOut();
 }
 function zkSetBasis(b) {
   var z = zkS();
   z.basis = (b === 'silver') ? 'silver' : 'gold';
-  saveState();
   var ni = el('zkNisab');
   if (ni) ni.value = (z.basis === 'silver' ? z.nisabS : z.nisabG) || '';
   var bb = el('zkBasis');
@@ -5580,7 +5591,9 @@ function normPath(path) {
 
 function paint(path) {
   var n = normPath(path), tab = n.tab, sub = n.sub;
+  var prevTab = String(NAV.cur || '').split('/')[0];
   NAV.cur = n.path;
+  if (prevTab === 'zakat' && tab !== 'zakat' && typeof zkReset === 'function') zkReset();
   TABS.forEach(function (t) {
     el('view-' + t).classList.toggle('active', t === tab);
     var b = document.querySelector('.d-item[data-tab="' + t + '"]');
