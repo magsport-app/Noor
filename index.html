@@ -306,7 +306,7 @@ h1,h2,h3,p{margin:0}
 .asheet{position:fixed;inset:0;z-index:70;display:none}
 .asheet.open{display:block}
 .ascrim{position:absolute;inset:0;background:rgba(0,0,0,.62)}
-.apanel{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));border-radius:18px;padding:8px;
+.apanel{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));border-radius:18px;padding:8px;max-height:78vh;overflow:auto;
   background:linear-gradient(180deg,#16110a,#0b0a07);border:1px solid rgba(232,184,75,.45);
   box-shadow:0 18px 40px rgba(0,0,0,.72)}
 .abtn{display:block;width:100%;height:48px;border:0;background:transparent;color:#f6efdc;
@@ -314,6 +314,21 @@ h1,h2,h3,p{margin:0}
 .abtn:active{background:rgba(232,184,75,.1)}
 .abtn + .abtn{border-top:1px solid rgba(232,184,75,.16)}
 .abtn.acancel{color:#c8ab74;font-weight:500}
+.abtn[hidden]{display:none!important}
+.abtn[disabled]{opacity:.42}
+.abtn[disabled] i{display:inline;font-style:normal;font-size:11px;font-weight:500;color:#a9926a;margin-inline-start:6px}
+#asMu .as-head{text-align:center;font-size:12.5px;color:#c8ab74;padding:8px 4px 10px;font-weight:600}
+.abtn.as-sheikh{height:auto;min-height:48px;padding:8px 6px;font-size:14px}
+/* المصحف المعلم: لستة سور خفيفة */
+.mhint{text-align:center;font-size:11.5px;color:#a9926a;padding:2px 24px 10px;line-height:1.7}
+#mualemList{padding:0 16px 112px}
+.m-srow{display:flex;align-items:center;gap:14px;width:100%;background:transparent;border:0;
+  border-bottom:1px solid rgba(232,184,75,.14);padding:13px 2px;color:#f6efdc;
+  font-family:inherit;font-size:15.5px;font-weight:600;text-align:right}
+.m-srow:last-child{border-bottom:0}
+.m-srow:active{background:rgba(232,184,75,.07)}
+.m-sn{min-width:30px;font-size:12.5px;font-weight:600;color:#b9985a;font-variant-numeric:tabular-nums}
+.m-sm{flex:1;min-width:0}
 
 /* ---------- favourites + ayah of the day ---------- */
 .fav{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 auto;
@@ -1262,8 +1277,8 @@ body.playing #view-ruqya-audio{padding-bottom:132px}
   <section class="view" id="view-mualem">
     <div class="qbody">
       <div class="rhead"><h2>المصحف المعلم</h2></div>
+      <div class="mhint">اختار سورة، وبعدين دوس على أي آية تختار الشيخ</div>
       <div class="rscroll">
-        <div id="mualemRec"></div>
         <div id="mualemList"></div>
       </div>
     </div>
@@ -1430,6 +1445,7 @@ body.playing #view-ruqya-audio{padding-bottom:132px}
 <div class="asheet" id="ayahSheet">
   <div class="ascrim" data-aclose></div>
   <div class="apanel">
+    <div id="asMu" hidden></div>
     <button class="abtn" id="asImg">مشاركة الصورة</button>
     <button class="abtn" id="asListenMaher">سماع بصوت ماهر المعيقلي</button>
     <button class="abtn" id="asListenAfasy">سماع بصوت مشاري راشد العفاسي</button>
@@ -2477,11 +2493,13 @@ function bindPageFit() {
 /* فتح السورة = فتح الصفحة اللي فيها أول آية مطلوبة */
 function openSurah(n, ayah) {
   if (!QURAN[n - 1]) return;
+  MU_READ = false;
   var a = ayah || 1;
   openPage(pageOf(n, a), n, a);
 }
 
 function closeReader() {
+  MU_READ = false;
   el('reader').classList.remove('open');
   document.body.style.overflow = '';
   renderSurahs();
@@ -3242,6 +3260,32 @@ function openAyahSheet(ref, txt) {
   var fv = el('asFav');
   var k = 'q:' + ref[0] + ':' + ref[1];
   if (fv) fv.textContent = favHas(k) ? 'شيلها من المفضلة' : 'مفضلة';
+  var inMu = !!MU_READ;
+  var muBox = el('asMu');
+  if (muBox) {
+    muBox.hidden = !inMu;
+    if (inMu) {
+      var su = QURAN[ref[0] - 1] ? QURAN[ref[0] - 1][0] : '';
+      var h = '<div class="as-head">المصحف المعلم — سورة ' + esc(su) + '</div>';
+      MUALEM.forEach(function (r) {
+        var ok = muHasSurah(r, ref[0]);
+        h += '<button type="button" class="abtn as-sheikh' + (ok ? '' : ' off') + '" data-mid="' + r.id + '"' +
+          (ok ? '' : ' disabled') + '>سماع بصوت ' + esc(r.n) +
+          (ok ? '' : '<i>مش متاح للسورة دي</i>') + '</button>';
+      });
+      muBox.innerHTML = h;
+      muBox.querySelectorAll('.as-sheikh').forEach(function (b) {
+        b.onclick = function () {
+          var id = b.getAttribute('data-mid');
+          closeAyahSheet();
+          if (muPlaySurah(AS_REF[0], id)) toast('بيتشغّل: ' + muRec().n);
+        };
+      });
+    }
+  }
+  ['asImg', 'asListenMaher', 'asListenAfasy'].forEach(function (id) {
+    var b = el(id); if (b) b.hidden = inMu;
+  });
   sh.classList.add('open');
 }
 function closeAyahSheet() { var sh = el('ayahSheet'); if (sh) sh.classList.remove('open'); }
@@ -3439,12 +3483,12 @@ function bindAyahSheet() {
     closeAyahSheet();
   };
 
-  var timer = null, held = false;
+  var timer = null, held = false, px = 0, py = 0;
   function start(e) {
     var t = e.target && e.target.closest ? e.target.closest('.ayah') : null;
     var card = e.target && e.target.closest ? e.target.closest('#ayahDay') : null;
     if (!t && !card) return;
-    held = false;
+    held = false; px = e.clientX || 0; py = e.clientY || 0;
     timer = setTimeout(function () {
       held = true;
       if (t) {
@@ -3459,8 +3503,23 @@ function bindAyahSheet() {
     }, 480);
   }
   function stop() { if (timer) { clearTimeout(timer); timer = null; } }
+  /* في المصحف المعلم: دوسة عادية على الآية تفتح اختيار الشيوخ */
+  function tapUp(e) {
+    var wasHeld = held;
+    stop();
+    if (wasHeld || !MU_READ || !e) return;
+    var t = e.target && e.target.closest ? e.target.closest('.ayah') : null;
+    if (!t) return;
+    if (Math.abs((e.clientX || 0) - px) > 12 || Math.abs((e.clientY || 0) - py) > 12) return;
+    var n = +(t.getAttribute('data-a') || 0);
+    var ss = +(t.getAttribute('data-s') || readerSurah || 0);
+    if (!n || !ss) return;
+    var txt = t.cloneNode(true);
+    txt.querySelectorAll('.fav').forEach(function (x) { x.remove(); });
+    openAyahSheet([ss, n], txt.textContent.replace(/[\u0660-\u0669]+\s*$/, '').trim());
+  }
   document.addEventListener('pointerdown', start, true);
-  document.addEventListener('pointerup', stop, true);
+  document.addEventListener('pointerup', tapUp, true);
   document.addEventListener('pointercancel', stop, true);
   document.addEventListener('pointermove', stop, true);
   document.addEventListener('contextmenu', function (e) {
@@ -4454,6 +4513,15 @@ var MUALEM = [
 ];
 var MU_KEY = 'noor_reciter_mualem';
 var MU = { recId: 'husary' };
+var MU_READ = false;   /* القارئ مفتوح من المصحف المعلم */
+function muHasSurah(r, s) {
+  if (!r) return false;
+  return r.all ? true : r.set.indexOf(s) >= 0;
+}
+function muFind(id) {
+  for (var i = 0; i < MUALEM.length; i++) if (MUALEM[i].id === id) return MUALEM[i];
+  return null;
+}
 function muRec() {
   for (var i = 0; i < MUALEM.length; i++) if (MUALEM[i].id === MU.recId) return MUALEM[i];
   return MUALEM[0];
@@ -4480,6 +4548,21 @@ function muSetReciter(id) {
   renderMualem();
   toast('القارئ: ' + muRec().n);
 }
+function muOpenSurah(s) {
+  openSurah(s, 1);
+  MU_READ = true;
+}
+function muPlaySurah(s, recId) {
+  var r = muFind(recId);
+  if (!r || !muHasSurah(r, s)) return false;
+  MU.recId = r.id;
+  try { localStorage.setItem(MU_KEY, r.id); } catch (e) {}
+  auStop();
+  AU.list = [{ s: s, a: 1, g: 0 }];
+  AU.on = true; AU.mode = 'mualem';
+  auLoad(0, true);
+  return true;
+}
 function muPlay(s) {
   var ids = muSurahs(), idx = ids.indexOf(s);
   if (idx < 0) return;
@@ -4489,29 +4572,20 @@ function muPlay(s) {
   auLoad(0, true);
 }
 function renderMualem() {
-  var recBox = el('mualemRec'), listBox = el('mualemList');
-  if (!recBox || !listBox) return;
-  recBox.innerHTML = '<div class="mrec">' + MUALEM.map(function (r) {
-    return '<button type="button" class="mrec-b' + (r.id === MU.recId ? ' on' : '') + '" data-mid="' + r.id + '">' +
-      '<span class="mrec-nm">' + esc(r.n) + '</span><span class="mrec-ck" aria-hidden="true">✓</span></button>';
-  }).join('') + '</div>';
+  var listBox = el('mualemList');
+  if (!listBox) return;
   var h = '';
-  muSurahs().forEach(function (n) {
-    var su = QURAN[n - 1];
-    if (!su) return;
-    h += '<button type="button" class="mrow" data-s="' + n + '">' +
-      '<span class="mrow-n">' + arNum(n) + '</span>' +
-      '<span class="mrow-nm">' + esc(su[0]) + '</span>' +
+  QURAN.forEach(function (su, i) {
+    var n = i + 1;
+    h += '<button type="button" class="m-srow" data-s="' + n + '">' +
+      '<span class="m-sn">' + arNum(n) + '</span>' +
+      '<span class="m-sm">' + esc(su[0]) + '</span>' +
     '</button>';
   });
   listBox.innerHTML = h;
-  recBox.querySelectorAll('.mrec-b').forEach(function (b) {
-    b.onclick = function () { muSetReciter(b.getAttribute('data-mid')); };
+  listBox.querySelectorAll('.m-srow').forEach(function (b) {
+    b.onclick = function () { muOpenSurah(+b.getAttribute('data-s')); };
   });
-  listBox.querySelectorAll('.mrow').forEach(function (b) {
-    b.onclick = function () { muPlay(+b.getAttribute('data-s')); };
-  });
-  auRender();
 }
 var AU = { on: false, i: 0, list: [], playing: false, loading: false, done: false, err: '', url: null, userScrollAt: 0, busy: false, mode: '', lpAt: 0, reciter: 'ar.mahermuaiqly', ruqReciter: 'ar.mahermuaiqly' };
 var AU_AUDIO = null;
@@ -4582,19 +4656,12 @@ function auRender() {
   if (nx) nx.hidden = AU.list.length <= 1;
   var c = el('rpCount');
   if (c) c.textContent = it ? (AU.mode === 'mualem'
-    ? 'سورة ' + (QURAN[it.s - 1] ? QURAN[it.s - 1][0] : '')
+    ? 'سورة ' + (QURAN[it.s - 1] ? QURAN[it.s - 1][0] : '') + ' — ' + muRec().n
     : AU.mode === 'ruqya-audio' && auRuqFile() ? 'تلاوة واحدة'
     : AU.mode && AU.mode.indexOf('ruqya') === 0
     ? 'سورة ' + (QURAN[it.s - 1] ? QURAN[it.s - 1][0] : '') + ' — آية ' + arNum(it.a)
     : arNum(AU.i + 1) + ' / ' + arNum(AU.list.length)) : '';
-  if (AU.mode === 'mualem' && it) {
-    var mrows = document.querySelectorAll('#mualemList .mrow');
-    for (var mi = 0; mi < mrows.length; mi++) {
-      mrows[mi].classList.toggle('on', +mrows[mi].getAttribute('data-s') === it.s);
-    }
-  } else {
-    document.querySelectorAll('#mualemList .mrow.on').forEach(function (x) { x.classList.remove('on'); });
-  }
+  document.querySelectorAll('#mualemList .mrow.on').forEach(function (x) { x.classList.remove('on'); });
   document.body.classList.toggle('playing', !!AU.on);
   if (AU.mode === 'ruqya-audio' && it) {
     var tb = el('raudioPlay');
