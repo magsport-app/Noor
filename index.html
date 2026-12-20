@@ -1174,42 +1174,47 @@ body.inner .top-orn{display:none}
 .qsz{min-width:22px;text-align:center;font-size:11px;color:var(--gold);opacity:.85;font-variant-numeric:tabular-nums}
 
 /* ---------- ألوان صفحة القراءة ---------- */
-body[data-th="night"] #reader{background:linear-gradient(180deg,#0b0b0f,#050507 60%)}
-body[data-th="night"] #reader .reader-bar{background:rgba(12,12,16,.97);border-bottom-color:rgba(232,184,75,.22)}
-body[data-th="night"] #reader .reader-bar .t{color:#e8b84b}
-body[data-th="night"] #reader .reader-bar .b{background:rgba(232,184,75,.1);border-color:rgba(232,184,75,.28);color:#e8b84b}
-body[data-th="night"] #reader .ayat{color:#f0e9d8}
-body[data-th="night"] #reader .bismillah{color:#e8b84b}
-body[data-th="night"] #reader .ayah-n{border-color:rgba(232,184,75,.45);background:rgba(232,184,75,.12);color:#e8b84b}
-body[data-th="night"] #reader .sb-n{color:#e8b84b;text-shadow:0 1px 0 rgba(0,0,0,.6)}
-body[data-th="night"] #reader .pg-b{background:rgba(232,184,75,.08);border-color:rgba(232,184,75,.22);color:#e8b84b}
-body[data-th="night"] #reader .pg-n{color:var(--muted)}
-body[data-th="night"] #reader .ayah.hl{background:rgba(232,184,75,.18)}
-body[data-th="night"] #reader .fav{border-color:rgba(232,184,75,.4);background:rgba(232,184,75,.1);color:#e8b84b}
+/* لون صفحة المصحف منفصل تمامًا عن لون التطبيق: متغيراته على #reader نفسه */
+body[data-qth="day"] #reader{--text:#241c0d;--muted:#6d5a33;--muted-2:#8a7a52;--card:rgba(255,255,255,.6);--card-2:rgba(255,255,255,.8);--line:rgba(138,106,31,.45);--line-soft:rgba(138,106,31,.25);--gold:#8A6A1F;--gold-2:#6d5220;--bg-3:#FBF7EC}
+body[data-qth="night"] #reader{--text:#f0e9d8;--muted:#a9a292;--muted-2:#8d8676;--card:rgba(232,184,75,.07);--card-2:rgba(232,184,75,.12);--line:rgba(232,184,75,.4);--line-soft:rgba(232,184,75,.2);--gold:#e8b84b;--gold-2:#f0cd76;--bg-3:#0b0b0f}
+body[data-qth="sand"] #reader{--text:#2f2412;--muted:#6d5220;--muted-2:#8a7442;--card:rgba(255,255,255,.5);--card-2:rgba(255,255,255,.72);--line:rgba(109,82,32,.45);--line-soft:rgba(109,82,32,.28);--gold:#7a5c17;--gold-2:#5f4610;--bg-3:#EDDCB8}
+body[data-qth="olive"] #reader{--text:#e8e3cd;--muted:#a99c6c;--muted-2:#8b8a6a;--card:rgba(255,255,255,.04);--card-2:rgba(255,255,255,.06);--line:rgba(198,178,110,.42);--line-soft:rgba(198,178,110,.22);--gold:#d9c98c;--gold-2:#e8dca8;--bg-3:#080d07}
+body[data-qth="night"] #reader{background:linear-gradient(180deg,#0b0b0f,#050507 60%)}
+body[data-qth="night"] #reader .reader-bar{background:rgba(12,12,16,.97);border-bottom-color:rgba(232,184,75,.22)}
+body[data-qth="night"] #reader .reader-bar .t{color:#e8b84b}
+body[data-qth="night"] #reader .reader-bar .b{background:rgba(232,184,75,.1);border-color:rgba(232,184,75,.28);color:#e8b84b}
+body[data-qth="night"] #reader .ayat{color:#f0e9d8}
+body[data-qth="night"] #reader .bismillah{color:#e8b84b}
+body[data-qth="night"] #reader .ayah-n{border-color:rgba(232,184,75,.45);background:rgba(232,184,75,.12);color:#e8b84b}
+body[data-qth="night"] #reader .sb-n{color:#e8b84b;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+body[data-qth="night"] #reader .pg-b{background:rgba(232,184,75,.08);border-color:rgba(232,184,75,.22);color:#e8b84b}
+body[data-qth="night"] #reader .pg-n{color:var(--muted)}
+body[data-qth="night"] #reader .ayah.hl{background:rgba(232,184,75,.18)}
+body[data-qth="night"] #reader .fav{border-color:rgba(232,184,75,.4);background:rgba(232,184,75,.1);color:#e8b84b}
 
-body[data-th="sand"] #reader{background:linear-gradient(180deg,#F2E5C8,#EDDCB8 60%)}
-body[data-th="sand"] #reader .reader-bar{background:rgba(242,229,200,.97);border-bottom-color:rgba(120,88,30,.3)}
-body[data-th="sand"] #reader .reader-bar .t{color:#6d5220}
-body[data-th="sand"] #reader .reader-bar .b{background:rgba(109,82,32,.08);border-color:rgba(109,82,32,.32);color:#6d5220}
-body[data-th="sand"] #reader .ayat{color:#2f2412}
-body[data-th="sand"] #reader .bismillah{color:#6d5220}
-body[data-th="sand"] #reader .ayah-n{border-color:rgba(109,82,32,.5);background:rgba(160,120,40,.16);color:#6d5220}
-body[data-th="sand"] #reader .sb-n{color:#6d5220;text-shadow:0 1px 0 rgba(255,255,255,.45)}
-body[data-th="sand"] #reader .pg-b{background:rgba(109,82,32,.08);border-color:rgba(109,82,32,.25);color:#6d5220}
-body[data-th="sand"] #reader .pg-n{color:#6d5220}
-body[data-th="sand"] #reader .fav{border-color:rgba(109,82,32,.45);background:rgba(160,120,40,.12);color:#6d5220}
+body[data-qth="sand"] #reader{background:linear-gradient(180deg,#F2E5C8,#EDDCB8 60%)}
+body[data-qth="sand"] #reader .reader-bar{background:rgba(242,229,200,.97);border-bottom-color:rgba(120,88,30,.3)}
+body[data-qth="sand"] #reader .reader-bar .t{color:#6d5220}
+body[data-qth="sand"] #reader .reader-bar .b{background:rgba(109,82,32,.08);border-color:rgba(109,82,32,.32);color:#6d5220}
+body[data-qth="sand"] #reader .ayat{color:#2f2412}
+body[data-qth="sand"] #reader .bismillah{color:#6d5220}
+body[data-qth="sand"] #reader .ayah-n{border-color:rgba(109,82,32,.5);background:rgba(160,120,40,.16);color:#6d5220}
+body[data-qth="sand"] #reader .sb-n{color:#6d5220;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+body[data-qth="sand"] #reader .pg-b{background:rgba(109,82,32,.08);border-color:rgba(109,82,32,.25);color:#6d5220}
+body[data-qth="sand"] #reader .pg-n{color:#6d5220}
+body[data-qth="sand"] #reader .fav{border-color:rgba(109,82,32,.45);background:rgba(160,120,40,.12);color:#6d5220}
 
-body[data-th="olive"] #reader{background:linear-gradient(180deg,#101710,#080d07 60%)}
-body[data-th="olive"] #reader .reader-bar{background:rgba(14,20,13,.97);border-bottom-color:rgba(198,178,110,.24)}
-body[data-th="olive"] #reader .reader-bar .t{color:#d9c98c}
-body[data-th="olive"] #reader .reader-bar .b{background:rgba(198,178,110,.1);border-color:rgba(198,178,110,.28);color:#d9c98c}
-body[data-th="olive"] #reader .ayat{color:#e8e3cd}
-body[data-th="olive"] #reader .bismillah{color:#d9c98c}
-body[data-th="olive"] #reader .ayah-n{border-color:rgba(198,178,110,.45);background:rgba(198,178,110,.12);color:#d9c98c}
-body[data-th="olive"] #reader .sb-n{color:#d9c98c;text-shadow:0 1px 0 rgba(0,0,0,.6)}
-body[data-th="olive"] #reader .pg-b{background:rgba(198,178,110,.08);border-color:rgba(198,178,110,.22);color:#d9c98c}
-body[data-th="olive"] #reader .pg-n{color:#a99c6c}
-body[data-th="olive"] #reader .fav{border-color:rgba(198,178,110,.4);background:rgba(198,178,110,.1);color:#d9c98c}
+body[data-qth="olive"] #reader{background:linear-gradient(180deg,#101710,#080d07 60%)}
+body[data-qth="olive"] #reader .reader-bar{background:rgba(14,20,13,.97);border-bottom-color:rgba(198,178,110,.24)}
+body[data-qth="olive"] #reader .reader-bar .t{color:#d9c98c}
+body[data-qth="olive"] #reader .reader-bar .b{background:rgba(198,178,110,.1);border-color:rgba(198,178,110,.28);color:#d9c98c}
+body[data-qth="olive"] #reader .ayat{color:#e8e3cd}
+body[data-qth="olive"] #reader .bismillah{color:#d9c98c}
+body[data-qth="olive"] #reader .ayah-n{border-color:rgba(198,178,110,.45);background:rgba(198,178,110,.12);color:#d9c98c}
+body[data-qth="olive"] #reader .sb-n{color:#d9c98c;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+body[data-qth="olive"] #reader .pg-b{background:rgba(198,178,110,.08);border-color:rgba(198,178,110,.22);color:#d9c98c}
+body[data-qth="olive"] #reader .pg-n{color:#a99c6c}
+body[data-qth="olive"] #reader .fav{border-color:rgba(198,178,110,.4);background:rgba(198,178,110,.1);color:#d9c98c}
 
 .qth-h{padding:14px 14px 8px;font-size:13.5px;color:var(--text);font-weight:600;text-align:center}
 .qth-row{display:flex;gap:8px;padding:4px 10px 12px}
@@ -1830,7 +1835,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
 <div class="asheet" id="qthemeSheet">
   <div class="ascrim" data-tclose></div>
   <div class="apanel">
-    <div class="qth-h">لون التطبيق</div>
+    <div class="qth-h">لون صفحة القراءة</div>
     <div class="qth-row" id="qthRow"></div>
     <button class="abtn acancel" id="qthClose">إغلاق</button>
   </div>
@@ -2089,7 +2094,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v127</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v128</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
   </div>
 </div>
@@ -2201,7 +2206,7 @@ var CITIES = [
 
 var DEF = {
   city: 'المنصورة', lat: 31.0409, lon: 31.3785, tz: 'Africa/Cairo', place: 'المنصورة',
-  remind: 10, qsize: 24, notify: false
+  remind: 10, qsize: 24, notify: false, theme: 'night', qtheme: 'day'
 };
 var S = load('noor.state', DEF);
 var ADH = load('noor.adhkar', { day: '' });
@@ -3243,13 +3248,18 @@ function renderPage(p) {
 }
 
 var QTHEMES = [['day', 'نهاري'], ['night', 'ليلي'], ['sand', 'رملي'], ['olive', 'زيتوني']];
+/* لونين منفصلين: S.theme للتطبيق كله، S.qtheme لصفحة المصحف بس */
 function applyQTheme() {
-  document.body.setAttribute('data-th', S.qtheme || 'night');
+  if (S.theme == null) { S.theme = S.qtheme || 'night'; S.qtheme = 'day'; saveState(); }
+  if (!S.qtheme) S.qtheme = 'day';
+  if (!S.theme) S.theme = 'night';
+  document.body.setAttribute('data-th', S.theme);
+  document.body.setAttribute('data-qth', S.qtheme);
 }
 function openQTheme() {
   var row = el('qthRow');
   if (!row) return;
-  var cur = S.qtheme || 'night', h = '';
+  var cur = S.qtheme || 'day', h = '';
   QTHEMES.forEach(function (t) {
     h += '<button class="qth' + (cur === t[0] ? ' on' : '') + '" type="button" data-qt="' + t[0] + '">' +
       '<span class="qth-d" data-t="' + t[0] + '"></span><span class="qth-n">' + t[1] + '</span></button>';
@@ -3257,8 +3267,11 @@ function openQTheme() {
   row.innerHTML = h;
   row.querySelectorAll('.qth').forEach(function (b) {
     b.onclick = function () {
-      setAppTheme(b.getAttribute('data-qt'));
+      S.qtheme = b.getAttribute('data-qt');
+      saveState();
+      applyQTheme();
       closeQTheme();
+      toast('لون صفحة القراءة: ' + b.querySelector('.qth-n').textContent);
     };
   });
   var sh = el('qthemeSheet');
@@ -3273,7 +3286,7 @@ function thName(k) {
   return nm;
 }
 function setAppTheme(k) {
-  S.qtheme = k;
+  S.theme = k;
   saveState();
   applyQTheme();
   renderSettings();
@@ -3283,7 +3296,7 @@ function setAppTheme(k) {
 function renderThDots() {
   var box = el('thDots');
   if (!box) return;
-  var cur = S.qtheme || 'night', h = '<span class="th-lbl">لون التطبيق: <b>' + thName(cur) + '</b></span><span class="th-sw">';
+  var cur = S.theme || 'night', h = '<span class="th-lbl">لون التطبيق: <b>' + thName(cur) + '</b></span><span class="th-sw">';
   QTHEMES.forEach(function (t) {
     h += '<button class="th-dot' + (cur === t[0] ? ' on' : '') + '" type="button" data-thd="' + t[0] +
       '" aria-label="' + t[1] + '" aria-pressed="' + (cur === t[0] ? 'true' : 'false') + '"></button>';
@@ -3296,7 +3309,7 @@ function renderThDots() {
 function openThSheet() {
   var row = el('thRow');
   if (!row) return;
-  var cur = S.qtheme || 'night', h = '';
+  var cur = S.theme || 'night', h = '';
   QTHEMES.forEach(function (t) {
     h += '<button class="qth' + (cur === t[0] ? ' on' : '') + '" type="button" data-ths="' + t[0] + '">' +
       '<span class="qth-d" data-t="' + t[0] + '"></span><span class="qth-n">' + t[1] + '</span></button>';
@@ -3498,7 +3511,7 @@ function renderSettings() {
   el('remindOpts').querySelectorAll('[data-rem]').forEach(function (b) {
     b.onclick = function () { S.remind = +b.dataset.rem; saveState(); renderSettings(); renderHero(); };
   });
-  var to = '', tcur = S.qtheme || 'night';
+  var to = '', tcur = S.theme || 'night';
   QTHEMES.forEach(function (t) {
     to += '<button class="opt' + (tcur === t[0] ? ' on' : '') + '" data-th="' + t[0] + '">' + t[1] + '</button>';
   });
