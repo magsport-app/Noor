@@ -59,13 +59,13 @@ h1,h2,h3,p{margin:0}
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   padding:calc(12px + env(safe-area-inset-top)) 0 14px;
 }
-.top .wrap{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;gap:8px}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
 .brand{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0}
 .brand .mark{width:34px;height:34px;flex:0 0 auto;filter:drop-shadow(0 3px 10px rgba(232,184,75,.3))}
 .brand b{display:block;font-size:21px;color:var(--gold-2);line-height:1.15;letter-spacing:.5px;white-space:nowrap}
 .brand b.lat{font-family:ui-serif,"Iowan Old Style",Georgia,"Times New Roman",serif;font-size:17.5px;font-weight:600;letter-spacing:2.6px;color:var(--gold-2);padding-right:2px}
 .brand span{display:block;font-size:11.5px;color:var(--gold);opacity:.82;line-height:1.45;margin-top:1px;white-space:nowrap}
-.top-orn{display:grid;place-items:center;color:var(--gold);opacity:.45}
+.top-orn{display:grid;place-items:center;justify-self:end;margin-inline-end:13px;color:var(--gold);opacity:.45}
 .top-orn svg{width:19px;height:19px}
 .menu-btn{
   width:46px;height:46px;border-radius:15px;display:grid;place-items:center;
@@ -75,6 +75,13 @@ h1,h2,h3,p{margin:0}
 }
 .menu-btn:active{transform:scale(.95)}
 .menu-btn svg{width:20px;height:20px}
+.hbtns{display:flex;align-items:center;gap:8px;justify-self:start}
+.menu-btn[hidden],.d-item[hidden]{display:none!important}
+@media (max-width:369px){
+  .menu-btn{width:43px;height:43px;border-radius:14px}
+  .menu-btn svg{width:19px;height:19px}
+  .hbtns{gap:6px}
+}
 
 /* ---------- views ---------- */
 .view{display:none;padding-top:8px;animation:fade .3s ease}
@@ -442,6 +449,11 @@ body.qmode .top .wrap{padding:0 60px}
 body.qmode .brand b{font-size:19px}
 body.qmode .top-orn{display:none}
 body.qmode .brand{transform:translateX(21px)}
+body.qmode.has-install .top .wrap{padding:0 16px}
+body.qmode.has-install .hbtns{gap:5px}
+body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c0a06 78%);
+  border-color:rgba(232,184,75,.62);
+  box-shadow:0 8px 22px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.05),0 0 18px rgba(232,184,75,.14)}
 #view-quran.active{position:fixed;inset:0;z-index:3;display:block;overflow:hidden;
   background:radial-gradient(120% 70% at 50% 0%,#100d09 0%,#08080a 52%,#040405 100%)}
 
@@ -502,6 +514,15 @@ body.qmode .brand{transform:translateX(21px)}
 #view-quran .qscroll>.sec-title{margin:22px 18px 12px}
 #view-quran .qscroll>.card{margin:0 16px;border-radius:16px}
 #view-quran .empty{padding:34px 18px}
+@media (max-width:400px){
+  .hbtns{gap:6px}
+  body.qmode.has-install .top .wrap{padding:0 12px}
+  body.qmode.has-install .menu-btn{width:42px;height:42px;border-radius:14px}
+  body.qmode.has-install .menu-btn svg{width:19px;height:19px}
+  body.qmode.has-install .brand{gap:6px;transform:translateX(10px)}
+  body.qmode.has-install .brand .mark{width:26px;height:26px}
+  body.qmode.has-install .brand b.lat{font-size:17px;letter-spacing:1.8px}
+}
 @media (max-width:370px){
   body.qmode .top .wrap{padding:0 52px}
   .qframe .qf-lant{width:40px;height:146px}
@@ -514,11 +535,20 @@ body.qmode .brand{transform:translateX(21px)}
 <body>
 <header class="top">
   <div class="wrap">
-    <button class="menu-btn" id="btnMenu" aria-label="الأقسام" aria-expanded="false" aria-controls="drawer">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-        <path d="M3.6 7.2h16.8M3.6 12h16.8M3.6 16.8h16.8"/>
-      </svg>
-    </button>
+    <div class="hbtns">
+      <button class="menu-btn" id="btnMenu" aria-label="الأقسام" aria-expanded="false" aria-controls="drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M3.6 7.2h16.8M3.6 12h16.8M3.6 16.8h16.8"/>
+        </svg>
+      </button>
+      <button class="menu-btn" id="btnInstall" aria-label="تثبيت التطبيق" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3.6v9.1"/>
+          <path d="M8.3 9.5L12 13.2l3.7-3.7"/>
+          <path d="M4.7 15.3v3.1a1.9 1.9 0 0 0 1.9 1.9h10.8a1.9 1.9 0 0 0 1.9-1.9v-3.1"/>
+        </svg>
+      </button>
+    </div>
     <div class="brand">
       <svg class="mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <defs>
@@ -782,6 +812,14 @@ body.qmode .brand{transform:translateX(21px)}
     <div class="d-rule"></div>
     <nav class="d-list" id="navList"></nav>
     <div class="d-sep"></div>
+    <button class="d-item" id="btnInstallDrawer" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3.6v9.1"/>
+        <path d="M8.3 9.5L12 13.2l3.7-3.7"/>
+        <path d="M4.7 15.3v3.1a1.9 1.9 0 0 0 1.9 1.9h10.8a1.9 1.9 0 0 0 1.9-1.9v-3.1"/>
+      </svg>
+      <span>تثبيت التطبيق</span>
+    </button>
     <button class="d-item" id="btnSettings">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="3.2"/>
@@ -2127,6 +2165,44 @@ function boot() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
 else boot();
+})();
+
+
+/* ---------- in-app install (PWA) ---------- */
+(function () {
+  var btns = [document.getElementById('btnInstall'), document.getElementById('btnInstallDrawer')];
+  var deferred = null;
+  function standalone() {
+    try {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+  function show(on) {
+    for (var i = 0; i < btns.length; i++) if (btns[i]) btns[i].hidden = !on;
+    document.body.classList.toggle('has-install', !!on);
+  }
+  if (standalone()) { show(false); return; }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    if (!standalone()) show(true);
+  });
+  function run() {
+    if (!deferred) return;
+    var d = deferred;
+    deferred = null;
+    try {
+      d.prompt();
+      var r = d.userChoice;
+      if (r && r.then) r.then(function () { show(false); }, function () { show(false); });
+      else show(false);
+    } catch (e) { show(false); }
+  }
+  for (var i = 0; i < btns.length; i++) {
+    if (!btns[i]) continue;
+    btns[i].addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); run(); });
+  }
+  window.addEventListener('appinstalled', function () { deferred = null; show(false); });
 })();
 
 </script>
