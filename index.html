@@ -1043,6 +1043,25 @@ body.inner .top-orn{display:none}
 @media (max-width:369px){
   #view-ruqya .rhead, #view-ruqya-audio .rhead, #view-mualem .rhead{padding-top:130px}
 }
+
+/* ---------- حاسبة الزكاة ---------- */
+.zk-card{padding:4px 16px}
+.zk-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-faint)}
+.zk-row:last-child{border-bottom:0}
+.zk-row label{flex:1;min-width:0;font-size:13.5px;color:var(--text)}
+.zk-row .kinput{flex:0 0 128px;width:128px;text-align:center;direction:ltr;font-size:15px;letter-spacing:.3px}
+.zk-nisab-row{border-top:1px solid var(--line-faint);margin-top:10px;padding-top:12px}
+.zk-hint{margin:8px 0 2px;line-height:1.9}
+.zk-res{padding:16px;margin-top:4px}
+.zk-line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;font-size:13px;color:var(--muted)}
+.zk-line b{color:var(--gold-2);font-size:14.5px;font-weight:700;direction:ltr}
+.zk-big{margin-top:10px;padding-top:12px;border-top:1px solid var(--line-faint);text-align:center}
+.zk-big .zk-t{font-size:12.5px;color:var(--gold);letter-spacing:.3px}
+.zk-big .zk-n{font-size:30px;font-weight:700;color:var(--gold-2);direction:ltr;line-height:1.35;margin-top:2px}
+.zk-big .zk-s{font-size:12px;color:var(--muted);margin-top:2px}
+.zk-no{text-align:center;color:var(--muted);font-size:13.5px;line-height:1.9;padding:6px 0}
+.zk-no b{color:var(--gold-2);direction:ltr;display:inline-block}
+.zk-note{font-size:11.5px;color:var(--muted-2);line-height:2;margin:12px 2px 0;text-align:center}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false"><symbol id="qrsym" viewBox="0 0 33 33"><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM12,2H13V3H12zM13,2H14V3H13zM15,2H16V3H15zM16,2H17V3H16zM18,2H19V3H18zM19,2H20V3H19zM20,2H21V3H20zM21,2H22V3H21zM24,2H25V3H24zM25,2H26V3H25zM26,2H27V3H26zM27,2H28V3H27zM28,2H29V3H28zM29,2H30V3H29zM30,2H31V3H30zM2,3H3V4H2zM8,3H9V4H8zM10,3H11V4H10zM11,3H12V4H11zM13,3H14V4H13zM16,3H17V4H16zM17,3H18V4H17zM18,3H19V4H18zM19,3H20V4H19zM21,3H22V4H21zM22,3H23V4H22zM24,3H25V4H24zM30,3H31V4H30zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM12,4H13V5H12zM13,4H14V5H13zM14,4H15V5H14zM15,4H16V5H15zM16,4H17V5H16zM17,4H18V5H17zM21,4H22V5H21zM24,4H25V5H24zM26,4H27V5H26zM27,4H28V5H27zM28,4H29V5H28zM30,4H31V5H30zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM14,5H15V6H14zM15,5H16V6H15zM16,5H17V6H16zM20,5H21V6H20zM21,5H22V6H21zM24,5H25V6H24zM26,5H27V6H26zM27,5H28V6H27zM28,5H29V6H28zM30,5H31V6H30zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM12,6H13V7H12zM13,6H14V7H13zM16,6H17V7H16zM17,6H18V7H17zM18,6H19V7H18zM21,6H22V7H21zM24,6H25V7H24zM26,6H27V7H26zM27,6H28V7H27zM28,6H29V7H28zM30,6H31V7H30zM2,7H3V8H2zM8,7H9V8H8zM13,7H14V8H13zM14,7H15V8H14zM15,7H16V8H15zM17,7H18V8H17zM19,7H20V8H19zM20,7H21V8H20zM21,7H22V8H21zM24,7H25V8H24zM30,7H31V8H30zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM25,8H26V9H25zM26,8H27V9H26zM27,8H28V9H27zM28,8H29V9H28zM29,8H30V9H29zM30,8H31V9H30zM11,9H12V10H11zM12,9H13V10H12zM15,9H16V10H15zM16,9H17V10H16zM19,9H20V10H19zM22,9H23V10H22zM2,10H3V11H2zM4,10H5V11H4zM6,10H7V11H6zM8,10H9V11H8zM11,10H12V11H11zM12,10H13V11H12zM16,10H17V11H16zM19,10H20V11H19zM21,10H22V11H21zM22,10H23V11H22zM26,10H27V11H26zM29,10H30V11H29zM4,11H5V12H4zM5,11H6V12H5zM7,11H8V12H7zM10,11H11V12H10zM11,11H12V12H11zM13,11H14V12H13zM16,11H17V12H16zM18,11H19V12H18zM24,11H25V12H24zM27,11H28V12H27zM30,11H31V12H30zM3,12H4V13H3zM4,12H5V13H4zM5,12H6V13H5zM8,12H9V13H8zM11,12H12V13H11zM15,12H16V13H15zM20,12H21V13H20zM22,12H23V13H22zM24,12H25V13H24zM25,12H26V13H25zM28,12H29V13H28zM29,12H30V13H29zM30,12H31V13H30zM3,13H4V14H3zM7,13H8V14H7zM11,13H12V14H11zM12,13H13V14H12zM13,13H14V14H13zM14,13H15V14H14zM18,13H19V14H18zM19,13H20V14H19zM21,13H22V14H21zM23,13H24V14H23zM25,13H26V14H25zM29,13H30V14H29zM2,14H3V15H2zM4,14H5V15H4zM6,14H7V15H6zM7,14H8V15H7zM8,14H9V15H8zM10,14H11V15H10zM11,14H12V15H11zM12,14H13V15H12zM17,14H18V15H17zM18,14H19V15H18zM19,14H20V15H19zM23,14H24V15H23zM24,14H25V15H24zM25,14H26V15H25zM27,14H28V15H27zM29,14H30V15H29zM30,14H31V15H30zM7,15H8V16H7zM10,15H11V16H10zM11,15H12V16H11zM14,15H15V16H14zM15,15H16V16H15zM18,15H19V16H18zM19,15H20V16H19zM20,15H21V16H20zM22,15H23V16H22zM23,15H24V16H23zM24,15H25V16H24zM27,15H28V16H27zM30,15H31V16H30zM2,16H3V17H2zM3,16H4V17H3zM4,16H5V17H4zM5,16H6V17H5zM6,16H7V17H6zM7,16H8V17H7zM8,16H9V17H8zM9,16H10V17H9zM12,16H13V17H12zM13,16H14V17H13zM16,16H17V17H16zM22,16H23V17H22zM23,16H24V17H23zM25,16H26V17H25zM27,16H28V17H27zM29,16H30V17H29zM30,16H31V17H30zM2,17H3V18H2zM9,17H10V18H9zM10,17H11V18H10zM13,17H14V18H13zM15,17H16V18H15zM16,17H17V18H16zM18,17H19V18H18zM19,17H20V18H19zM20,17H21V18H20zM21,17H22V18H21zM24,17H25V18H24zM27,17H28V18H27zM29,17H30V18H29zM2,18H3V19H2zM5,18H6V19H5zM6,18H7V19H6zM8,18H9V19H8zM9,18H10V19H9zM10,18H11V19H10zM11,18H12V19H11zM14,18H15V19H14zM16,18H17V19H16zM17,18H18V19H17zM18,18H19V19H18zM19,18H20V19H19zM23,18H24V19H23zM24,18H25V19H24zM27,18H28V19H27zM29,18H30V19H29zM30,18H31V19H30zM4,19H5V20H4zM9,19H10V20H9zM11,19H12V20H11zM14,19H15V20H14zM16,19H17V20H16zM18,19H19V20H18zM19,19H20V20H19zM22,19H23V20H22zM24,19H25V20H24zM27,19H28V20H27zM28,19H29V20H28zM30,19H31V20H30zM2,20H3V21H2zM4,20H5V21H4zM7,20H8V21H7zM8,20H9V21H8zM9,20H10V21H9zM13,20H14V21H13zM14,20H15V21H14zM15,20H16V21H15zM18,20H19V21H18zM19,20H20V21H19zM20,20H21V21H20zM24,20H25V21H24zM25,20H26V21H25zM26,20H27V21H26zM29,20H30V21H29zM30,20H31V21H30zM3,21H4V22H3zM5,21H6V22H5zM6,21H7V22H6zM10,21H11V22H10zM12,21H13V22H12zM14,21H15V22H14zM18,21H19V22H18zM19,21H20V22H19zM21,21H22V22H21zM23,21H24V22H23zM24,21H25V22H24zM25,21H26V22H25zM27,21H28V22H27zM29,21H30V22H29zM2,22H3V23H2zM4,22H5V23H4zM5,22H6V23H5zM6,22H7V23H6zM7,22H8V23H7zM8,22H9V23H8zM9,22H10V23H9zM10,22H11V23H10zM11,22H12V23H11zM17,22H18V23H17zM18,22H19V23H18zM19,22H20V23H19zM20,22H21V23H20zM22,22H23V23H22zM23,22H24V23H23zM24,22H25V23H24zM25,22H26V23H25zM26,22H27V23H26zM10,23H11V24H10zM12,23H13V24H12zM13,23H14V24H13zM15,23H16V24H15zM17,23H18V24H17zM18,23H19V24H18zM21,23H22V24H21zM22,23H23V24H22zM26,23H27V24H26zM28,23H29V24H28zM29,23H30V24H29zM30,23H31V24H30zM2,24H3V25H2zM3,24H4V25H3zM4,24H5V25H4zM5,24H6V25H5zM6,24H7V25H6zM7,24H8V25H7zM8,24H9V25H8zM12,24H13V25H12zM14,24H15V25H14zM16,24H17V25H16zM19,24H20V25H19zM21,24H22V25H21zM22,24H23V25H22zM24,24H25V25H24zM26,24H27V25H26zM27,24H28V25H27zM29,24H30V25H29zM30,24H31V25H30zM2,25H3V26H2zM8,25H9V26H8zM11,25H12V26H11zM12,25H13V26H12zM14,25H15V26H14zM15,25H16V26H15zM16,25H17V26H16zM18,25H19V26H18zM19,25H20V26H19zM22,25H23V26H22zM26,25H27V26H26zM27,25H28V26H27zM29,25H30V26H29zM2,26H3V27H2zM4,26H5V27H4zM5,26H6V27H5zM6,26H7V27H6zM8,26H9V27H8zM10,26H11V27H10zM11,26H12V27H11zM12,26H13V27H12zM13,26H14V27H13zM16,26H17V27H16zM17,26H18V27H17zM18,26H19V27H18zM19,26H20V27H19zM22,26H23V27H22zM23,26H24V27H23zM24,26H25V27H24zM25,26H26V27H25zM26,26H27V27H26zM29,26H30V27H29zM30,26H31V27H30zM2,27H3V28H2zM4,27H5V28H4zM5,27H6V28H5zM6,27H7V28H6zM8,27H9V28H8zM11,27H12V28H11zM15,27H16V28H15zM16,27H17V28H16zM25,27H26V28H25zM26,27H27V28H26zM28,27H29V28H28zM29,27H30V28H29zM30,27H31V28H30zM2,28H3V29H2zM4,28H5V29H4zM5,28H6V29H5zM6,28H7V29H6zM8,28H9V29H8zM10,28H11V29H10zM12,28H13V29H12zM16,28H17V29H16zM20,28H21V29H20zM21,28H22V29H21zM23,28H24V29H23zM25,28H26V29H25zM26,28H27V29H26zM27,28H28V29H27zM30,28H31V29H30zM2,29H3V30H2zM8,29H9V30H8zM11,29H12V30H11zM18,29H19V30H18zM19,29H20V30H19zM20,29H21V30H20zM21,29H22V30H21zM22,29H23V30H22zM29,29H30V30H29zM2,30H3V31H2zM3,30H4V31H3zM4,30H5V31H4zM5,30H6V31H5zM6,30H7V31H6zM7,30H8V31H7zM8,30H9V31H8zM10,30H11V31H10zM12,30H13V31H12zM13,30H14V31H13zM15,30H16V31H15zM17,30H18V31H17zM18,30H19V31H18zM19,30H20V31H19zM22,30H23V31H22zM24,30H25V31H24zM25,30H26V31H25zM29,30H30V31H29zM30,30H31V31H30z" fill="#000"/></symbol></svg>
@@ -1189,6 +1208,34 @@ body.inner .top-orn{display:none}
       <div id="fastWeek"></div>
       <div class="sec-title"><span>تذكير قبل يوم الصيام</span><i></i></div>
       <div class="card" id="fastRemind"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-zakat">
+    <div class="wrap">
+      <div class="sec-title"><span>اللي عندك</span><i></i></div>
+      <div class="card zk-card">
+        <div class="zk-row"><label for="zkCash">نقد ومدخرات</label><input class="kinput zk-in" id="zkCash" data-zk="cash" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div class="zk-row"><label for="zkGold">ذهب (بقيمته)</label><input class="kinput zk-in" id="zkGold" data-zk="gold" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div class="zk-row"><label for="zkSilver">فضة (بقيمتها)</label><input class="kinput zk-in" id="zkSilver" data-zk="silver" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div class="zk-row"><label for="zkStocks">أسهم واستثمارات</label><input class="kinput zk-in" id="zkStocks" data-zk="stocks" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div class="zk-row"><label for="zkOwed">فلوس لك عند ناس</label><input class="kinput zk-in" id="zkOwed" data-zk="owed" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      </div>
+      <div class="sec-title"><span>ديون عليك</span><i></i></div>
+      <div class="card zk-card">
+        <div class="zk-row"><label for="zkDebt">إجمالي اللي عليك</label><input class="kinput zk-in" id="zkDebt" data-zk="debt" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      </div>
+      <div class="sec-title"><span>النصاب</span><i></i></div>
+      <div class="card zk-card">
+        <div class="opts g2c" id="zkBasis">
+          <button class="opt" data-basis="gold" type="button">نصاب الذهب 85 جرام</button>
+          <button class="opt" data-basis="silver" type="button">نصاب الفضة 595 جرام</button>
+        </div>
+        <div class="zk-row zk-nisab-row"><label for="zkNisab">قيمة النصاب النهارده</label><input class="kinput zk-in" id="zkNisab" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <p class="src zk-hint">النصاب بيتغير مع سعر الذهب والفضة، فاكتب قيمته بسعر النهارده. مش بنجيب الأسعار لوحدنا عشان الأرقام تفضل صح ومحدّثة بمعرفتك.</p>
+      </div>
+      <div class="card zk-res" id="zkRes"></div>
+      <p class="zk-note">الحساب بيجمع اللي عندك، بيخصم اللي عليك، بيقارن الصافي بالنصاب اللي انت كتبته، ولو وصل النصاب بيطلع ٢.٥٪. مش بيفتي في تفاصيل زي الذهب المستعمل أو الأصول اللي للاستخدام الشخصي، ومش بيتأكد إن المال عدّ عليه حول كامل — دي حاجات ترجع فيها لشيخ لو حالتك فيها تفاصيل.</p>
     </div>
   </section>
 
@@ -1678,7 +1725,7 @@ body.inner .top-orn{display:none}
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v99</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v100</b></div>
     <div class="ab-srcs">
       <p class="ab-src">نص القرآن الكريم من مشروع تنزيل <bdi>tanzil.net</bdi></p>
       <p class="ab-src">التلاوات من <bdi>mp3quran.net</bdi> و <bdi>cdn.islamic.network</bdi></p>
@@ -5331,6 +5378,109 @@ function adhanTap() {
   adhanPlay();
 }
 
+/* ---------- حاسبة الزكاة ----------
+   بتجمع اللي عندك، بتخصم اللي عليك، وبتقارن الصافي بالنصاب اللي المستخدم كتبه،
+   ولو وصل النصاب بتطلع ٢.٥٪. مفيش أي اتصال بالنت ومفيش أي حاجة بتتبعت. */
+var ZK_DEF = { cash: '', gold: '', silver: '', stocks: '', owed: '', debt: '', basis: 'gold', nisabG: '', nisabS: '' };
+
+function zkS() {
+  if (!S.zk || typeof S.zk !== 'object') S.zk = {};
+  for (var k in ZK_DEF) if (S.zk[k] === undefined) S.zk[k] = ZK_DEF[k];
+  return S.zk;
+}
+/* بيقبل الأرقام العربية والإنجليزية والفواصل، وبيحوّلها لرقم */
+function zkNum(v) {
+  var s = String(v == null ? '' : v);
+  s = s.replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); })
+       .replace(/[۰-۹]/g, function (d) { return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); })
+       .replace(/[٬,\s]/g, '')
+       .replace(/[^\d.]/g, '');
+  var i = s.indexOf('.');
+  if (i >= 0) s = s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, '');
+  var n = parseFloat(s);
+  return isFinite(n) ? n : 0;
+}
+/* تنسيق المبلغ: رقمين عشريين على الأكثر، بفاصلة للآلاف، من غير كسور غريبة */
+function zkFmt(n) {
+  if (!isFinite(n)) n = 0;
+  var r = Math.round(n * 100) / 100;
+  var p = String(r).split('.');
+  return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (p[1] ? '.' + p[1] : '');
+}
+function zkCalc() {
+  var z = zkS();
+  var gross = zkNum(z.cash) + zkNum(z.gold) + zkNum(z.silver) + zkNum(z.stocks) + zkNum(z.owed);
+  var debt = zkNum(z.debt);
+  var net = gross - debt; if (net < 0) net = 0;
+  var nisab = zkNum(z.basis === 'silver' ? z.nisabS : z.nisabG);
+  var due = 0, state;
+  if (gross <= 0 && debt <= 0) state = 'empty';
+  else if (nisab <= 0) state = 'nonisab';
+  else if (net >= nisab) { due = Math.round(net * 2.5) / 100; state = 'due'; }
+  else state = 'below';
+  return { gross: gross, debt: debt, net: net, nisab: nisab, due: due, state: state };
+}
+function renderZkOut() {
+  var z = zkS(), r = zkCalc(), box = el('zkRes');
+  if (!box) return;
+  var lb = z.basis === 'silver' ? 'نصاب الفضة (٥٩٥ جرام)' : 'نصاب الذهب (٨٥ جرام)';
+  var h = '';
+  h += '<div class="zk-line"><span>إجمالي اللي عندك</span><b>' + zkFmt(r.gross) + '</b></div>';
+  if (r.debt > 0) h += '<div class="zk-line"><span>ديون عليك</span><b>-' + zkFmt(r.debt) + '</b></div>';
+  h += '<div class="zk-line"><span>الصافي</span><b>' + zkFmt(r.net) + '</b></div>';
+  h += '<div class="zk-line"><span>' + lb + '</span><b>' + (r.nisab > 0 ? zkFmt(r.nisab) : '—') + '</b></div>';
+  if (r.state === 'due') {
+    h += '<div class="zk-big"><div class="zk-t">الزكاة الواجبة — ٢.٥٪ من الصافي</div>' +
+         '<div class="zk-n">' + zkFmt(r.due) + '</div><div class="zk-s">الصافي وصل النصاب</div></div>';
+  } else if (r.state === 'below') {
+    h += '<div class="zk-no">مفيش زكاة واجبة على المال ده — الصافي أقل من النصاب.<br>الفارق للنصاب: <b>' + zkFmt(r.nisab - r.net) + '</b></div>';
+  } else if (r.state === 'nonisab') {
+    h += '<div class="zk-no">اكتب قيمة النصاب فوق عشان نعرف نقارن.</div>';
+  } else {
+    h += '<div class="zk-no">اكتب المبالغ اللي عندك فوق، والنتيجة هتظهر هنا.</div>';
+  }
+  box.innerHTML = h;
+}
+function zkOnInput(e) {
+  var i = e.target, z = zkS();
+  if (i.id === 'zkNisab') { if (z.basis === 'silver') z.nisabS = i.value; else z.nisabG = i.value; }
+  else if (i.getAttribute('data-zk')) { z[i.getAttribute('data-zk')] = i.value; }
+  saveState();
+  renderZkOut();
+}
+function zkSetBasis(b) {
+  var z = zkS();
+  z.basis = (b === 'silver') ? 'silver' : 'gold';
+  saveState();
+  var ni = el('zkNisab');
+  if (ni) ni.value = (z.basis === 'silver' ? z.nisabS : z.nisabG) || '';
+  var bb = el('zkBasis');
+  if (bb) bb.querySelectorAll('[data-basis]').forEach(function (x) {
+    x.classList.toggle('on', x.getAttribute('data-basis') === z.basis);
+  });
+  renderZkOut();
+}
+function renderZakat() {
+  var z = zkS();
+  ['cash', 'gold', 'silver', 'stocks', 'owed', 'debt'].forEach(function (k) {
+    var i = el('zk' + k.charAt(0).toUpperCase() + k.slice(1));
+    if (!i) return;
+    i.value = z[k] || '';
+    if (!i._zk) { i._zk = 1; i.addEventListener('input', zkOnInput); }
+  });
+  var ni = el('zkNisab');
+  if (ni) {
+    ni.value = (z.basis === 'silver' ? z.nisabS : z.nisabG) || '';
+    if (!ni._zk) { ni._zk = 1; ni.addEventListener('input', zkOnInput); }
+  }
+  var bb = el('zkBasis');
+  if (bb) bb.querySelectorAll('[data-basis]').forEach(function (b) {
+    b.classList.toggle('on', b.getAttribute('data-basis') === z.basis);
+    if (!b._zk) { b._zk = 1; b.onclick = function () { zkSetBasis(b.getAttribute('data-basis')); }; }
+  });
+  renderZkOut();
+}
+
 /* ---------- sections ---------- */
 /* To add a section: add one entry here, add its <section class="view" id="view-<id>"> in the
    markup, and give it a render function called from go(). Nothing else changes. */
@@ -5362,6 +5512,10 @@ var SECTIONS = [
   {
     id: 'fasting', label: 'الصيام',
     icon: '<path d="M15.7 3.5a8.7 8.7 0 1 0 4.8 13.9 6.9 6.9 0 1 1-4.8-13.9z"/><path d="M18.6 5.1l.6 1.5 1.6.1-1.2 1 .4 1.6-1.4-.8-1.4.8.4-1.6-1.2-1 1.6-.1z" stroke-width="1.1"/>'
+  },
+  {
+    id: 'zakat', label: 'حاسبة الزكاة',
+    icon: '<ellipse cx="12" cy="7.4" rx="7" ry="2.8"/><path d="M5 7.4v9.2c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V7.4"/><path d="M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/>'
   },
   {
     id: 'names', label: 'أسماء الله الحسنى',
@@ -5440,6 +5594,7 @@ function paint(path) {
   if (tab === 'qibla') renderQibla();
   if (tab === 'adhkar') renderAdhkar();
   if (tab === 'heal') { healCat = sub; renderHeal(); }
+  if (tab === 'zakat') renderZakat();
   if (tab === 'names') renderNames();
   if (tab === 'tasbih') renderTasbih();
   if (tab === 'fasting') renderFasting();
