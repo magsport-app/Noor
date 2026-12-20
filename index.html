@@ -1333,8 +1333,9 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
 <div class="asheet" id="ayahSheet">
   <div class="ascrim" data-aclose></div>
   <div class="apanel">
+    <button class="abtn" id="asImg">مشاركة الصورة</button>
+    <button class="abtn" id="asListen">سماع بصوت ماهر المعيقلي</button>
     <button class="abtn" id="asCopy">نسخ</button>
-    <button class="abtn" id="asImg">مشاركة كصورة</button>
     <button class="abtn" id="asFav">مفضلة</button>
     <button class="abtn acancel" id="asCancel">إلغاء</button>
   </div>
@@ -1392,7 +1393,7 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
     <div class="d-rule"></div>
     <nav class="d-list" id="navList"></nav>
     <div class="d-sep"></div>
-    <button class="d-item" id="btnInstallDrawer" hidden>
+    <button class="d-item" id="btnInstallDrawer" data-dclose hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 3.6v9.1"/>
         <path d="M8.3 9.5L12 13.2l3.7-3.7"/>
@@ -3080,6 +3081,11 @@ function bindAyahSheet() {
     if (AS_REF) shareAyah(AS_REF);
     closeAyahSheet();
   };
+  if (el('asListen')) el('asListen').onclick = function () {
+    var r = AS_REF;
+    closeAyahSheet();
+    if (r) auPlayAyah(r[0], r[1]);
+  };
   el('asFav').onclick = function () {
     if (!AS_REF) return;
     var k = 'q:' + AS_REF[0] + ':' + AS_REF[1];
@@ -3346,10 +3352,10 @@ function renderKhatma() {
         '<div class="kh-et">اقرأ القرآن في ٣٠ أو ٦٠ أو ٩٠ يوم</div>' +
         '<div class="kh-es">التطبيق يقسّملك ورد كل يوم، ويمشي معاك لحد آخر آية في المصحف.</div>' +
         '<button class="kh-b main" id="khStartBtn" type="button">ابدأ خطة الختمة</button>' +
-      '</div>';
+      '</div>' +
+      '<button class="kh-link" id="khDuaBtn" type="button">دعاء الختمة</button>';
     el('khStartBtn').onclick = openKhatmaSheet;
-    box.innerHTML += '<button class="kh-link" id="khDuaBtn" type="button">دعاء الختمة</button>';
-    if (el('khDuaBtn')) el('khDuaBtn').onclick = function () { openKhDoneSheet(false); };
+    el('khDuaBtn').onclick = function () { openKhDoneSheet(false); };
     return;
   }
   var pct = Math.round(st.doneCount * 100 / st.days);
@@ -3386,6 +3392,8 @@ function renderKhatma() {
   }
   body += '<button class="kh-link" id="khDuaBtn" type="button">دعاء الختمة</button>';
   box.innerHTML = head + body;
+  if (el('khNewBtn')) el('khNewBtn').onclick = function () { openKhatmaSheet(); };
+  if (el('khEditBtn')) el('khEditBtn').onclick = function () { openKhatmaSheet(); };
   if (el('khOpenBtn')) el('khOpenBtn').onclick = function () { openSurah(st.from[0], st.from[1]); };
   if (el('khListenBtn')) el('khListenBtn').onclick = auStartWord;
   if (el('khDoneBtn')) el('khDoneBtn').onclick = function () {
@@ -3448,7 +3456,7 @@ function khatmaInit() {
   KH = khLoad();
   renderKhatma();
   var row = el('btnKhatma');
-  if (row) row.onclick = function () { openKhatmaSheet(); };
+  if (row) row.onclick = function () { closeDrawer(); openKhatmaSheet(); };
   var sh = el('khatmaSheet');
   if (sh) {
     sh.querySelectorAll('[data-kclose]').forEach(function (x) { x.onclick = closeKhatmaSheet; });
@@ -3998,7 +4006,7 @@ function khShare() {
 /* رقم الآية العالمي = KH_IDX[السورة-1] + الآية — نفس ترقيم alquran.cloud،
    واتأكدت منه على ١:١ و٢:٢٥٥ و١٨:١ و٩٦:١ و١١٤:٦. */
 var AU_RECITER = 'ar.mahermuaiqly';
-var AU = { on: false, i: 0, list: [], playing: false, loading: false, done: false, err: '', url: null, userScrollAt: 0, busy: false };
+var AU = { on: false, i: 0, list: [], playing: false, loading: false, done: false, err: '', url: null, userScrollAt: 0, busy: false, mode: '', lpAt: 0 };
 var AU_AUDIO = null;
 var AU_DB = null;
 var auProgScroll = false;
@@ -4121,6 +4129,23 @@ function auStop() {
   if (body) body.querySelectorAll('.ayah.play').forEach(function (x) { x.classList.remove('play'); });
 }
 
+function auPlayAyah(s, a) {
+  var idx = -1;
+  for (var i = 0; i < AU.list.length; i++) if (AU.list[i].s === s && AU.list[i].a === a) { idx = i; break; }
+  if (AU.on && idx >= 0) { auLoad(idx, true); return; }
+  auStartAt(s, a);
+}
+
+function auStartAt(s, a) {
+  var n = QURAN[s - 1] ? QURAN[s - 1][2].length : 0;
+  if (!n || a < 1 || a > n) return;
+  var list = [];
+  for (var k = a; k <= n; k++) list.push({ s: s, a: k, g: auGlobal(s, k) });
+  auStop();
+  AU.list = list; AU.on = true; AU.mode = 'surah';
+  auLoad(0, true);
+}
+
 function auStartWord() {
   var st = khStatus();
   if (!st || !st.from || !st.to) { toast('مفيش ورد مفتوح النهاردة'); return; }
@@ -4130,7 +4155,7 @@ function auStartWord() {
   /* khRef بيشتغل بترقيم يبدأ من صفر، والرابط بترقيم عالمي يبدأ من ١ — فبننقص واحد */
   for (var g = fromG; g <= toG; g++) { var r = khRef(g - 1); list.push({ s: r[0], a: r[1], g: g }); }
   auStop();
-  AU.list = list; AU.on = true;
+  AU.list = list; AU.on = true; AU.mode = 'word';
   AU.busy = true;
   try { openSurah(list[0].s, list[0].a); } finally { AU.busy = false; }
   auLoad(0, true);
@@ -4143,22 +4168,26 @@ function auBindReader() {
   body._auBound = true;
   body.addEventListener('scroll', function () { if (!auProgScroll) AU.userScrollAt = Date.now(); }, { passive: true });
   body.addEventListener('click', function (e) {
-    if (!AU.on) return;
     var t = e.target && e.target.closest ? e.target.closest('.ayah') : null;
     if (!t || !t.id) return;
-    var a = +t.id.replace('a', '');
+    if (e.target.closest && e.target.closest('.fav')) return;
+    var sh = el('ayahSheet');
+    if (sh && sh.classList.contains('open')) return;
+    var n = +t.id.replace('a', '');
     var s = (typeof readerSurah !== 'undefined') ? readerSurah : 0;
-    if (!s || !a) return;
-    var idx = -1;
-    for (var i = 0; i < AU.list.length; i++) if (AU.list[i].s === s && AU.list[i].a === a) { idx = i; break; }
-    if (idx < 0) {
-      var list = [], n = QURAN[s - 1][2].length;
-      for (var k = a; k <= n; k++) list.push({ s: s, a: k, g: auGlobal(s, k) });
-      AU.list = list; idx = 0;
-    }
-    auLoad(idx, true);
+    if (!s || !n) return;
+    var txt = t.cloneNode(true);
+    txt.querySelectorAll('.fav').forEach(function (x) { x.remove(); });
+    openAyahSheet([s, n], txt.textContent.replace(/[\u0660-\u0669]+\s*$/, '').trim());
   });
 }
+
+/* الضغط الطويل على الآية بيفتح قائمة (مفضلة/مشاركة) — بنسجّل وقتها عشان الضغطة
+   اللي بتيجي بعدها متعتبرش ضغطة تشغيل. */
+(function () {
+  var f = openAyahSheet;
+  openAyahSheet = function () { AU.lpAt = Date.now(); return f.apply(null, arguments); };
+})();
 
 /* ---------- sections ---------- */
 /* To add a section: add one entry here, add its <section class="view" id="view-<id>"> in the
