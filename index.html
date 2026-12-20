@@ -1528,6 +1528,12 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     </div>
   </section>
 
+  <section class="view" id="view-islamiyat">
+    <div class="wrap">
+      <div id="islamiyatList"></div>
+    </div>
+  </section>
+
   <section class="view" id="view-zakat">
     <div class="wrap">
       <div class="sec-title"><span>اللي عندك</span><i></i></div>
@@ -2118,7 +2124,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v139</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v140</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
   </div>
 </div>
@@ -3032,6 +3038,9 @@ function renderTeach() {
 var islamCat = '';
 var islamSub = '';   /* سطر تالت: النبي المفتوح جوه قصص الأنبياء */
 var ISLAM_CATS = [['tree', 'شجرة الأنبياء'], ['qasas', 'قصص الأنبياء'], ['taharah', 'أحكام الطهارة والوضوء'], ['hajj', 'الحج والعمرة'], ['sawm', 'أحكام الصيام'], ['zakat', 'أحكام الزكاة'], ['janazah', 'أحكام الجنائز'], ['sira', 'السيرة النبوية'], ['nawawi', 'الأربعين النووية']];
+/* الأربعة اللي انتقلوا لقسم «إسلاميات» */
+var ISLAM_MOVED = ['tree', 'qasas', 'sira', 'nawawi'];
+var islamRoot = 'islam';
 var ISLAM_ICO = '<path d="M12 3.2l2.3 4.7 5.2.8-3.8 3.7.9 5.1-4.6-2.4-4.6 2.4.9-5.1L4.5 8.7l5.2-.8z"/><path d="M6.6 20.9h10.8" opacity=".5"/>';
 function qAyahText(s, a) {
   var su = QURAN[s - 1];
@@ -3111,13 +3120,16 @@ function renderTree() {
   '<p class="tree-legend"><i class="leaf-star">\u2605</i> من أولي العزم من الرسل</p>';
 }
 function renderIslam() {
-  var box = el('islamList');
+  var isiy = islamRoot === 'islamiyat';
+  var box = el(isiy ? 'islamiyatList' : 'islamList');
   if (!box) return;
   var out = '', i, cat = null;
   for (i = 0; i < ISLAM_CATS.length; i++) if (ISLAM_CATS[i][0] === islamCat) cat = ISLAM_CATS[i];
+  if (cat && (ISLAM_MOVED.indexOf(cat[0]) >= 0) !== isiy) cat = null;
   if (!islamCat || !cat) {
     islamCat = '';
     ISLAM_CATS.forEach(function (c) {
+      if ((ISLAM_MOVED.indexOf(c[0]) >= 0) !== isiy) return;
       out += catRow(c[0], c[1], islamCount(c[0]), ISLAM_ICO);
     });
     box.innerHTML = out;
@@ -3126,7 +3138,7 @@ function renderIslam() {
     box.querySelectorAll('.leaf').forEach(function (b) {
       b.onclick = function () {
         var sl = b.getAttribute('data-p');
-        if (sl) go('islam/qasas/' + sl);
+        if (sl) go(islamRoot + '/qasas/' + sl);
       };
     });
   } else if (islamCat === 'qasas') {
@@ -3200,8 +3212,8 @@ function renderIslam() {
   };
   box.querySelectorAll('.cat').forEach(function (b) {
     b.onclick = function () {
-      if (islamCat === 'qasas' || islamCat === 'hajj' || islamCat === 'sawm' || islamCat === 'taharah' || islamCat === 'dua' || islamCat === 'zakat' || islamCat === 'janazah') go('islam/' + islamCat + '/' + b.dataset.cat);
-      else go('islam/' + b.dataset.cat);
+      if (islamCat === 'qasas' || islamCat === 'hajj' || islamCat === 'sawm' || islamCat === 'taharah' || islamCat === 'dua' || islamCat === 'zakat' || islamCat === 'janazah') go(islamRoot + '/' + islamCat + '/' + b.dataset.cat);
+      else go(islamRoot + '/' + b.dataset.cat);
     };
   });
 }
@@ -6780,9 +6792,9 @@ function buildSearchIndex() {
     srchAdd(L, 'أسماء الله', x.n, '', x.n + ' ' + (x.m || ''), 'names', '.names-grid .nm[data-i="' + k + '"]');
   });
   (ISLAM.dua || []).forEach(function (x, k) { srchAdd(L, 'أدعية', x.t, x.d, x.t + ' ' + x.d, 'salah/dua/' + k, ''); });
-  (ISLAM.nawawi || []).forEach(function (h) { srchAdd(L, 'أحاديث', 'الحديث ' + arNum(h.n), '', h.t, 'islam/nawawi', '#naw-' + h.n); });
-  (ISLAM.sira || []).forEach(function (x, k) { srchAdd(L, 'السيرة', x.t, '', x.t + ' ' + x.p, 'islam/sira', '#sira-' + k); });
-  (ISLAM.qasas || []).forEach(function (x) { srchAdd(L, 'قصص الأنبياء', x.n, '', x.n, 'islam/qasas/' + x.s, ''); });
+  (ISLAM.nawawi || []).forEach(function (h) { srchAdd(L, 'أحاديث', 'الحديث ' + arNum(h.n), '', h.t, 'islamiyat/nawawi', '#naw-' + h.n); });
+  (ISLAM.sira || []).forEach(function (x, k) { srchAdd(L, 'السيرة', x.t, '', x.t + ' ' + x.p, 'islamiyat/sira', '#sira-' + k); });
+  (ISLAM.qasas || []).forEach(function (x) { srchAdd(L, 'قصص الأنبياء', x.n, '', x.n, 'islamiyat/qasas/' + x.s, ''); });
   [['taharah', 'الطهارة'], ['hajj', 'الحج والعمرة'], ['sawm', 'أحكام الصيام'], ['zakat', 'أحكام الزكاة'], ['janazah', 'أحكام الجنائز']].forEach(function (c) {
     (ISLAM[c[0]] || []).forEach(function (t, k) {
       var body = t.t + ' ' + (t.st || []).map(function (s) { return s.t + ' ' + s.p; }).join(' ');
@@ -6790,7 +6802,10 @@ function buildSearchIndex() {
     });
   });
   SECTIONS.forEach(function (s) { srchAdd(L, 'أقسام', s.label, '', s.label, s.id, ''); });
-  if (typeof ISLAM_CATS !== 'undefined') ISLAM_CATS.forEach(function (c) { srchAdd(L, 'أقسام', c[1], 'أحكام الإسلام', c[1], 'islam/' + c[0], ''); });
+  if (typeof ISLAM_CATS !== 'undefined') ISLAM_CATS.forEach(function (c) {
+    var mv = typeof ISLAM_MOVED !== 'undefined' && ISLAM_MOVED.indexOf(c[0]) >= 0;
+    srchAdd(L, 'أقسام', c[1], mv ? 'إسلاميات' : 'أحكام الإسلام', c[1], (mv ? 'islamiyat/' : 'islam/') + c[0], '');
+  });
   if (typeof HEAL_CATS !== 'undefined') HEAL_CATS.forEach(function (c) { srchAdd(L, 'أقسام', c.title, 'عالج نفسك بالقرآن', c.title, 'heal/' + c.id, ''); });
   SRCH.idx = L;
   return L;
@@ -6987,6 +7002,10 @@ var SECTIONS = [
     icon: '<path d="M4.6 6.4h14.8v13.2H4.6z"/><path d="M4.6 10.2h14.8"/><path d="M8.4 4.1v4.2M15.6 4.1v4.2"/><path d="M8.2 13.4l1.5 1.5 3-3" stroke-width="1.3"/>'
   },
   {
+    id: 'islamiyat', label: 'إسلاميات',
+    icon: '<path d="M12 4.2l2 4.1 4.5.7-3.3 3.2.8 4.5-4-2.1-4 2.1.8-4.5-3.3-3.2 4.5-.7z"/><path d="M5.2 20.4c2.1-1.2 4.4-1.8 6.8-1.8s4.7.6 6.8 1.8" opacity=".6"/>'
+  },
+  {
     id: 'zakat', label: 'حاسبة الزكاة',
     icon: '<ellipse cx="12" cy="7.4" rx="7" ry="2.8"/><path d="M5 7.4v9.2c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V7.4"/><path d="M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/>'
   },
@@ -7043,6 +7062,12 @@ function normPath(path) {
 
 function paint(path) {
   var n = normPath(path), tab = n.tab, sub = n.sub, sub2 = n.sub2;
+  /* لينكات قديمة كانت تحت «أحكام الإسلام» بتفضل شغالة وتتحول لـ«إسلاميات» */
+  if (tab === 'islam' && typeof ISLAM_MOVED !== 'undefined' && sub && ISLAM_MOVED.indexOf(sub) >= 0) {
+    tab = 'islamiyat'; n.tab = 'islamiyat';
+    n.path = 'islamiyat/' + sub + (sub2 ? '/' + sub2 : '');
+    try { history.replaceState(history.state, '', '#/' + n.path); } catch (e) {}
+  }
   var prevTab = String(NAV.cur || '').split('/')[0];
   NAV.cur = n.path;
   if (prevTab === 'zakat' && tab !== 'zakat' && typeof zkReset === 'function') zkReset();
@@ -7061,7 +7086,8 @@ function paint(path) {
   if (tab === 'adhkar') { adhkarCat = sub; renderAdhkar(); }
   if (tab === 'salah') { salahCat = sub; salahSub = sub2; renderSalah(); }
   if (tab === 'teach') renderTeach();
-  if (tab === 'islam') { islamCat = sub; islamSub = sub2; renderIslam(); }
+  if (tab === 'islam') { islamRoot = 'islam'; islamCat = sub; islamSub = sub2; renderIslam(); }
+  if (tab === 'islamiyat') { islamRoot = 'islamiyat'; islamCat = sub; islamSub = sub2; renderIslam(); }
   if (tab === 'search') { SRCH.scope = ''; srchReset(); renderSearch(); }
   else if (tab === 'quran' && sub === 'search') { SRCH.scope = 'quran'; srchReset(); renderSearch(); }
   if (tab === 'heal') { healCat = sub; renderHeal(); }
