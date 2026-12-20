@@ -1,4 +1,4 @@
-const CACHE = 'noor-v145';
+const CACHE = 'noor-v146';
 const AUDIO_CACHE = 'noor-audio-v1';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './fonts/KFGQPC-HAFS.ttf', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/notif-96.png'];
 self.addEventListener('install', function (e) {
@@ -65,8 +65,8 @@ self.addEventListener('push', function (e) {
     tag: d.tag || 'noor-adhan',
     renotify: true,
     requireInteraction: false,
-    icon: './icons/icon-192.png',
-    badge: './icons/notif-96.png',
+    icon: d.icon || './icons/icon-192.png',
+    badge: d.badge || './icons/notif-96.png',
     vibrate: [200, 100, 200, 100, 260],
     silent: false,
     lang: 'ar',

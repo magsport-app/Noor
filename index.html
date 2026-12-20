@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ISLAMIC">
 <meta name="application-name" content="ISLAMIC">
-<title>ISLAMIC — صلاة وأذكار وقرآن</title>
+<title>ISLAMIC</title>
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png">
@@ -508,6 +508,27 @@ body.qmode .subbar{border-top-color:rgba(232,184,75,.09)}
 .opts.g5 .opt{padding:9px 4px;text-align:center}
 .opt{padding:10px 13px;border-radius:12px;font-size:13px;font-weight:600;background:var(--card-2);border:1px solid var(--line-faint);color:var(--muted)}
 .opt.on{background:linear-gradient(180deg,rgba(232,184,75,.26),rgba(232,184,75,.10));color:var(--gold-2);border-color:var(--line)}
+.adn-card{padding:12px 13px 6px;border-radius:16px;background:var(--card-2);border:1px solid var(--line-soft)}
+.adn-state{margin:10px 2px 0;font-size:12.5px;font-weight:700;color:var(--muted)}
+.adn-state.on{color:var(--gold-2)}
+.adn-state.warn{color:#e6a94a}
+.adn-note{margin-top:6px;font-size:11.5px;line-height:1.9;color:var(--muted-2)}
+.adn-list{margin-top:10px;border-top:1px solid var(--line-faint);padding-top:6px}
+.adn-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 2px;border-bottom:1px solid var(--line-faint)}
+.adn-row:last-child{border-bottom:0}
+.adn-row .adn-nm{font-family:var(--naskh);font-size:18px;color:var(--text)}
+.adn-row .adn-tm{font-size:15px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.adn-row.next .adn-nm,.adn-row.next .adn-tm{color:var(--gold-2)}
+.swrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;
+  border-radius:14px;background:var(--card-2);border:1px solid var(--line-faint)}
+.swrow .sw-lb{font-size:12.5px;line-height:1.7;color:var(--text);opacity:.92}
+.sw{position:relative;flex:0 0 auto;width:48px;height:28px;border-radius:99px;border:1px solid var(--line);
+  background:rgba(255,255,255,.06);transition:background .18s,border-color .18s}
+.sw i{position:absolute;inset-inline-start:3px;top:3px;width:20px;height:20px;border-radius:50%;
+  background:#8d8577;transition:transform .18s,background .18s}
+.sw.on{background:linear-gradient(180deg,rgba(232,184,75,.34),rgba(232,184,75,.14));border-color:rgba(232,184,75,.72)}
+.sw.on i{transform:translateX(-20px);background:var(--gold-2)}
+.sw:disabled{opacity:.45}
 .cities{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:210px;overflow-y:auto;padding-inline-end:2px}
 .cities .opt{text-align:center}
 .src{font-size:11.5px;color:var(--muted-2);line-height:1.95}
@@ -2089,9 +2110,16 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
       <button class="btn ghost" id="btnNotify">تفعيل الإشعارات</button>
     </div>
     <div class="field">
-      <label class="lb">إشعار الأذان والتطبيق مقفول</label>
-      <button class="btn ghost" id="btnPush" type="button">تفعيل إشعار الأذان</button>
-      <p class="src" id="pushNote" style="margin-top:8px"></p>
+      <label class="lb">إشعارات الأذان</label>
+      <div class="adn-card">
+        <div class="swrow">
+          <span class="sw-lb">إشعار على شاشة الموبايل وقت كل صلاة، والتطبيق مقفول</span>
+          <button class="sw" id="swPush" type="button" role="switch" aria-checked="false" aria-label="إشعارات الأذان"><i></i></button>
+        </div>
+        <p class="adn-state" id="pushState">الحالة: متوقف</p>
+        <p class="src adn-note" id="pushNote"></p>
+        <button class="btn ghost" id="btnPushTest" type="button" style="margin-top:10px">جرّب إشعار</button>
+      </div>
     </div>
     <hr class="sep">
     <div class="field">
@@ -2166,7 +2194,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v145</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v146</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
   </div>
 </div>
@@ -3833,7 +3861,7 @@ function renderSettings() {
       };
     });
   }
-  var so = '', lbl = ['صغير', 'متوسط', 'كبير', 'أكبر', 'الأكبر'], ci = qsizeIndex();
+  var so = '', lbl = ['صغير', 'متوسط', 'كبير', 'أكبر', 'الأكبر', 'الأكبر جدًا'], ci = qsizeIndex();
   QSIZES.forEach(function (z, i) {
     so += '<button class="opt' + (ci === i ? ' on' : '') + '" data-size="' + z + '">' + lbl[i] + '</button>';
   });
@@ -6623,21 +6651,28 @@ auLoadReciter();
 auLoadRuqyaReciter();
 muLoadReciter();
 
-/* ---------- إشعار الأذان الحقيقي (Web Push) ----------
-   الفكرة: التطبيق بيحسب مواقيت الصلاة بنفسه (نفس حساب صفحة الرئيسية)، وبيبعت
-   جدول الأسبوع الجاي مع اشتراك الجهاز للسيرفر مرة واحدة. السيرفر (Cloudflare Worker)
-   بيبعت إشعار في وقت كل صلاة حتى لو التطبيق مقفول أو الموبايل مقفول.
-   ملاحظة: صوت الإشعار هو صوت النظام، لأن الويب مابيدعمش صوت مخصص للإشعار. */
+/* ---------- إشعارات الأذان (Web Push) ----------
+   التطبيق بيطلب إذن الإشعارات، بيقرا مفتاح VAPID من السيرفر، بيعمل اشتراك Push،
+   وبيبعت الاشتراك مع توقيت وموقع المستخدم للسيرفر (Cloudflare Worker) عشان يبعت
+   إشعار وقت كل صلاة حتى لو التطبيق مقفول. مفيش صوت أذان — صوت الإشعار هو صوت النظام.
+   العقد مع السيرفر:
+     GET  /vapid        -> { public }
+     POST /subscribe    -> { subscription:{endpoint,keys:{p256dh,auth}}, tz, lat, lon, method, preMinutes }
+     POST /unsubscribe  -> { endpoint }
+     POST /test         -> { endpoint } */
 var PUSH_CFG = {
   worker: 'https://noor-push.mi5544do.workers.dev',
-  vapid: 'BAMNeYrxhhIGYZ_jxcC_isMudsZRHSO8uv7EOfckPTJrbDDbKfXiKc-Koi6K3hfIRxY5c0rX6ME34LK2OHN2maA'
+  vapid: 'BAMNeYrxhhIGYZ_jxcC_isMudsZRHSO8uv7EOfckPTJrbDDbKfXiKc-Koi6K3hfIRxY5c0rX6ME34LK2OHN2maA',
+  method: 'egypt'
 };
 var PUSH_KEY = 'noor.push.on';
-var PUSH_SYNC = 'noor.push.sync';
+var PUSH_DAY = 'noor.push.day';
+var PUSH_EP = 'noor.push.ep';
+var PUSH_BUSY = false;
+var PUSH_OPENED = false;   /* أول مزامنة في كل فتحة للتطبيق */
 
 function pushOn() { try { return localStorage.getItem(PUSH_KEY) === '1'; } catch (e) { return false; } }
 function pushSave(on) { try { if (on) localStorage.setItem(PUSH_KEY, '1'); else localStorage.removeItem(PUSH_KEY); } catch (e) {} }
-function pushReady() { return !!(PUSH_CFG.worker && PUSH_CFG.vapid); }
 function pushSupported() {
   return ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window);
 }
@@ -6647,125 +6682,187 @@ function pushStandalone() {
     return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   } catch (e) { return false; }
 }
-function pushKeyBytes() {
-  var s = String(PUSH_CFG.vapid || '').replace(/-/g, '+').replace(/_/g, '/');
+function pushKeyBytes(key) {
+  var s = String(key || PUSH_CFG.vapid).replace(/-/g, '+').replace(/_/g, '/');
   while (s.length % 4) s += '=';
   var raw = atob(s), arr = new Uint8Array(raw.length);
   for (var i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
   return arr;
 }
-/* جدول الأيام الجاية بنفس حساب التطبيق، عشان السيرفر مايحسبش حاجة بنفسه */
-function pushSchedule(days) {
-  var out = [], cd = cityDate(S.tz), n = days || 7, d;
-  for (d = 0; d < n; d++) {
-    var list = daySchedule(cd.y, cd.m, cd.d + d);
-    for (var i = 0; i < list.length; i++) {
-      var x = list[i];
-      if (PRAYERS.indexOf(x.k) < 0 || !x.at) continue;
-      out.push({ k: x.k, n: x.name, t: x.at.toISOString() });
-    }
-  }
-  return out;
+function pushApi(path) { return String(PUSH_CFG.worker).replace(/\/+$/, '') + path; }
+function pushSavedEndpoint() { try { return localStorage.getItem(PUSH_EP) || ''; } catch (e) { return ''; } }
+function pushSaveEndpoint(ep) { try { if (ep) localStorage.setItem(PUSH_EP, ep); else localStorage.removeItem(PUSH_EP); } catch (e) {} }
+function pushUnsubOld(ep) { if (!ep) return; try { pushPost('/unsubscribe', { endpoint: ep }).catch(function () {}); } catch (e) {} }
+function pushKeySame(sub, kb) {
+  try {
+    var cur = sub && sub.options && sub.options.applicationServerKey;
+    if (!cur) return true;
+    var a = new Uint8Array(cur);
+    if (a.length !== kb.length) return false;
+    for (var i = 0; i < a.length; i++) if (a[i] !== kb[i]) return false;
+    return true;
+  } catch (e) { return true; }
 }
 function pushPost(path, body) {
-  return fetch(String(PUSH_CFG.worker).replace(/\/+$/, '') + path, {
+  return fetch(pushApi(path), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body)
-  }).then(function (r) { if (!r.ok) throw new Error('push server ' + r.status); return r; });
+  }).then(function (r) {
+    if (!r.ok) return r.text().catch(function () { return ''; }).then(function (t) {
+      throw new Error('push ' + r.status + ' ' + String(t || '').slice(0, 60));
+    });
+    return r;
+  });
+}
+function pushVapid() {
+  return fetch(pushApi('/vapid'), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('vapid ' + r.status); return r.json(); })
+    .then(function (j) { return (j && (j.public || j.key || j.vapid)) || PUSH_CFG.vapid; })
+    .catch(function () { return PUSH_CFG.vapid; });
+}
+function pushWhere() {
+  return {
+    tz: S.tz,
+    lat: S.lat,
+    lon: S.lon,
+    method: PUSH_CFG.method,
+    preMinutes: Math.max(0, +(S.remind || 0))
+  };
+}
+/* الخمسة بوقتهم بصيغة HH:MM زي ما التطبيق بيعرضهم بالظبط (بنفس توقيت المدينة) */
+function pushDayTimes() {
+  var sc = nowSchedule(), out = [];
+  if (!sc || !sc.today) return out;
+  sc.today.forEach(function (p) {
+    if (PRAYERS.indexOf(p.k) < 0 || !p.at) return;
+    var q = tzParts(new Date(p.at.getTime() + 30000), { hour: '2-digit', minute: '2-digit' });
+    var h = parseInt(q.hour, 10) % 24, mi = String(q.minute);
+    if (mi.length < 2) mi = '0' + mi;
+    out.push({ k: p.k, n: p.name || '', t: (h < 10 ? '0' : '') + h + ':' + mi });
+  });
+  return out;
+}
+/* إرسال مواقيت النهارده للسيرفر — عشان الإشعار يضرب في نفس دقيقة التطبيق */
+function pushScheduleSync(endpoint, force) {
+  if (!endpoint) return Promise.resolve();
+  var cd = cityDate(S.tz), day = cd.key, last = '';
+  try { last = localStorage.getItem(PUSH_DAY) || ''; } catch (e) {}
+  if (!force && !PUSH_OPENED && last === day) return Promise.resolve();
+  PUSH_OPENED = true;
+  return pushPost('/schedule', { endpoint: endpoint, tz: S.tz, times: pushDayTimes() })
+    .then(function () { try { localStorage.setItem(PUSH_DAY, day); } catch (e) {} });
+}
+function pushState() {
+  if (!pushSupported()) return 'unsupported';
+  try { if (Notification.permission === 'denied') return 'blocked'; } catch (e) {}
+  return pushOn() ? 'on' : 'off';
 }
 function pushRender() {
-  var b = el('btnPush'), note = el('pushNote');
-  if (!b) return;
-  var perm = ('Notification' in window) ? Notification.permission : 'unsupported';
-  b.disabled = false;
-  b.classList.remove('on');
-  if (!pushSupported()) {
-    b.textContent = 'إشعارات النظام مش مدعومة هنا';
-    b.disabled = true;
-    if (note) note.textContent = 'المتصفح ده مابيدعمش إشعارات النظام. التنبيه اللي جوّه التطبيق شغال عادي.';
-    return;
+  var sw = el('swPush'), st = el('pushState'), note = el('pushNote'), tb = el('btnPushTest');
+  if (!sw) return;
+  var s = pushState();
+  sw.classList.toggle('on', s === 'on');
+  sw.setAttribute('aria-checked', s === 'on' ? 'true' : 'false');
+  sw.disabled = (s === 'blocked' || s === 'unsupported');
+  if (tb) { tb.disabled = (s !== 'on'); tb.style.opacity = (s === 'on') ? '' : '.55'; }
+  if (st) {
+    st.textContent = s === 'on' ? 'الحالة: مفعّل'
+      : s === 'blocked' ? 'الحالة: مرفوض من المتصفح'
+      : s === 'unsupported' ? 'الحالة: مش مدعوم في المتصفح ده'
+      : 'الحالة: متوقف';
+    st.className = 'adn-state' + (s === 'on' ? ' on' : '') + ((s === 'blocked' || s === 'unsupported') ? ' warn' : '');
   }
-  if (perm === 'denied') {
-    b.textContent = 'الإشعارات مرفوضة من المتصفح';
-    b.disabled = true;
-    if (note) note.textContent = 'لازم تسمح بالإشعارات من إعدادات المتصفح/الموقع نفسه. باقي التطبيق شغال عادي.';
-    return;
-  }
-  if (!pushReady()) {
-    b.textContent = 'إشعار الأذان — محتاج تفعيل السيرفر';
-    b.disabled = true;
-    if (note) note.textContent = 'الجزء اللي في التطبيق جاهز، وناقص بس تشغيل خدمة الإرسال (Cloudflare Worker + مفاتيح VAPID). لحد ساعتها التنبيه اللي جوّه التطبيق شغال زي ما هو.';
-    return;
-  }
-  if (pushIsIOS() && !pushStandalone()) {
-    b.textContent = 'أضف التطبيق للشاشة الرئيسية الأول';
-    b.disabled = true;
-    if (note) note.textContent = 'على الآيفون الإشعارات بتشتغل بس بعد ما تضيف التطبيق للشاشة الرئيسية وتفتحه من الأيقونة.';
-    return;
-  }
-  if (pushOn()) {
-    b.textContent = 'إشعار الأذان مفعّل — اضغط للإيقاف';
-    b.classList.add('on');
-    if (note) note.textContent = 'هيوصلك إشعار وقت كل صلاة (فجر، ظهر، عصر، مغرب، عشاء) والتطبيق مقفول. صوت الإشعار هو صوت النظام.';
-    return;
-  }
-  b.textContent = 'تفعيل إشعار الأذان';
-  if (note) note.textContent = 'إشعار واحد وقت كل صلاة، بيوصلك حتى لو التطبيق مقفول أو الموبايل مقفول.';
+  if (!note) return;
+  if (s === 'blocked') { note.textContent = 'المتصفح رافض الإشعارات للموقع ده. سامح بيها من إعدادات الموقع وبعدين جرّب تاني.'; return; }
+  if (s === 'unsupported') { note.textContent = 'المتصفح ده مابيدعمش إشعارات النظام. باقي التطبيق شغال عادي.'; return; }
+  if (pushIsIOS() && !pushStandalone()) { note.textContent = 'على الآيفون الإشعارات بتشتغل بعد ما تضيف التطبيق للشاشة الرئيسية وتفتحه من الأيقونة.'; return; }
+  if (PUSH_BUSY) { note.textContent = 'جاري التفعيل…'; return; }
+  note.textContent = s === 'on'
+    ? 'إشعار واحد وقت كل صلاة (فجر، ظهر، عصر، مغرب، عشاء)، بيوصلك حتى لو التطبيق مقفول. صوت الإشعار هو صوت النظام.'
+    : 'إشعار واحد وقت كل صلاة، بيوصلك حتى لو التطبيق مقفول. التفعيل بيستخدم موقعك وتوقيتك اللي في الإعدادات.';
 }
 function pushEnable() {
   if (!pushSupported()) { pushRender(); return toast('المتصفح مش بيدعم إشعارات النظام'); }
-  if (!pushReady()) { pushRender(); return toast('الإشعار محتاج تفعيل السيرفر الأول'); }
-  var ask = ('Notification' in window && Notification.permission === 'granted')
-    ? Promise.resolve('granted')
-    : Notification.requestPermission();
+  PUSH_BUSY = true; pushRender();
+  var ask = (Notification.permission === 'granted') ? Promise.resolve('granted') : Notification.requestPermission();
   ask.then(function (perm) {
-    if (perm !== 'granted') { pushRender(); return toast('الإشعارات مرفوضة — باقي التطبيق شغال عادي'); }
-    return navigator.serviceWorker.ready.then(function (reg) {
-      return reg.pushManager.getSubscription().then(function (sub) {
-        if (sub) return sub;
-        return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: pushKeyBytes() });
-      }).then(function (sub) {
-        return pushPost('/subscribe', {
-          sub: sub.toJSON(), tz: S.tz, city: S.place || S.city || '', times: pushSchedule(8)
-        }).then(function () { return sub; });
+    if (perm !== 'granted') { PUSH_BUSY = false; pushRender(); return toast('الإشعارات مرفوضة — باقي التطبيق شغال عادي'); }
+    return pushVapid().then(function (key) {
+      var kb = pushKeyBytes(key);
+      return navigator.serviceWorker.ready.then(function (reg) {
+        return reg.pushManager.getSubscription().then(function (sub) {
+          if (!sub) return { sub: null };
+          if (pushKeySame(sub, kb)) return { sub: sub };
+          var oldEp = sub.endpoint;
+          return sub.unsubscribe().then(function () { return { sub: null, oldEp: oldEp }; });
+        }).then(function (r) {
+          if (r.oldEp) pushUnsubOld(r.oldEp);
+          if (r.sub) return r.sub;
+          return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: kb });
+        });
+      });
+    }).then(function (sub) {
+      var j = sub.toJSON(), b = pushWhere();
+      b.subscription = { endpoint: j.endpoint, keys: { p256dh: j.keys.p256dh, auth: j.keys.auth } };
+      return pushPost('/subscribe', b).then(function () {
+        return pushScheduleSync(j.endpoint, true).catch(function () {});
       });
     }).then(function () {
+      try { navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (sub) { if (sub) pushSaveEndpoint(sub.endpoint); }); } catch (e) {}
       pushSave(true);
-      try { localStorage.setItem(PUSH_SYNC, String(Date.now())); } catch (e) {}
+      PUSH_BUSY = false;
       pushRender();
-      toast('تم تفعيل إشعار الأذان');
-    }).catch(function () {
-      pushRender();
-      toast('مش قادر أفعّل الإشعار دلوقتي — جرّب تاني');
+      toast('تم تفعيل إشعارات الأذان');
     });
-  }).catch(function () { pushRender(); });
+  }).catch(function () {
+    PUSH_BUSY = false;
+    pushRender();
+    toast('مش قادر أفعّل الإشعارات دلوقتي — جرّب تاني');
+  });
 }
 function pushDisable() {
   pushSave(false);
+  pushSaveEndpoint('');
+  PUSH_BUSY = false;
   pushRender();
-  toast('اتقفل إشعار الأذان');
+  toast('اتقفلت إشعارات الأذان');
   navigator.serviceWorker.ready.then(function (reg) {
     return reg.pushManager.getSubscription().then(function (sub) {
       if (!sub) return;
-      if (pushReady()) { try { pushPost('/unsubscribe', { endpoint: sub.endpoint }).catch(function () {}); } catch (e) {} }
+      var ep = sub.endpoint;
+      try { pushPost('/unsubscribe', { endpoint: ep }).catch(function () {}); } catch (e) {}
       return sub.unsubscribe();
     });
   }).catch(function () {});
 }
-/* تحديث جدول الأسبوع مرة كل ٦ ساعات لو الإشعار مفعّل */
-function pushRefresh(force) {
-  if (!pushOn() || !pushReady()) return;
-  var last = 0;
-  try { last = +(localStorage.getItem(PUSH_SYNC) || 0); } catch (e) {}
-  if (!force && last && Date.now() - last < 6 * 3600 * 1000) return;
+function pushTest() {
+  if (!pushOn()) return toast('فعّل إشعارات الأذان الأول');
   navigator.serviceWorker.ready.then(function (reg) {
     return reg.pushManager.getSubscription();
   }).then(function (sub) {
-    if (!sub) { pushSave(false); pushRender(); return; }   /* الاشتراك اتلغى من برّه */
-    return pushPost('/schedule', { endpoint: sub.endpoint, tz: S.tz, times: pushSchedule(8) });
+    if (!sub) throw new Error('no subscription');
+    return pushPost('/test', { endpoint: sub.endpoint });
   }).then(function () {
-    try { localStorage.setItem(PUSH_SYNC, String(Date.now())); } catch (e) {}
+    toast('اتبعت الإشعار التجريبي — استنى ثانية');
+  }).catch(function () {
+    toast('السيرفر مش بيرد على التجربة دلوقتي');
+  });
+}
+function pushRefresh() {
+  if (!pushOn()) return;
+  navigator.serviceWorker.ready.then(function (reg) {
+    return reg.pushManager.getSubscription();
+  }).then(function (sub) {
+    if (!sub) { pushSave(false); pushRender(); return; }
+    var saved = pushSavedEndpoint();
+    if (saved && saved !== sub.endpoint) pushUnsubOld(saved);
+    pushSaveEndpoint(sub.endpoint);
+    var j = sub.toJSON(), b = pushWhere();
+    b.subscription = { endpoint: j.endpoint, keys: { p256dh: j.keys.p256dh, auth: j.keys.auth } };
+    return pushPost('/subscribe', b).then(function () {
+      return pushScheduleSync(j.endpoint, false).catch(function () {});
+    });
   }).catch(function () {});
 }
 function pushToggle() { if (pushOn()) pushDisable(); else pushEnable(); }
@@ -7494,7 +7591,8 @@ function boot() {
   el('sheet').querySelectorAll('[data-close]').forEach(function (x) { x.onclick = closeSheet; });
   el('btnGeo').onclick = useGeo;
   el('btnNotify').onclick = askNotify;
-  if (el('btnPush')) el('btnPush').onclick = function () { pushToggle(); };
+  if (el('swPush')) el('swPush').onclick = function () { pushToggle(); };
+  if (el('btnPushTest')) el('btnPushTest').onclick = function () { pushTest(); };
   pushRefresh();
   el('readerBack').onclick = function () { backOne(); };
   if (el('mineSave')) el('mineSave').onclick = saveMineSheet;
