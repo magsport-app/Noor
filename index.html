@@ -1232,7 +1232,7 @@ body.inner .top-orn{display:none}
       <div class="hero" id="hero"></div>
       <button class="home-search" id="homeSearch" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-        <span>ابحث في التطبيق</span>
+        <span>ابحث في أقسام التطبيق</span>
       </button>
       <div class="sec-title"><span>مواقيت اليوم</span><i></i></div>
       <div class="times" id="times"></div>
@@ -1249,7 +1249,7 @@ body.inner .top-orn{display:none}
     <div class="wrap">
       <div class="search srch-top">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-        <input id="srchInput" type="search" placeholder="ابحث في التطبيق" autocomplete="off">
+        <input id="srchInput" type="search" placeholder="ابحث في التطبيق" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
         <button class="srch-x" id="srchClear" type="button" aria-label="مسح" hidden>×</button>
       </div>
       <div id="srchOut"></div>
@@ -1894,7 +1894,7 @@ body.inner .top-orn{display:none}
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v121</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v122</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
   </div>
 </div>
@@ -6071,7 +6071,7 @@ function renderZakat() {
 /* فهرس واحد مبني مرة واحدة، والبحث فيه بالكلمة المطبَّعة: من غير حركات ولا همزات،
    والألف والهمزة بيتوحّدوا، والتاء المربوطة بتبقى هاء، والألف المقصورة ياء. */
 var SRCH = { idx: null, scope: '', wired: 0, focus: 0 };
-var SRCH_GROUPS = ['مصحف', 'أذكار', 'أدعية', 'أحاديث', 'فقه', 'السيرة', 'قصص الأنبياء', 'أسماء الله', 'أقسام'];
+var SRCH_GROUPS = ['أقسام', 'فقه', 'أذكار', 'أدعية', 'أحاديث', 'السيرة', 'قصص الأنبياء', 'أسماء الله', 'مصحف'];
 
 function srchWords(raw) {
   var words = String(raw || '').split(/\s+/), n = '', st = [], i;
@@ -6123,6 +6123,8 @@ function buildSearchIndex() {
     });
   });
   SECTIONS.forEach(function (s) { srchAdd(L, 'أقسام', s.label, '', s.label, s.id, ''); });
+  if (typeof ISLAM_CATS !== 'undefined') ISLAM_CATS.forEach(function (c) { srchAdd(L, 'أقسام', c[1], 'أحكام الإسلام', c[1], 'islam/' + c[0], ''); });
+  if (typeof HEAL_CATS !== 'undefined') HEAL_CATS.forEach(function (c) { srchAdd(L, 'أقسام', c.title, 'عالج نفسك بالقرآن', c.title, 'heal/' + c.id, ''); });
   SRCH.idx = L;
   return L;
 }
@@ -6134,7 +6136,8 @@ function srchRun(q) {
   /* المرور الأول: مطابقة حرفية على النص المطبَّع */
   for (i = 0; i < idx.length; i++) {
     e = idx[i];
-    if (SRCH.scope === 'quran' && e.g !== 'مصحف') continue;
+    if (SRCH.scope === 'quran') { if (e.g !== 'مصحف') continue; }
+    else if (e.g === 'مصحف') continue;
     pos = e.o.n.indexOf(nq);
     if (pos < 0) continue;
     counts[e.g] = (counts[e.g] || 0) + 1;
@@ -6146,7 +6149,8 @@ function srchRun(q) {
   if (nq.length >= 3) {
     for (i = 0; i < idx.length; i++) {
       e = idx[i];
-      if (SRCH.scope === 'quran' && e.g !== 'مصحف') continue;
+      if (SRCH.scope === 'quran') { if (e.g !== 'مصحف') continue; }
+      else if (e.g === 'مصحف') continue;
       if (strict[e.g]) continue;
       if (!e.nl) e.nl = e.o.n.replace(/\u0648/g, '\u0627');
       pos = e.nl.indexOf(nq);
@@ -6187,13 +6191,15 @@ function srchGo(route, sel, ay) {
 function renderSearch() {
   var box = el('srchOut'), inp = el('srchInput');
   if (!box) return;
-  if (inp) inp.placeholder = (SRCH.scope === 'quran') ? 'ابحث في آيات المصحف' : 'ابحث في التطبيق';
+  if (inp) inp.placeholder = (SRCH.scope === 'quran') ? 'ابحث في آيات المصحف' : 'ابحث في أقسام التطبيق';
   var q = inp ? inp.value : '';
   var clr = el('srchClear');
   if (clr) clr.hidden = !q;
   var nq = normAr(q);
   if (!nq || nq.length < 2) {
-    box.innerHTML = '<div class="srch-empty"><b>ابحث في كل حاجة</b><span>المصحف، الأذكار، الأدعية، الأحاديث، السيرة، وأبواب الفقه. اكتب حرفين على الأقل.</span></div>';
+    box.innerHTML = (SRCH.scope === 'quran')
+      ? '<div class="srch-empty"><b>ابحث في المصحف</b><span>اكتب كلمة من الآية، ولو من غير تشكيل. اكتب حرفين على الأقل.</span></div>'
+      : '<div class="srch-empty"><b>ابحث في أقسام التطبيق</b><span>الأقسام ومواضيعها: الصلاة، القبلة، الأذكار، الأدعية، السيرة، وأبواب الفقه. اكتب حرفين على الأقل.</span></div>';
   } else {
     var res = srchRun(q);
     if (!res.total) {
@@ -6212,7 +6218,7 @@ function renderSearch() {
           h += '<button class="sres" type="button" data-go="' + esc(e.go || '') + '" data-sel="' + esc(e.sel || '') + '"' +
             (e.ay ? ' data-s="' + e.ay[0] + '" data-a="' + e.ay[1] + '"' : '') + '>' +
             '<span class="sres-h"><b>' + esc(e.ti) + '</b>' + (e.su ? '<i>' + esc(e.su) + '</i>' : '') + '</span>' +
-            '<span class="ex">' + ex + '</span>' +
+            (e.g === 'أقسام' ? '' : '<span class="ex">' + ex + '</span>') +
           '</button>';
         });
       });
@@ -6227,6 +6233,14 @@ function renderSearch() {
   }
   if (SRCH.focus && inp) { SRCH.focus = 0; setTimeout(function () { try { inp.focus(); } catch (e) {} }, 80); }
 }
+function srchReset() {
+  var i = el('srchInput');
+  if (i) i.value = '';
+  var o = el('srchOut');
+  if (o) o.innerHTML = '';
+  var c = el('srchClear');
+  if (c) c.hidden = true;
+}
 function srchWire() {
   if (SRCH.wired) return;
   SRCH.wired = 1;
@@ -6235,7 +6249,7 @@ function srchWire() {
   var g = el('qGoSearch');
   if (g) g.onclick = function () { SRCH.scope = 'quran'; SRCH.focus = 1; go('quran/search'); };
   var i = el('srchInput');
-  if (i) i.addEventListener('input', function () { renderSearch(); });
+  if (i) { i.value = ''; i.addEventListener('input', function () { renderSearch(); }); }
   var c = el('srchClear');
   if (c) c.onclick = function () { var x = el('srchInput'); if (x) { x.value = ''; x.focus(); } renderSearch(); };
 }
@@ -6376,8 +6390,8 @@ function paint(path) {
   if (tab === 'salah') { salahCat = sub; renderSalah(); }
   if (tab === 'teach') renderTeach();
   if (tab === 'islam') { islamCat = sub; islamSub = sub2; renderIslam(); }
-  if (tab === 'search') { SRCH.scope = ''; renderSearch(); }
-  else if (tab === 'quran' && sub === 'search') { SRCH.scope = 'quran'; renderSearch(); }
+  if (tab === 'search') { SRCH.scope = ''; srchReset(); renderSearch(); }
+  else if (tab === 'quran' && sub === 'search') { SRCH.scope = 'quran'; srchReset(); renderSearch(); }
   if (tab === 'heal') { healCat = sub; renderHeal(); }
   if (tab === 'quran-audio') renderQuranAudio();
   if (tab === 'zakat') renderZakat();
