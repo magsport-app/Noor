@@ -5042,7 +5042,7 @@ function updateSubBar() {
   /* لو الشاشة عندها عنوانها الكبير، منكررش نفس العنوان في الشريط */
   var vw = document.getElementById('view-' + n.tab);
   var hasHead = !!(vw && vw.querySelector('.rhead h2'));
-  bar.hidden = !on || hasHead;
+  bar.hidden = !on || hasHead || n.tab === 'quran';
   var bb = el('btnBack'); if (bb) bb.hidden = !on;
   var t = el('subTitle');
   if (t) {
