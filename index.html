@@ -900,13 +900,13 @@ body.playing #view-quran .qscroll{padding-bottom:104px}#view-ruqya .rplay.on, #v
 .rp-top{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:7px}
 .rp-t.err{color:#f0a35a}
 .rp-bar{height:4px;border-radius:99px;background:rgba(255,255,255,.09);overflow:visible;position:relative;direction:ltr}
-.rp-seek{position:absolute;left:-2px;right:-2px;top:-10px;width:calc(100% + 4px);height:26px;margin:0;background:transparent;
-  -webkit-appearance:none;appearance:none;opacity:1;touch-action:pan-y;direction:ltr}
+.rp-seek{position:absolute;left:-2px;right:-2px;top:-18px;width:calc(100% + 4px);height:40px;margin:0;background:transparent;
+  -webkit-appearance:none;appearance:none;opacity:1;touch-action:none;direction:ltr}
 .rp-seek:disabled{opacity:.35}
-.rp-seek::-webkit-slider-runnable-track{height:26px;background:transparent}
-.rp-seek::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:5.5px;border-radius:50%;
+.rp-seek::-webkit-slider-runnable-track{height:40px;background:transparent}
+.rp-seek::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:12.5px;border-radius:50%;
   background:var(--gold-2);border:2px solid #17110a;box-shadow:0 0 0 1px rgba(232,184,75,.55),0 2px 6px rgba(0,0,0,.5)}
-.rp-seek::-moz-range-track{height:26px;background:transparent}
+.rp-seek::-moz-range-track{height:40px;background:transparent}
 .rp-seek::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--gold-2);border:2px solid #17110a}
 .rp-times{display:flex;align-items:center;justify-content:space-between;direction:ltr;margin-top:6px;
   font-size:11px;color:#d6c193;letter-spacing:.5px;text-shadow:0 1px 3px rgba(0,0,0,.9)}
@@ -1301,23 +1301,9 @@ body[data-th="day"] .adh-reset,body[data-th="sand"] .adh-reset{color:#5f4610;bor
 body[data-th="day"] .cat .c-txt b,body[data-th="sand"] .cat .c-txt b{color:#42310e}
 body[data-th="day"] .cat .c-txt small,body[data-th="sand"] .cat .c-txt small{color:#6d5a33}
 body[data-th="day"] .st,body[data-th="sand"] .st{color:#6d5220}
-/* زر لون التطبيق في الهيدر + شريط الألوان في الرئيسية */
+/* زر لون التطبيق في الهيدر */
 .hleft{display:flex;align-items:center;gap:10px;justify-self:end}
 .hleft .top-orn{margin-inline-end:0}
-.th-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 2px 2px;
-  padding:8px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line-faint)}
-.th-bar .th-lbl{font-size:12px;color:var(--muted);font-weight:600}
-.th-bar .th-lbl b{color:var(--gold-2);font-weight:700}
-.th-sw{display:flex;align-items:center;gap:9px}
-.th-dot{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line-soft);padding:0;display:block;position:relative}
-.th-dot[data-thd="day"]{background:#FBF7EC}
-.th-dot[data-thd="night"]{background:#0b0b0f}
-.th-dot[data-thd="sand"]{background:#EDDCB8}
-.th-dot[data-thd="olive"]{background:#101710}
-.th-dot.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(232,184,75,.5)}
-.th-dot.on::after{content:"\2713";position:absolute;inset:0;display:grid;place-items:center;
-  font-size:15px;font-weight:800;line-height:1;color:#e8b84b;text-shadow:0 1px 2px rgba(0,0,0,.45)}
-.th-dot.on[data-thd="day"]::after,.th-dot.on[data-thd="sand"]::after{color:#5f4610;text-shadow:none}
 /* الشيتات كانت غامقة بثبات: خلفية فاتحة في الثيمات الفاتحة */
 body[data-th="day"] .apanel,body[data-th="sand"] .apanel{background:linear-gradient(180deg,#FDF8E7,#F4EBD6);border-color:rgba(138,106,31,.45);box-shadow:0 18px 40px rgba(90,70,30,.3)}
 body[data-th="day"] .ascrim,body[data-th="sand"] .ascrim{background:rgba(58,46,20,.52)}
@@ -1397,7 +1383,6 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
         <span>ابحث في أقسام التطبيق</span>
       </button>
-      <div class="th-bar" id="thDots"></div>
       <div class="sec-title"><span>مواقيت اليوم</span><i></i></div>
       <div class="times" id="times"></div>
       <div class="sec-title"><span>خطة الختمة</span><i></i></div>
@@ -2094,7 +2079,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v128</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v129</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
   </div>
 </div>
@@ -3290,21 +3275,7 @@ function setAppTheme(k) {
   saveState();
   applyQTheme();
   renderSettings();
-  renderThDots();
   toast('لون التطبيق: ' + thName(k));
-}
-function renderThDots() {
-  var box = el('thDots');
-  if (!box) return;
-  var cur = S.theme || 'night', h = '<span class="th-lbl">لون التطبيق: <b>' + thName(cur) + '</b></span><span class="th-sw">';
-  QTHEMES.forEach(function (t) {
-    h += '<button class="th-dot' + (cur === t[0] ? ' on' : '') + '" type="button" data-thd="' + t[0] +
-      '" aria-label="' + t[1] + '" aria-pressed="' + (cur === t[0] ? 'true' : 'false') + '"></button>';
-  });
-  box.innerHTML = h + '</span>';
-  box.querySelectorAll('[data-thd]').forEach(function (b) {
-    b.onclick = function () { setAppTheme(b.getAttribute('data-thd')); };
-  });
 }
 function openThSheet() {
   var row = el('thRow');
@@ -5890,6 +5861,7 @@ function auSetRuqyaReciter(id) {
   AU.ruqReciter = id;
   try { localStorage.setItem(AU_RUQYA_KEY, id); } catch (e) {}
   if (AU.on && AU.mode === 'ruqya-audio') auStop();
+  auResetDurs();
   if (typeof renderRuqyaAudio === 'function') renderRuqyaAudio();
   toast('القارئ: ' + auRuqName(id));
 }
@@ -5905,7 +5877,7 @@ function auSetReciter(id, silent) {
   if (!ok || AU.reciter === id) { if (!silent) renderSettings(); return; }
   AU.reciter = id;
   try { localStorage.setItem(AU_KEY, id); } catch (e) {}
-  if (AU.on && AU.list[AU.i]) { auLoad(AU.i, AU.playing || true); }
+  if (AU.on && AU.list[AU.i]) { auLoad(AU.i, AU.playing); }
   if (!silent) { renderSettings(); toast('القارئ: ' + auReciterName(id)); }
 }
 function auUrl(g, it) {
@@ -5972,8 +5944,7 @@ function auRender() {
     : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.1-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg>';
   var rb = el('rpRetry');
   if (rb) rb.hidden = !AU.err;
-  var fill = el('rpFill');
-  if (fill && !AU.playing && !AU.loading) fill.style.width = '0%';
+  auProgress();
 }
 
 function auFmtTime(sec) {
@@ -5982,30 +5953,92 @@ function auFmtTime(sec) {
   var m = Math.floor(s / 60), r = s % 60;
   return arNum(m) + ':' + (r < 10 ? '٠' : '') + arNum(r);
 }
+/* الرقية صوت: توقيت كامل للتلاوة (مجموع مقاطع الآيات) بدل مدة المقطع الواحد */
+function auTL() { return !!(AU.on && AU.mode === 'ruqya-audio' && !auRuqFile() && AU.list.length > 1); }
+function auResetDurs() {
+  if (AU.measure) { AU.measure.cancel(); AU.measure = null; }
+  AU.durs = []; AU.total = 0; AU.seekTo = null; AU.scrubbing = false;
+}
+function auMeasure() {
+  if (!auTL() || AU.measure) return;
+  var clips = AU.list.map(function (it) { return auUrl(auGlobal(it.s, it.a), it); });
+  var next = 0, finished = 0, pending = new Set(), cancelled = false;
+  AU.durs = new Array(clips.length).fill(0);
+  AU.measure = { busy: true, cancel: function () {
+    cancelled = true; pending.forEach(function (release) { release(); });
+  }};
+  function pump() {
+    while (pending.size < 4 && next < clips.length) probe(next++);
+  }
+  function probe(k) {
+    var t = new Audio(), timer;
+    t.preload = 'metadata';
+    function release() {
+      if (!pending.delete(release)) return false;
+      clearTimeout(timer);
+      t.onloadedmetadata = null; t.onerror = null;
+      t.removeAttribute('src'); t.load();
+      return true;
+    }
+    function finish() {
+      var d = t.duration;
+      if (!release() || cancelled) return;
+      if (isFinite(d) && d > 0) AU.durs[k] = d;
+      if (++finished === clips.length) {
+        AU.measure.busy = false;
+        if (AU.durs.every(function (d) { return d > 0; })) {
+          AU.total = AU.durs.reduce(function (sum, d) { return sum + d; }, 0);
+        }
+        auProgress();
+      } else pump();
+    }
+    pending.add(release);
+    t.onloadedmetadata = finish; t.onerror = finish;
+    timer = setTimeout(finish, 8000);
+    t.src = clips[k];
+  }
+  pump();
+}
 function auProgress() {
   var a = AU_AUDIO;
-  if (!a) return;
+  if (!a || !AU.on) return;
   var fill = el('rpFill'), inp = el('rpSeek'), cur = el('rpCur'), dur = el('rpDur');
-  var d = a.duration, t = a.currentTime || 0;
-  var has = !!(d && isFinite(d) && d > 0);
-  if (fill) fill.style.width = has ? Math.min(100, (t / d) * 100).toFixed(1) + '%' : '0%';
+  var playlist = auTL(), total = playlist ? AU.total : a.duration;
+  var t = AU.loading ? (AU.seekTo || 0) : (a.currentTime || 0);
+  var elapsedKnown = true;
+  if (playlist) {
+    for (var k = 0; k < AU.i; k++) {
+      if (!(AU.durs[k] > 0)) elapsedKnown = false;
+      t += AU.durs[k] || 0;
+    }
+  }
+  var has = isFinite(total) && total > 0 && (playlist || !AU.loading);
+  if (has && inp && AU.scrubbing) t = (+inp.value / 1000) * total;
+  var fraction = has ? Math.max(0, Math.min(1, t / total)) : 0;
+  if (fill) fill.style.width = (fraction * 100).toFixed(1) + '%';
   if (inp) {
     inp.disabled = !has;
-    inp.style.opacity = has ? '1' : '.35';
-    if (has && document.activeElement !== inp) inp.value = Math.round((t / d) * 1000);
+    if (!AU.scrubbing) inp.value = Math.round(fraction * 1000);
+    inp.setAttribute('aria-valuetext', has ? auFmtTime(t) + ' / ' + auFmtTime(total) : '');
   }
-  if (cur) cur.textContent = auFmtTime(t);
-  if (dur) dur.textContent = has ? auFmtTime(d) : '—';
+  if (cur) cur.textContent = elapsedKnown ? auFmtTime(t) : '–';
+  if (dur) dur.textContent = has ? auFmtTime(total) : (playlist && AU.measure && AU.measure.busy ? '…' : '–');
 }
-/* سحب شريط التقدّم بأصبعه لأي نقطة في السورة */
 function auSeek() {
   var a = AU_AUDIO, inp = el('rpSeek');
-  if (!a || !inp) return;
-  var d = a.duration;
-  if (!d || !isFinite(d) || d <= 0) return;
-  var v = +inp.value / 1000;
-  try { a.currentTime = Math.max(0, Math.min(d - 0.15, v * d)); } catch (e) {}
-  auProgress();
+  AU.scrubbing = false;
+  if (!a || !inp || inp.disabled) { auProgress(); return; }
+  var playlist = auTL(), total = playlist ? AU.total : a.duration;
+  if (!isFinite(total) || total <= 0) return;
+  var offset = (+inp.value / 1000) * total;
+  if (playlist) {
+    var k = 0;
+    while (k < AU.list.length - 1 && offset >= AU.durs[k]) offset -= AU.durs[k++];
+    if (k !== AU.i || AU.loading) { auLoad(k, AU.playing || AU.autoplay, offset); return; }
+  }
+  AU.done = false;
+  try { a.currentTime = Math.max(0, Math.min(a.duration - 0.03, offset)); } catch (e) {}
+  auRender();
 }
 
 function auScrollTo(node) {
@@ -6034,12 +6067,15 @@ function auEnsureSurah(it) {
   }
 }
 
-function auLoad(i, autoplay) {
+function auLoad(i, autoplay, offset) {
   if (!AU_AUDIO) AU_AUDIO = new Audio();
   var it = AU.list[i];
   if (!it) { auFinish(); return; }
   AU.i = i; AU.err = ''; AU.loading = true; AU.done = false;
+  AU.autoplay = !!autoplay; AU.playing = false; AU.seekTo = offset == null ? null : offset;
+  var loadId = AU.loadId = (AU.loadId || 0) + 1;
   auEnsureSurah(it);
+  if (auTL()) auMeasure();
   auHighlight(it);
   auRender();
 
@@ -6047,7 +6083,14 @@ function auLoad(i, autoplay) {
   var a = AU_AUDIO;
   if (AU.url) { try { URL.revokeObjectURL(AU.url); } catch (e) {} AU.url = null; }
   a.onloadstart = function () { AU.loading = true; auRender(); };
-  a.onloadedmetadata = function () { AU.loading = false; auRender(); auProgress(); };
+  a.onloadedmetadata = function () {
+    AU.loading = false;
+    if (AU.seekTo != null) {
+      var sk = AU.seekTo; AU.seekTo = null;
+      try { a.currentTime = Math.max(0, Math.min((a.duration || sk) - 0.03, sk)); } catch (e) {}
+    }
+    auRender(); auProgress();
+  };
   a.oncanplay = function () { AU.loading = false; auRender(); };
   a.onerror = function () {
     AU.loading = false; AU.playing = false;
@@ -6060,7 +6103,7 @@ function auLoad(i, autoplay) {
   a.src = auUrl(g, it);
   if (autoplay) {
     var p = a.play();
-    if (p && p.then) p.then(function () { AU.playing = true; auRender(); }).catch(function () { AU.playing = false; auRender(); });
+    if (p && p.then) p.then(function () { if (loadId !== AU.loadId) return; AU.autoplay = false; AU.playing = true; auRender(); }).catch(function () { if (loadId !== AU.loadId) return; AU.autoplay = false; AU.playing = false; auRender(); });
     else { AU.playing = true; auRender(); }
   }
 }
@@ -6089,9 +6132,11 @@ function auToggle() {
   }
 }
 function auStop() {
+  AU.loadId = (AU.loadId || 0) + 1; AU.autoplay = false;
   if (AU_AUDIO) { try { AU_AUDIO.pause(); } catch (e) {} AU_AUDIO.onended = null; AU_AUDIO.removeAttribute('src'); }
   AU.on = false; AU.playing = false; AU.loading = false; AU.done = false; AU.err = '';
   AU.list = []; AU.i = 0;
+  auResetDurs();
   if (AU.url) { try { URL.revokeObjectURL(AU.url); } catch (e) {} AU.url = null; }
   dropLevel('player');
   var p = el('rplayer'); if (p) p.hidden = true;
@@ -6988,7 +7033,6 @@ function boot() {
   if (el('btnTheme')) el('btnTheme').onclick = openThSheet;
   if (el('thClose')) el('thClose').onclick = closeThSheet;
   if (el('thSheet')) el('thSheet').querySelectorAll('[data-thclose]').forEach(function (x) { x.onclick = closeThSheet; });
-  renderThDots();
   el('drawer').querySelectorAll('[data-dclose]').forEach(function (x) { x.onclick = closeDrawer; });
   el('btnSettings').onclick = function () { closeDrawer(); openSheet(); };
   if (el('btnAbout')) el('btnAbout').onclick = function () { closeDrawer(); openAboutSheet(); };
@@ -7019,7 +7063,9 @@ function boot() {
   if (el('rpPrev')) el('rpPrev').onclick = auPrev;
   if (el('rpNext')) el('rpNext').onclick = auNext;
   if (el('rpSeek')) {
-    el('rpSeek').oninput = auSeek;
+    el('rpSeek').oninput = function () { AU.scrubbing = true; auProgress(); };
+    el('rpSeek').onpointercancel = function () { AU.scrubbing = false; auProgress(); };
+    el('rpSeek').onblur = function () { AU.scrubbing = false; auProgress(); };
     el('rpSeek').onchange = auSeek;
   }
   if (el('rpRetry')) el('rpRetry').onclick = function () { auLoad(AU.i, true); };
