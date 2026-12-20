@@ -457,6 +457,10 @@ body.qmode .subbar{border-top-color:rgba(232,184,75,.09)}
 .opts.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .opts.g2c{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .opts.g2c .opt{text-align:center;padding:11px 6px;font-size:12.5px}
+.opt .avico{width:11px;height:11px;margin-inline-start:6px;vertical-align:-1px;fill:currentColor}
+.opt.playing{border-color:rgba(232,184,75,.6);box-shadow:0 0 0 1px rgba(232,184,75,.18) inset}
+.opt.loading .avico{animation:avspin .9s linear infinite}
+@keyframes avspin{to{transform:rotate(360deg)}}
 .opts.g5 .opt{padding:9px 4px;text-align:center}
 .opt{padding:10px 13px;border-radius:12px;font-size:13px;font-weight:600;background:rgba(255,255,255,.03);border:1px solid var(--line-faint);color:var(--muted)}
 .opt.on{background:linear-gradient(180deg,rgba(232,184,75,.26),rgba(232,184,75,.10));color:var(--gold-2);border-color:var(--line)}
@@ -1673,7 +1677,7 @@ body.inner .top-orn{display:none}
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v97</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v98</b></div>
     <div class="ab-srcs">
       <p class="ab-src">نص القرآن الكريم من مشروع تنزيل <bdi>tanzil.net</bdi></p>
       <p class="ab-src">التلاوات من <bdi>mp3quran.net</bdi> و <bdi>cdn.islamic.network</bdi></p>
@@ -2651,10 +2655,16 @@ function renderSettings() {
   if (avo && typeof ADHAN_VOICES !== 'undefined') {
     var cur = adhanVoice();
     avo.innerHTML = ADHAN_VOICES.map(function (v) {
-      return '<button class="opt' + (cur === v.id ? ' on' : '') + '" data-av="' + v.id + '" type="button">' + esc(v.n) + '</button>';
+      var playing = (typeof ADHAN_PREV_ID !== 'undefined' && ADHAN_PREV_ID === v.id);
+      var loading = playing && ADHAN_PREV_STATE === 'loading';
+      var cls = 'opt' + (cur === v.id ? ' on' : '') + (playing ? ' playing' : '') + (loading ? ' loading' : '');
+      var ico = '';
+      if (loading) ico = '<svg class="avico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-dasharray="26 21"/></svg>';
+      else if (playing) ico = '<svg class="avico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>';
+      return '<button class="' + cls + '" data-av="' + v.id + '" type="button" aria-pressed="' + (playing ? 'true' : 'false') + '">' + esc(v.n) + ico + '</button>';
     }).join('');
     avo.querySelectorAll('[data-av]').forEach(function (b) {
-      b.onclick = function () { adhanVoiceSet(b.getAttribute('data-av')); renderSettings(); };
+      b.onclick = function () { adhanVoiceSet(b.getAttribute('data-av')); adhanPreview(b.getAttribute('data-av')); };
     });
   }
   var nb = el('btnNotify');
@@ -4901,6 +4911,7 @@ function auToggle() {
   var a = AU_AUDIO;
   if (AU.playing) { try { a.pause(); } catch (e) {} AU.playing = false; auRender(); }
   else {
+    if (typeof adhanPrevStop === 'function') adhanPrevStop();
     if (!a.src) { auLoad(AU.i, true); return; }
     var p = a.play();
     if (p && p.then) p.then(function () { AU.playing = true; auRender(); }).catch(function () { auLoad(AU.i, true); });
@@ -5160,6 +5171,53 @@ function adhanVoiceSet(id) {
     return;
   }
 }
+
+/* ---------- تجربة الصوت من الإعدادات (لمسة = تشغيل، لمسة تانية = إيقاف) ---------- */
+var ADHAN_PREV_ID = '';
+var ADHAN_PREV_STATE = '';   /* '' | 'loading' | 'playing' */
+var ADHAN_PREV = null;
+
+function adhanPrevEl() {
+  if (!ADHAN_PREV) {
+    ADHAN_PREV = document.createElement('audio');
+    ADHAN_PREV.id = 'adhanPreview';
+    ADHAN_PREV.setAttribute('playsinline', '');
+    ADHAN_PREV.preload = 'auto';
+    document.body.appendChild(ADHAN_PREV);
+  }
+  return ADHAN_PREV;
+}
+function adhanPrevStop(silent) {
+  var had = !!ADHAN_PREV_ID;
+  if (ADHAN_PREV) { try { ADHAN_PREV.pause(); ADHAN_PREV.removeAttribute('src'); ADHAN_PREV.load(); } catch (e) {} }
+  ADHAN_PREV_ID = ''; ADHAN_PREV_STATE = '';
+  if (had && !silent && typeof renderSettings === 'function') renderSettings();
+}
+function adhanPrevSet(id, state) {
+  ADHAN_PREV_ID = id; ADHAN_PREV_STATE = state;
+  if (typeof renderSettings === 'function') renderSettings();
+}
+function adhanPreview(id) {
+  if (ADHAN_PREV_ID === id) { adhanPrevStop(); return; }
+  try { if (typeof auStop === 'function') auStop(); } catch (e) {}
+  try { adhanStop(); } catch (e) {}
+  var a = adhanPrevEl();
+  adhanPrevSet(id, 'loading');
+  a.onplaying = function () { if (ADHAN_PREV_ID === id && ADHAN_PREV_STATE !== 'playing') adhanPrevSet(id, 'playing'); };
+  a.onended = function () { if (ADHAN_PREV_ID === id) adhanPrevStop(); };
+  a.onerror = function () {
+    if (ADHAN_PREV_ID !== id) return;
+    adhanPrevStop();
+    toast('الصوت ده مش موجود دلوقتي — جرّب صوت تاني');
+  };
+  a.src = adhanVoiceFile(id);
+  try {
+    var p = a.play();
+    if (p && p.catch) p.catch(function () {
+      if (ADHAN_PREV_ID === id) { adhanPrevStop(); toast('مش قادر أشغّل الصوت ده'); }
+    });
+  } catch (e) { adhanPrevStop(); }
+}
 var ADHAN_WINDOW_MS = 20 * 60 * 1000;   /* إشعار أقدم من ٢٠ دقيقة مايشغّلش صوت */
 var ADHAN_DONE = false;
 var ADHAN_NEED_TAP = false;
@@ -5184,6 +5242,7 @@ function adhanPlay() {
   if (ADHAN_DONE) return;
   ADHAN_DONE = true;
   ADHAN_NEED_TAP = false;
+  if (typeof adhanPrevStop === 'function') adhanPrevStop(true);
   try { if (typeof auStop === 'function') auStop(); } catch (e) {}
   var a = el('adhanAudio');
   if (!a) {
@@ -5385,6 +5444,7 @@ function paint(path) {
 }
 
 function go(path) {
+  if (typeof adhanPrevStop === 'function') adhanPrevStop(true);
   var n = normPath(path);
   if (!NAV.stack.length) { NAV.stack.push(n.path); paint(n.path); return; }
   if (NAV.stack[NAV.stack.length - 1] === n.path) { paint(n.path); return; }
@@ -5557,7 +5617,7 @@ function useGeo() {
 function openSheet() { el('sheet').classList.add('open'); }
 function openAboutSheet() { var s = el('aboutSheet'); if (!s) return; s.classList.add('open'); s.setAttribute('aria-hidden', 'false'); }
 function closeAboutSheet() { var s = el('aboutSheet'); if (!s) return; s.classList.remove('open'); s.setAttribute('aria-hidden', 'true'); }
-function closeSheet() { el('sheet').classList.remove('open'); }
+function closeSheet() { el('sheet').classList.remove('open'); if (typeof adhanPrevStop === 'function') adhanPrevStop(true); }
 
 /* ---------- tick ---------- */
 var lastKey = '', lastDay = '';
