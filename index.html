@@ -1237,6 +1237,13 @@ body[data-qth="olive"] #reader .fav{border-color:rgba(198,178,110,.4);background
 .dua-card{display:block;width:100%;margin:6px 0 4px;padding:14px;border-radius:14px;
   background:rgba(232,184,75,.08);border:1px solid rgba(232,184,75,.4);color:var(--gold-2);
   font-family:inherit;font-size:13.5px;font-weight:600}
+/* «أدعيتي»: صندوق كتابة الدعاء + أزرار الكارت */
+.m-text{height:auto;min-height:132px;padding:12px 14px;line-height:1.95;resize:none;overflow:auto}
+.mine-empty{margin:2px 4px 14px;line-height:2;color:var(--muted)}
+.m-b{height:32px;padding:0 12px;border-radius:99px;border:1px solid rgba(232,184,75,.35);
+  background:rgba(232,184,75,.07);color:var(--gold-2);font-family:inherit;font-size:12px;font-weight:700}
+.m-b.del{color:#e8a08a;border-color:rgba(232,160,138,.4)}
+.m-b.del.on{background:rgba(232,120,90,.18);border-color:rgba(232,120,90,.8);color:#ffc9b8}
 .dn-in{display:block;width:calc(100% - 24px);margin:2px 12px 10px;height:46px;padding:0 14px;border-radius:12px;
   background:var(--card-2);border:1px solid rgba(232,184,75,.28);color:var(--text);font-family:inherit;font-size:14px;text-align:right}
 
@@ -1854,6 +1861,17 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
   </div>
 </div>
 
+<div class="asheet" id="mineSheet">
+  <div class="ascrim" data-mclose></div>
+  <div class="apanel">
+    <div class="qth-h" id="mineHead">دعاء جديد</div>
+    <input id="mineTitle" class="dn-in" type="text" maxlength="40" placeholder="عنوان قصير (اختياري)" autocomplete="off" spellcheck="false">
+    <textarea id="mineText" class="dn-in m-text" rows="6" placeholder="اكتب الدعاء هنا" spellcheck="false"></textarea>
+    <button class="abtn" id="mineSave">حفظ</button>
+    <button class="abtn acancel" id="mineCancel">إلغاء</button>
+  </div>
+</div>
+
 <div class="asheet" id="ayahSheet">
   <div class="ascrim" data-aclose></div>
   <div class="apanel">
@@ -2088,7 +2106,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v136</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v137</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
   </div>
 </div>
@@ -2795,6 +2813,90 @@ function salahGroupsAll() {
   });
   return gs;
 }
+/* ---------- «أدعيتي»: أدعية المستخدم على الجهاز ---------- */
+var MINE_KEY = 'noor.mine', MINE = [], MINE_EDIT = '';
+function loadMine() {
+  try {
+    var v = JSON.parse(localStorage.getItem(MINE_KEY) || '[]');
+    MINE = Array.isArray(v) ? v.filter(function (x) { return x && x.x; }) : [];
+  } catch (e) { MINE = []; }
+}
+function saveMine() { try { localStorage.setItem(MINE_KEY, JSON.stringify(MINE)); } catch (e) {} }
+function mineId() { return 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function mineCardHtml(it) {
+  var key = 'm:' + it.id;
+  return '<div class="card dhikr" data-mid="' + esc(it.id) + '">' +
+    (it.t ? '<b class="dname">' + esc(it.t) + '</b>' : '') +
+    '<div class="txt">' + esc(it.x).replace(/\n/g, '<br>') + '</div>' +
+    '<div class="foot">' +
+      shareImgBtn(key, it.x, 'أدعيتي') +
+      favBtn(key, { k: key, t: 'دعاء', x: it.x, src: 'أدعيتي' }) +
+      '<button class="counter' + (it.c ? ' done' : '') + '" type="button" data-mcnt="' + esc(it.id) + '">' +
+        (it.c ? 'تم ✓' : '0 / 1') + '</button>' +
+      '<button class="m-b" type="button" data-medit="' + esc(it.id) + '">تعديل</button>' +
+      '<button class="m-b del" type="button" data-mdel="' + esc(it.id) + '">حذف</button>' +
+    '</div></div>';
+}
+function renderMine(box) {
+  var out = '';
+  if (!MINE.length) out += '<p class="vsub mine-empty">لسه مضفتش دعاء. اضغط «أضف دعاء» واكتب دعوتك، وهتتحفظ على جهازك وتفضل معاك حتى بدون نت.</p>';
+  else MINE.forEach(function (it) { out += mineCardHtml(it); });
+  out += '<button class="dua-card" id="mineAdd" type="button">أضف دعاء</button>';
+  box.innerHTML = out;
+  var add = el('mineAdd'); if (add) add.onclick = function () { openMineSheet(''); };
+  box.querySelectorAll('[data-mcnt]').forEach(function (b) {
+    b.onclick = function () {
+      var id = b.getAttribute('data-mcnt'), i;
+      for (i = 0; i < MINE.length; i++) if (MINE[i].id === id) MINE[i].c = MINE[i].c ? 0 : 1;
+      saveMine(); renderSalah();
+    };
+  });
+  box.querySelectorAll('[data-medit]').forEach(function (b) {
+    b.onclick = function () { openMineSheet(b.getAttribute('data-medit')); };
+  });
+  box.querySelectorAll('[data-mdel]').forEach(function (b) {
+    b.onclick = function () {
+      if (!b.classList.contains('on')) {
+        b.classList.add('on'); b.textContent = 'تأكيد الحذف';
+        setTimeout(function () { b.classList.remove('on'); b.textContent = 'حذف'; }, 3500);
+        return;
+      }
+      var id = b.getAttribute('data-mdel');
+      MINE = MINE.filter(function (x) { return x.id !== id; });
+      saveMine(); renderSalah(); toast('اتحذف الدعاء');
+    };
+  });
+}
+function openMineSheet(id) {
+  MINE_EDIT = id || '';
+  var it = null, i;
+  for (i = 0; i < MINE.length; i++) if (MINE[i].id === id) it = MINE[i];
+  var t = el('mineTitle'), x = el('mineText'), hd = el('mineHead');
+  if (t) t.value = it ? (it.t || '') : '';
+  if (x) x.value = it ? it.x : '';
+  if (hd) hd.textContent = it ? 'تعديل الدعاء' : 'دعاء جديد';
+  var sh = el('mineSheet'); if (sh) sh.classList.add('open');
+  ovPush('mine');
+  setTimeout(function () { if (x) x.focus(); }, 150);
+}
+function closeMineSheet() { var sh = el('mineSheet'); if (sh) sh.classList.remove('open'); ovPop('mine'); MINE_EDIT = ''; }
+function saveMineSheet() {
+  var t = el('mineTitle'), x = el('mineText');
+  var txt = ((x && x.value) || '').trim();
+  if (!txt) { toast('اكتب الدعاء الأول'); if (x) x.focus(); return; }
+  var title = ((t && t.value) || '').trim().slice(0, 40);
+  var i;
+  if (MINE_EDIT) {
+    for (i = 0; i < MINE.length; i++) if (MINE[i].id === MINE_EDIT) { MINE[i].t = title; MINE[i].x = txt; }
+    toast('اتحفظ التعديل');
+  } else {
+    MINE.unshift({ id: mineId(), t: title, x: txt, at: Date.now() });
+    toast('اتضاف دعاؤك');
+  }
+  saveMine(); closeMineSheet(); renderSalah();
+}
+loadMine();
+
 function renderSalah() {
   var box = el('salahList');
   if (!box) return;
@@ -2810,6 +2912,7 @@ function renderSalah() {
       total += gr.items.length;
       out += catRow('c' + riqIdx, gr.h, groupSmall(gr.items, st0, true), SALAH_ICO);
     }
+    out += catRow('mine', 'أدعيتي', MINE.length ? arPlural(MINE.length, 'دعاء واحد', 'دعاءان', 'أدعية', 'دعاءً') : 'لسه فاضي', SALAH_ICO);
     out += catRow('dua', 'أدعية الأنبياء', arPlural(ISLAM.dua.length, 'دعاء واحد', 'دعاءان', 'أدعية', 'دعاءً'), SALAH_ICO);
     for (i = 0; i < gs.length; i++) {
       if (i === riqIdx) continue;
@@ -2824,6 +2927,10 @@ function renderSalah() {
       renderSalah();
       toast('اتصفّرت العدادات');
     });
+  } else if (salahCat === 'mine') {
+    renderMine(box);
+    var pe0 = el('salahProg'); if (pe0) pe0.innerHTML = '';
+    var rs1 = el('salahReset'); if (rs1) rs1.style.display = 'none';
   } else if (salahCat === 'dua') {
     var darr = ISLAM.dua || [], dtopic = null;
     if (salahSub !== '') dtopic = darr[parseInt(salahSub, 10)] || null;
@@ -2873,7 +2980,8 @@ function renderSalah() {
       var rs = el('salahReset'); if (rs) rs.style.display = 'none';
     }
   }
-  wireCounters(box, renderSalah);
+  /* عدّاد «أدعيتي» ليه معالجه الخاص */
+  if (salahCat !== 'mine') wireCounters(box, renderSalah);
   box.querySelectorAll('.cat').forEach(function (b) {
     b.onclick = function () { go(salahCat === 'dua' ? 'salah/dua/' + b.dataset.cat : 'salah/' + b.dataset.cat); };
   });
@@ -7116,6 +7224,9 @@ function boot() {
   if (el('btnPush')) el('btnPush').onclick = function () { pushToggle(); };
   pushRefresh();
   el('readerBack').onclick = function () { backOne(); };
+  if (el('mineSave')) el('mineSave').onclick = saveMineSheet;
+  if (el('mineCancel')) el('mineCancel').onclick = closeMineSheet;
+  if (el('mineSheet')) el('mineSheet').querySelectorAll('[data-mclose]').forEach(function (x) { x.onclick = closeMineSheet; });
   if (el('rpPlay')) el('rpPlay').onclick = auToggle;
   if (el('rpPrev')) el('rpPrev').onclick = auPrev;
   if (el('rpNext')) el('rpNext').onclick = auNext;
