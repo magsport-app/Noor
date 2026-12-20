@@ -455,6 +455,8 @@ body.qmode .subbar{border-top-color:rgba(232,184,75,.09)}
 .field .lb{font-size:12.5px;color:var(--gold);margin-bottom:8px;display:block;opacity:.9}
 .opts{display:flex;gap:6px;flex-wrap:wrap}
 .opts.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.opts.g2c{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opts.g2c .opt{text-align:center;padding:11px 6px;font-size:12.5px}
 .opts.g5 .opt{padding:9px 4px;text-align:center}
 .opt{padding:10px 13px;border-radius:12px;font-size:13px;font-weight:600;background:rgba(255,255,255,.03);border:1px solid var(--line-faint);color:var(--muted)}
 .opt.on{background:linear-gradient(180deg,rgba(232,184,75,.26),rgba(232,184,75,.10));color:var(--gold-2);border-color:var(--line)}
@@ -1000,8 +1002,8 @@ body.playing #view-ruqya-audio{padding-bottom:132px}
 /* ===== شريط الأذان ===== */
 .adhan-bar{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline:14px;z-index:45;
   display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:16px;
-  background:linear-gradient(180deg,rgba(232,184,75,.20),rgba(232,184,75,.07));
-  border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.55);max-width:520px;margin:0 auto}
+  background:linear-gradient(180deg,rgba(24,20,12,.97),rgba(14,12,8,.97));
+  border:1px solid rgba(232,184,75,.45);box-shadow:0 10px 30px rgba(0,0,0,.72);max-width:520px;margin:0 auto}
 .adhan-bar[hidden]{display:none!important}
 .adhan-bar .ab-t{flex:1;min-width:0;font-size:13.5px;font-weight:700;color:var(--gold-2);letter-spacing:.2px}
 .adhan-bar .ab-x{flex:0 0 auto;width:34px;height:34px;display:grid;place-items:center;border-radius:11px;
@@ -1618,6 +1620,11 @@ body.inner .top-orn{display:none}
       <button class="btn ghost" id="btnPush" type="button">تفعيل إشعار الأذان</button>
       <p class="src" id="pushNote" style="margin-top:8px"></p>
     </div>
+    <div class="field">
+      <label class="lb">صوت الأذان</label>
+      <div class="opts g2c" id="adhanVoiceOpts"></div>
+      <p class="src" id="adhanVoiceNote" style="margin-top:8px">ده الصوت اللي هيشتغل لما تدوس على إشعار الأذان.</p>
+    </div>
     <hr class="sep">
     <div class="field">
       <label class="lb">حجم خط المصحف</label>
@@ -1666,11 +1673,16 @@ body.inner .top-orn{display:none}
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v94</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v97</b></div>
     <div class="ab-srcs">
       <p class="ab-src">نص القرآن الكريم من مشروع تنزيل <bdi>tanzil.net</bdi></p>
       <p class="ab-src">التلاوات من <bdi>mp3quran.net</bdi> و <bdi>cdn.islamic.network</bdi></p>
       <p class="ab-src">خط المصحف <bdi>KFGQPC HAFS</bdi></p>
+      <p class="ab-src">أصوات الأذان:</p>
+      <p class="ab-src"><b>«كلاسيكي»</b> — Beautiful adhan<br><bdi>Adam-synagda · CC0 1.0 · Wikimedia Commons</bdi></p>
+      <p class="ab-src"><b>«الحرم المكي»</b> — Adhan, Great Mosque of Mecca<br><bdi>Seyfula Islam · CC BY 3.0 · Wikimedia Commons</bdi></p>
+      <p class="ab-src"><b>«المسجد النبوي»</b> — Call to prayer from the Prophet's Mosque<br><bdi>ejaz215 · CC BY 3.0 · Wikimedia Commons</bdi></p>
+      <p class="ab-src"><b>«فجر المدينة»</b> — Madinah Fajr Azan<br><bdi>Sheikh Faisal Numan · CC0 1.0 · archive.org</bdi></p>
     </div>
     <div class="ab-foot">تذكروا صغيري بدعوة</div>
   </div>
@@ -2633,6 +2645,16 @@ function renderSettings() {
     }).join('');
     ro.querySelectorAll('[data-rec]').forEach(function (b) {
       b.onclick = function () { auSetReciter(b.getAttribute('data-rec')); };
+    });
+  }
+  var avo = el('adhanVoiceOpts');
+  if (avo && typeof ADHAN_VOICES !== 'undefined') {
+    var cur = adhanVoice();
+    avo.innerHTML = ADHAN_VOICES.map(function (v) {
+      return '<button class="opt' + (cur === v.id ? ' on' : '') + '" data-av="' + v.id + '" type="button">' + esc(v.n) + '</button>';
+    }).join('');
+    avo.querySelectorAll('[data-av]').forEach(function (b) {
+      b.onclick = function () { adhanVoiceSet(b.getAttribute('data-av')); renderSettings(); };
     });
   }
   var nb = el('btnNotify');
@@ -5115,6 +5137,29 @@ function pushToggle() { if (pushOn()) pushDisable(); else pushEnable(); }
    «لفتة من المستخدم» فالصوت مسموح. بنشيل الباراميترز فوراً عشان ما يتكررش،
    وبنمنع تشغيل أذان قديم لو الإشعار اتفتح بعد وقت طويل. */
 var ADHAN_FILE = 'audio/adhan.mp3';
+var ADHAN_VOICES = [
+  { id: 'classic', n: 'كلاسيكي',        f: 'audio/adhan.mp3' },
+  { id: 'makkah',  n: 'الحرم المكي',     f: 'audio/adhan-makkah.mp3' },
+  { id: 'madinah', n: 'المسجد النبوي',   f: 'audio/adhan-madinah.mp3' },
+  { id: 'fajr',    n: 'فجر المدينة',     f: 'audio/adhan-fajr-madinah.mp3' }
+];
+var ADHAN_VOICE_KEY = 'noor.adhan.voice';
+function adhanVoice() {
+  var v = '';
+  try { v = localStorage.getItem(ADHAN_VOICE_KEY) || ''; } catch (e) {}
+  for (var i = 0; i < ADHAN_VOICES.length; i++) if (ADHAN_VOICES[i].id === v) return v;
+  return 'classic';
+}
+function adhanVoiceFile(id) {
+  for (var i = 0; i < ADHAN_VOICES.length; i++) if (ADHAN_VOICES[i].id === id) return ADHAN_VOICES[i].f;
+  return ADHAN_FILE;
+}
+function adhanVoiceSet(id) {
+  for (var i = 0; i < ADHAN_VOICES.length; i++) if (ADHAN_VOICES[i].id === id) {
+    try { localStorage.setItem(ADHAN_VOICE_KEY, id); } catch (e) {}
+    return;
+  }
+}
 var ADHAN_WINDOW_MS = 20 * 60 * 1000;   /* إشعار أقدم من ٢٠ دقيقة مايشغّلش صوت */
 var ADHAN_DONE = false;
 var ADHAN_NEED_TAP = false;
@@ -5148,9 +5193,20 @@ function adhanPlay() {
     a.preload = 'auto';
     document.body.appendChild(a);
   }
-  a.onerror = function () { adhanBar(false); toast('ملف الأذان مش موجود في النسخة دي'); };
+  /* لو الصوت المختار مش موجود (مثلاً الملف ما اترفعش)، نرجع للكلاسيكي بدل السكوت */
+  a.onerror = function () {
+    if (a.getAttribute('data-fb') !== '1') {
+      a.setAttribute('data-fb', '1');
+      a.src = ADHAN_FILE;
+      try { var pf = a.play(); if (pf && pf.catch) pf.catch(function () {}); } catch (e) {}
+      return;
+    }
+    adhanBar(false);
+    toast('ملف الأذان مش موجود في النسخة دي');
+  };
   a.onended = function () { adhanBar(false); };
-  a.src = ADHAN_FILE;
+  a.removeAttribute('data-fb');
+  a.src = adhanVoiceFile(adhanVoice());
   a.volume = 1;
   adhanBar(true);
   adhanLabel(false);
