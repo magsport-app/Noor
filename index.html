@@ -5018,7 +5018,7 @@ function closeDrawer() {
 /* NAV keeps the in-app trail so "رجوع" (arrow or Android back) undoes exactly one step:
    an open sheet first, then the previous screen. History holds at most one guard entry,
    so the app can still be exited with back once you are home with nothing open. */
-var NAV = { stack: [], overlays: [], cur: '', lock: 0, unwind: 0 };
+var NAV = { stack: [], overlays: [], cur: '', lock: 0, unwind: 0, guard: false, fromBack: false };
 
 function normPath(path) {
   var parts = String(path || '').split('/');
@@ -5059,7 +5059,7 @@ function go(path) {
   if (NAV.stack[NAV.stack.length - 1] === n.path) { paint(n.path); return; }
   NAV.stack.push(n.path);
   paint(n.path);
-  pushStep();
+  ensureGuard();
 }
 
 /* لو عنوان الفاصل هو نفسه عنوان الصفحة، الفاصل بيتشال */
@@ -5107,7 +5107,7 @@ var OV_CLOSE = {
   reader: function () { closeReader(); }
 };
 function ovPush(id) {
-  if (NAV.overlays.indexOf(id) < 0) { NAV.overlays.push(id); pushStep(); }
+  if (NAV.overlays.indexOf(id) < 0) NAV.overlays.push(id);
 }
 function ovPop(id) {
   var i = NAV.overlays.lastIndexOf(id);
@@ -5117,18 +5117,25 @@ function closeTopOverlay() {
   var id = NAV.overlays[NAV.overlays.length - 1];
   if (!id) return false;
   var f = OV_CLOSE[id];
-  if (f) f(); else ovPop(id);
+  if (f) { NAV.fromBack = true; try { f(); } catch (e) {} NAV.fromBack = false; } else ovPop(id);
   return true;
 }
 
-/* one history entry per step taken: a navigation or an opened sheet.
-   Each hardware back pops exactly one of them, so back never lands somewhere new
-   and the app only leaves when there is nothing left to undo (home, nothing open). */
-function pushStep() {
-  try { history.pushState({ noor: 1 }, '', '#/' + (NAV.cur || 'prayer')); } catch (e) {}
+/* ---------- history guard ----------
+   الشاشات اللي جوّه التطبيق هي اللي بتحدد الرجوع (NAV.stack + NAV.overlays).
+   المتصفح مش محتاج سطر لكل خطوة: بنسيب سطر واحد احتياطي (guard) طول ما فيه خطوة
+   ممكن نرجعها، وكل ضغطة رجوع بتاكل السطر ده وترجع خطوة واحدة وترجّعه تاني.
+   كده الرجوع ما يقفزش لمكان غلط، وما بيطلعش من التطبيق وفيه حاجة يرجعلها. */
+function hasStep() { return NAV.overlays.length > 0 || NAV.stack.length > 1; }
+function ensureGuard() {
+  if (NAV.guard || !hasStep()) return;
+  NAV.guard = true;
+  try { history.pushState({ noorGuard: 1 }, '', '#/' + (NAV.cur || 'prayer')); } catch (e) {}
 }
 
 function backOne() {
+  var dr = el('drawer');
+  if (dr && dr.classList.contains('open')) { closeDrawer(); return true; }
   if (closeTopOverlay()) return true;
   if (NAV.stack.length > 1) {
     NAV.stack.pop();
@@ -5140,13 +5147,10 @@ function backOne() {
 
 function onPop() {
   NAV.lock = Date.now();
-  if (backOne()) { NAV.unwind = 0; return; }
-  /* nothing left to undo (home, nothing open): keep walking back over any entries
-     left behind by sheets closed with their own arrow, so one press still exits. */
-  if (NAV.unwind < 12) {
-    NAV.unwind++;
-    setTimeout(function () { try { history.back(); } catch (e) {} }, 0);
-  }
+  NAV.guard = false;                 /* السطر الاحتياطي اتصرف في الضغطة دي */
+  /* مفيش خطوة جوّه التطبيق: السطر الاحتياطي مكانش موجود أصلاً، والمتصفح
+     هو اللي خد خطوة برّه — مفيش حاجة نعملها هنا. */
+  if (backOne()) ensureGuard();
 }
 
 /* wrap every overlay opener/closer so history stays in step with what is on screen */
@@ -5156,6 +5160,7 @@ function ovWrap(orig, id, opening) {
   return function () {
     orig.apply(null, arguments);
     if (opening) ovPush(id); else ovPop(id);
+    ensureGuard();
   };
 }
 openDrawer = ovWrap(openDrawer, 'drawer', true);
@@ -5357,9 +5362,21 @@ function bindPageSwipe() {
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { tick(); renderAll(); } });
   window.addEventListener('focus', function () { tick(); });
 
-  var firstRoute = normPath((location.hash || '').replace('#/', '') || 'prayer');
-  if (firstRoute.tab !== 'prayer') NAV.stack.push('prayer');
-  go(firstRoute.path);
+  var rawRoute = (location.hash || '').replace('#/', '');
+  if (rawRoute === 'about') {
+    /* لينك مباشر لشاشة «عن التطبيق»: الرئيسية وتحتها الشاشة، والرجوع يقفلها */
+    NAV.stack.push('prayer');
+    paint('prayer');
+    openAboutSheet();
+  } else {
+    var firstRoute = normPath(rawRoute || 'prayer');
+    if (firstRoute.tab !== 'prayer') NAV.stack.push('prayer');
+    go(firstRoute.path);
+    if (firstRoute.tab === 'quran' && firstRoute.sub) {
+      var ds = parseInt(firstRoute.sub, 10);
+      if (ds >= 1 && ds <= 114) openSurah(ds);
+    }
+  }
 
   setInterval(tick, 1000);
   pruneFired();
