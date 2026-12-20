@@ -1,6 +1,6 @@
-const CACHE = 'noor-v89';
+const CACHE = 'noor-v94';
 const AUDIO_CACHE = 'noor-audio-v1';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './fonts/KFGQPC-HAFS.ttf', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './fonts/KFGQPC-HAFS.ttf', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/notif-96.png'];
 self.addEventListener('install', function (e) {
   /* الإصدار الجديد بياخد المكان على طول، والملفات بتتجاب من الشبكة مش من كاش المتصفح */
   self.skipWaiting();
@@ -52,5 +52,40 @@ self.addEventListener('fetch', function (e) {
       }
       return res;
     }).catch(function () { return caches.match('./index.html'); });
+  }));
+});
+
+/* ---------- إشعار الأذان (Web Push) ---------- */
+self.addEventListener('push', function (e) {
+  var d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (err) { try { d = { body: e.data.text() }; } catch (e2) { d = {}; } }
+  var title = d.title || 'الأذان';
+  var opts = {
+    body: d.body || '',
+    tag: d.tag || 'noor-adhan',
+    renotify: true,
+    requireInteraction: false,
+    icon: './icons/icon-192.png',
+    badge: './icons/notif-96.png',
+    vibrate: [200, 100, 200, 100, 260],
+    silent: false,
+    lang: 'ar',
+    dir: 'rtl',
+    data: {
+      /* الضغط على الإشعار بيفتح التطبيق على رابط بيشغّل صوت الأذان مرة واحدة */
+      url: d.url || ('./?adhan=' + encodeURIComponent(d.k || '') + '&at=' + (d.at || Date.now())),
+      prayer: d.k || d.prayer || ''
+    }
+  };
+  e.waitUntil(self.registration.showNotification(title, opts));
+});
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  var url = (e.notification.data && e.notification.data.url) || './';
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
+    for (var i = 0; i < list.length; i++) {
+      if ('focus' in list[i]) { try { list[i].navigate(url); } catch (err) {} return list[i].focus(); }
+    }
+    if (self.clients.openWindow) return self.clients.openWindow(url);
   }));
 });

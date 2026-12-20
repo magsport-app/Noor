@@ -997,6 +997,16 @@ body.playing #view-ruqya-audio{padding-bottom:132px}
 
 
 /* ===== v82: مقياس مسافات واحد لكل الصفحات ===== */
+/* ===== شريط الأذان ===== */
+.adhan-bar{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline:14px;z-index:45;
+  display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(232,184,75,.20),rgba(232,184,75,.07));
+  border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.55);max-width:520px;margin:0 auto}
+.adhan-bar[hidden]{display:none!important}
+.adhan-bar .ab-t{flex:1;min-width:0;font-size:13.5px;font-weight:700;color:var(--gold-2);letter-spacing:.2px}
+.adhan-bar .ab-x{flex:0 0 auto;width:34px;height:34px;display:grid;place-items:center;border-radius:11px;
+  background:rgba(255,255,255,.05);border:1px solid var(--line-soft);color:var(--gold-2)}
+.adhan-bar .ab-x svg{width:16px;height:16px}
 /* ===== عن التطبيق ===== */
 .ab-brand{text-align:center;margin:2px 0 18px}
 .ab-brand b{display:block;font-family:ui-serif,"Iowan Old Style",Georgia,"Times New Roman",serif;font-size:24px;font-weight:600;letter-spacing:4.6px;color:var(--gold-2);padding-inline-start:4.6px}
@@ -1603,6 +1613,11 @@ body.inner .top-orn{display:none}
       <label class="lb">إشعارات النظام</label>
       <button class="btn ghost" id="btnNotify">تفعيل الإشعارات</button>
     </div>
+    <div class="field">
+      <label class="lb">إشعار الأذان والتطبيق مقفول</label>
+      <button class="btn ghost" id="btnPush" type="button">تفعيل إشعار الأذان</button>
+      <p class="src" id="pushNote" style="margin-top:8px"></p>
+    </div>
     <hr class="sep">
     <div class="field">
       <label class="lb">حجم خط المصحف</label>
@@ -1633,6 +1648,7 @@ body.inner .top-orn{display:none}
         </ul>
       </div>
       <div class="srcs-ar" dir="rtl">أسماء الله الحسنى ومعانيها من «المقصد الأسنى في شرح أسماء الله الحسنى» — دار الفتوى بأستراليا (<a href="https://www.darulfatwa.org.au/ar/" target="_blank" rel="noopener">darulfatwa.org.au</a>)، والقائمة على ترتيب رواية الترمذي.</div>
+      <div class="srcs-ar" dir="rtl">صوت الأذان: تسجيل «Beautiful adhan» من ويكيميديا كومنز، ملكية عامة (CC0 1.0) — <a href="https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg" target="_blank" rel="noopener">commons.wikimedia.org</a>.</div>
       <div class="srcs-ar" dir="rtl">دعاء ختم القرآن من «التمهيد في علم التجويد» لابن الجزري — فصل «أدعية ختم القرآن الكريم» (ص ٢٢٠–٢٢٣)، المنشور على <a href="https://www.islamweb.net/ar/library/content/230/112/" target="_blank" rel="noopener">إسلام ويب</a>.</div>
     </div>
   </div>
@@ -1650,7 +1666,7 @@ body.inner .top-orn{display:none}
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v89</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v94</b></div>
     <div class="ab-srcs">
       <p class="ab-src">نص القرآن الكريم من مشروع تنزيل <bdi>tanzil.net</bdi></p>
       <p class="ab-src">التلاوات من <bdi>mp3quran.net</bdi> و <bdi>cdn.islamic.network</bdi></p>
@@ -1715,6 +1731,12 @@ body.inner .top-orn{display:none}
   </div>
 </div>
 
+<div class="adhan-bar" id="adhanBar" hidden>
+  <span class="ab-t" id="adhanName">الأذان</span>
+  <button class="ab-x" id="adhanStop" type="button" aria-label="إيقاف الأذان">
+    <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></svg>
+  </button>
+</div>
 <button class="upd" id="updBar" hidden>في نسخة جديدة — تحديث</button>
 
 <div class="toast" id="toast">
@@ -2583,7 +2605,7 @@ function renderSettings() {
     b.onclick = function () {
       var c = CITIES.filter(function (x) { return x[0] === b.dataset.city; })[0];
       S.city = c[0]; S.place = c[0]; S.lat = c[1]; S.lon = c[2]; S.tz = 'Africa/Cairo'; S.geo = false;
-      saveState(); renderSettings(); renderAll(); toast('تم تغيير المدينة إلى ' + c[0]);
+      saveState(); renderSettings(); renderAll(); if (typeof pushRefresh === 'function') pushRefresh(true); toast('تم تغيير المدينة إلى ' + c[0]);
     };
   });
   var ro = '';
@@ -2618,6 +2640,7 @@ function renderSettings() {
   else if (Notification.permission === 'granted') { nb.textContent = 'الإشعارات مفعّلة ✓'; nb.disabled = false; }
   else if (Notification.permission === 'denied') { nb.textContent = 'الإشعارات مرفوضة من إعدادات المتصفح'; nb.disabled = true; }
   else nb.textContent = 'تفعيل الإشعارات';
+  if (typeof pushRender === 'function') pushRender();
   el('aboutSrc').innerHTML = '<b>ISLAMIC</b> — مواقيت الصلاة والقبلة والأذكار والمصحف. ' +
     'بيشتغل بدون إنترنت بعد أول فتح. ' +
     'مواقيت الصلاة: حساب فلكي على طريقة الهيئة المصرية العامة للمساحة، متحقَّق منه على جدول الهيئة الرسمي (esa.gov.eg). ' +
@@ -2649,7 +2672,7 @@ function chime() {
 function showNotify(title, body) {
   try {
     if (!('Notification' in window) || Notification.permission !== 'granted') return;
-    var opts = { body: body, icon: './icons/icon-192.png', badge: './icons/icon-192.png', dir: 'rtl', lang: 'ar', tag: 'noor-adhan' };
+    var opts = { body: body, icon: './icons/icon-192.png', badge: './icons/notif-96.png', dir: 'rtl', lang: 'ar', tag: 'noor-adhan' };
     if (navigator.serviceWorker && navigator.serviceWorker.controller) {
       navigator.serviceWorker.ready.then(function (r) { r.showNotification(title, opts); }).catch(function () {});
     } else { new Notification(title, opts); }
@@ -4940,6 +4963,252 @@ auLoadReciter();
 auLoadRuqyaReciter();
 muLoadReciter();
 
+/* ---------- إشعار الأذان الحقيقي (Web Push) ----------
+   الفكرة: التطبيق بيحسب مواقيت الصلاة بنفسه (نفس حساب صفحة الرئيسية)، وبيبعت
+   جدول الأسبوع الجاي مع اشتراك الجهاز للسيرفر مرة واحدة. السيرفر (Cloudflare Worker)
+   بيبعت إشعار في وقت كل صلاة حتى لو التطبيق مقفول أو الموبايل مقفول.
+   ملاحظة: صوت الإشعار هو صوت النظام، لأن الويب مابيدعمش صوت مخصص للإشعار. */
+var PUSH_CFG = {
+  worker: 'https://noor-push.mi5544do.workers.dev',
+  vapid: 'BAMNeYrxhhIGYZ_jxcC_isMudsZRHSO8uv7EOfckPTJrbDDbKfXiKc-Koi6K3hfIRxY5c0rX6ME34LK2OHN2maA'
+};
+var PUSH_KEY = 'noor.push.on';
+var PUSH_SYNC = 'noor.push.sync';
+
+function pushOn() { try { return localStorage.getItem(PUSH_KEY) === '1'; } catch (e) { return false; } }
+function pushSave(on) { try { if (on) localStorage.setItem(PUSH_KEY, '1'); else localStorage.removeItem(PUSH_KEY); } catch (e) {} }
+function pushReady() { return !!(PUSH_CFG.worker && PUSH_CFG.vapid); }
+function pushSupported() {
+  return ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window);
+}
+function pushIsIOS() { return /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+function pushStandalone() {
+  try {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  } catch (e) { return false; }
+}
+function pushKeyBytes() {
+  var s = String(PUSH_CFG.vapid || '').replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4) s += '=';
+  var raw = atob(s), arr = new Uint8Array(raw.length);
+  for (var i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
+  return arr;
+}
+/* جدول الأيام الجاية بنفس حساب التطبيق، عشان السيرفر مايحسبش حاجة بنفسه */
+function pushSchedule(days) {
+  var out = [], cd = cityDate(S.tz), n = days || 7, d;
+  for (d = 0; d < n; d++) {
+    var list = daySchedule(cd.y, cd.m, cd.d + d);
+    for (var i = 0; i < list.length; i++) {
+      var x = list[i];
+      if (PRAYERS.indexOf(x.k) < 0 || !x.at) continue;
+      out.push({ k: x.k, n: x.name, t: x.at.toISOString() });
+    }
+  }
+  return out;
+}
+function pushPost(path, body) {
+  return fetch(String(PUSH_CFG.worker).replace(/\/+$/, '') + path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function (r) { if (!r.ok) throw new Error('push server ' + r.status); return r; });
+}
+function pushRender() {
+  var b = el('btnPush'), note = el('pushNote');
+  if (!b) return;
+  var perm = ('Notification' in window) ? Notification.permission : 'unsupported';
+  b.disabled = false;
+  b.classList.remove('on');
+  if (!pushSupported()) {
+    b.textContent = 'إشعارات النظام مش مدعومة هنا';
+    b.disabled = true;
+    if (note) note.textContent = 'المتصفح ده مابيدعمش إشعارات النظام. التنبيه اللي جوّه التطبيق شغال عادي.';
+    return;
+  }
+  if (perm === 'denied') {
+    b.textContent = 'الإشعارات مرفوضة من المتصفح';
+    b.disabled = true;
+    if (note) note.textContent = 'لازم تسمح بالإشعارات من إعدادات المتصفح/الموقع نفسه. باقي التطبيق شغال عادي.';
+    return;
+  }
+  if (!pushReady()) {
+    b.textContent = 'إشعار الأذان — محتاج تفعيل السيرفر';
+    b.disabled = true;
+    if (note) note.textContent = 'الجزء اللي في التطبيق جاهز، وناقص بس تشغيل خدمة الإرسال (Cloudflare Worker + مفاتيح VAPID). لحد ساعتها التنبيه اللي جوّه التطبيق شغال زي ما هو.';
+    return;
+  }
+  if (pushIsIOS() && !pushStandalone()) {
+    b.textContent = 'أضف التطبيق للشاشة الرئيسية الأول';
+    b.disabled = true;
+    if (note) note.textContent = 'على الآيفون الإشعارات بتشتغل بس بعد ما تضيف التطبيق للشاشة الرئيسية وتفتحه من الأيقونة.';
+    return;
+  }
+  if (pushOn()) {
+    b.textContent = 'إشعار الأذان مفعّل — اضغط للإيقاف';
+    b.classList.add('on');
+    if (note) note.textContent = 'هيوصلك إشعار وقت كل صلاة (فجر، ظهر، عصر، مغرب، عشاء) والتطبيق مقفول. صوت الإشعار هو صوت النظام.';
+    return;
+  }
+  b.textContent = 'تفعيل إشعار الأذان';
+  if (note) note.textContent = 'إشعار واحد وقت كل صلاة، بيوصلك حتى لو التطبيق مقفول أو الموبايل مقفول.';
+}
+function pushEnable() {
+  if (!pushSupported()) { pushRender(); return toast('المتصفح مش بيدعم إشعارات النظام'); }
+  if (!pushReady()) { pushRender(); return toast('الإشعار محتاج تفعيل السيرفر الأول'); }
+  var ask = ('Notification' in window && Notification.permission === 'granted')
+    ? Promise.resolve('granted')
+    : Notification.requestPermission();
+  ask.then(function (perm) {
+    if (perm !== 'granted') { pushRender(); return toast('الإشعارات مرفوضة — باقي التطبيق شغال عادي'); }
+    return navigator.serviceWorker.ready.then(function (reg) {
+      return reg.pushManager.getSubscription().then(function (sub) {
+        if (sub) return sub;
+        return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: pushKeyBytes() });
+      }).then(function (sub) {
+        return pushPost('/subscribe', {
+          sub: sub.toJSON(), tz: S.tz, city: S.place || S.city || '', times: pushSchedule(8)
+        }).then(function () { return sub; });
+      });
+    }).then(function () {
+      pushSave(true);
+      try { localStorage.setItem(PUSH_SYNC, String(Date.now())); } catch (e) {}
+      pushRender();
+      toast('تم تفعيل إشعار الأذان');
+    }).catch(function () {
+      pushRender();
+      toast('مش قادر أفعّل الإشعار دلوقتي — جرّب تاني');
+    });
+  }).catch(function () { pushRender(); });
+}
+function pushDisable() {
+  pushSave(false);
+  pushRender();
+  toast('اتقفل إشعار الأذان');
+  navigator.serviceWorker.ready.then(function (reg) {
+    return reg.pushManager.getSubscription().then(function (sub) {
+      if (!sub) return;
+      if (pushReady()) { try { pushPost('/unsubscribe', { endpoint: sub.endpoint }).catch(function () {}); } catch (e) {} }
+      return sub.unsubscribe();
+    });
+  }).catch(function () {});
+}
+/* تحديث جدول الأسبوع مرة كل ٦ ساعات لو الإشعار مفعّل */
+function pushRefresh(force) {
+  if (!pushOn() || !pushReady()) return;
+  var last = 0;
+  try { last = +(localStorage.getItem(PUSH_SYNC) || 0); } catch (e) {}
+  if (!force && last && Date.now() - last < 6 * 3600 * 1000) return;
+  navigator.serviceWorker.ready.then(function (reg) {
+    return reg.pushManager.getSubscription();
+  }).then(function (sub) {
+    if (!sub) { pushSave(false); pushRender(); return; }   /* الاشتراك اتلغى من برّه */
+    return pushPost('/schedule', { endpoint: sub.endpoint, tz: S.tz, times: pushSchedule(8) });
+  }).then(function () {
+    try { localStorage.setItem(PUSH_SYNC, String(Date.now())); } catch (e) {}
+  }).catch(function () {});
+}
+function pushToggle() { if (pushOn()) pushDisable(); else pushEnable(); }
+
+/* ---------- الأذان لما يدوس على الإشعار ----------
+   الضغط على الإشعار بيودّي على ?adhan=<الصلاة>&at=<وقتها>، والفتحة دي بتعتبر
+   «لفتة من المستخدم» فالصوت مسموح. بنشيل الباراميترز فوراً عشان ما يتكررش،
+   وبنمنع تشغيل أذان قديم لو الإشعار اتفتح بعد وقت طويل. */
+var ADHAN_FILE = 'audio/adhan.mp3';
+var ADHAN_WINDOW_MS = 20 * 60 * 1000;   /* إشعار أقدم من ٢٠ دقيقة مايشغّلش صوت */
+var ADHAN_DONE = false;
+var ADHAN_NEED_TAP = false;
+var ADHAN_KEY = '';
+var ADHAN_PENDING = 'noor.adhan.pending';
+
+/* لو الصفحة اتعملها ريلود (تحديث تلقائي للتطبيق) بعد ما شيلنا الباراميترز،
+   بنعرف نكمّل الأذان من غير ما يتشغّل مرتين. */
+function adhanPendingSave(k, at) { try { sessionStorage.setItem(ADHAN_PENDING, JSON.stringify({ k: k, at: at })); } catch (e) {} }
+function adhanPendingGet() { try { return JSON.parse(sessionStorage.getItem(ADHAN_PENDING) || 'null'); } catch (e) { return null; } }
+function adhanPendingClear() { try { sessionStorage.removeItem(ADHAN_PENDING); } catch (e) {} }
+var ADHAN_NAMES = { fajr: 'الفجر', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' };
+
+function adhanLabel(needTap) {
+  var n = el('adhanName');
+  if (!n) return;
+  var p = ADHAN_NAMES[ADHAN_KEY] || '';
+  n.textContent = needTap ? 'اضغط لتشغيل الأذان' : (p ? 'أذان ' + p : 'الأذان');
+}
+
+function adhanPlay() {
+  if (ADHAN_DONE) return;
+  ADHAN_DONE = true;
+  ADHAN_NEED_TAP = false;
+  try { if (typeof auStop === 'function') auStop(); } catch (e) {}
+  var a = el('adhanAudio');
+  if (!a) {
+    a = document.createElement('audio');
+    a.id = 'adhanAudio';
+    a.setAttribute('playsinline', '');
+    a.preload = 'auto';
+    document.body.appendChild(a);
+  }
+  a.onerror = function () { adhanBar(false); toast('ملف الأذان مش موجود في النسخة دي'); };
+  a.onended = function () { adhanBar(false); };
+  a.src = ADHAN_FILE;
+  a.volume = 1;
+  adhanBar(true);
+  adhanLabel(false);
+  try {
+    var p = a.play();
+    if (p && p.then) p.then(function () { adhanPendingClear(); });
+    if (p && p.catch) p.catch(function () { adhanNeedTap(); });
+  } catch (e) { adhanNeedTap(); }
+}
+
+/* لو المتصفح منع الصوت التلقائي، البار بيطلب لمسة واحدة بدل ما يفضل ساكت */
+function adhanNeedTap() {
+  ADHAN_NEED_TAP = true;
+  ADHAN_DONE = false;
+  adhanLabel(true);
+  adhanBar(true);
+}
+function adhanRetry() {
+  if (!ADHAN_NEED_TAP) return;
+  var a = el('adhanAudio');
+  if (a) { try { a.pause(); a.currentTime = 0; } catch (e) {} }
+  ADHAN_NEED_TAP = false;
+  adhanPlay();
+}
+
+function adhanBar(on) {
+  var bar = el('adhanBar');
+  if (bar) bar.hidden = !on;
+}
+function adhanStop() {
+  var a = el('adhanAudio');
+  if (a) { try { a.pause(); a.currentTime = 0; } catch (e) {} }
+  ADHAN_NEED_TAP = false;
+  adhanPendingClear();
+  adhanBar(false);
+}
+function adhanTap() {
+  var k = '', at = 0;
+  try {
+    var q = new URLSearchParams(location.search);
+    k = q.get('adhan') || '';
+    at = +(q.get('at') || 0);
+    if (k || at) history.replaceState(history.state, '', location.pathname + location.hash);
+  } catch (e) {}
+  if (!k) {
+    var p = adhanPendingGet();                 /* ريلود وسط الطريق: نكمّل نفس الأذان */
+    if (p && p.k) { k = p.k; at = +p.at || 0; }
+  }
+  if (!k) return;
+  ADHAN_KEY = k;
+  var now = Date.now();
+  if (!at) at = now;
+  if (now - at > ADHAN_WINDOW_MS) { adhanPendingClear(); return; }   /* إشعار قديم: التطبيق يفتح عادي بدون صوت */
+  if (at - now > 2 * 60 * 1000) return;        /* وقت لسه مجاش */
+  adhanPendingSave(k, at);
+  adhanPlay();
+}
+
 /* ---------- sections ---------- */
 /* To add a section: add one entry here, add its <section class="view" id="view-<id>"> in the
    markup, and give it a render function called from go(). Nothing else changes. */
@@ -5221,7 +5490,7 @@ function useGeo() {
     S.city = '';
     S.geo = true;
     try { S.tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Cairo'; } catch (e) {}
-    saveState(); renderSettings(); renderAll(); closeSheet();
+    saveState(); renderSettings(); renderAll(); closeSheet(); if (typeof pushRefresh === 'function') pushRefresh(true);
     toast('تم استخدام موقعك الحالي');
   }, function () {
     toast('مش قادر أجيب الموقع — اختار المدينة يدويًا');
@@ -5276,6 +5545,10 @@ function boot() {
   el('sheet').querySelectorAll('[data-close]').forEach(function (x) { x.onclick = closeSheet; });
   el('btnGeo').onclick = useGeo;
   el('btnNotify').onclick = askNotify;
+  if (el('btnPush')) el('btnPush').onclick = function () { pushToggle(); };
+  if (el('adhanStop')) el('adhanStop').onclick = function (e) { if (e && e.stopPropagation) e.stopPropagation(); adhanStop(); };
+  if (el('adhanBar')) el('adhanBar').onclick = function () { adhanRetry(); };
+  pushRefresh();
   el('readerBack').onclick = function () { backOne(); };
   if (el('rpPlay')) el('rpPlay').onclick = auToggle;
   if (el('rpPrev')) el('rpPrev').onclick = auPrev;
@@ -5380,7 +5653,7 @@ function bindPageSwipe() {
     var p = (location.hash || '').replace('#/', '');
     if (p && normPath(p).path !== NAV.cur) go(p);
   });
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) { tick(); renderAll(); } });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { tick(); renderAll(); pushRefresh(); } });
   window.addEventListener('focus', function () { tick(); });
 
   var rawRoute = (location.hash || '').replace('#/', '');
@@ -5398,6 +5671,8 @@ function bindPageSwipe() {
       if (ds >= 1 && ds <= 114) openSurah(ds);
     }
   }
+
+  if (typeof adhanTap === 'function') adhanTap();
 
   setInterval(tick, 1000);
   pruneFired();
