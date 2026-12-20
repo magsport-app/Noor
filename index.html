@@ -126,7 +126,7 @@ h1,h2,h3,p{margin:0}
 .chip.chip-date{padding:6px 12px;justify-content:center}
 .chip.chip-date .cdate{font-size:12px;font-weight:600;color:var(--gold-2);opacity:1}
 .hero-label{position:relative;z-index:1;margin-top:18px;font-size:12.5px;color:var(--muted);letter-spacing:.6px}
-.hero-name{position:relative;z-index:1;font-size:24px;font-weight:700;color:var(--gold-2);line-height:1.3;margin-top:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero-name{position:relative;z-index:1;font-family:var(--naskh);font-size:35px;font-weight:400;color:var(--gold-2);line-height:1.35;margin-top:2px;max-width:100%;overflow:visible;text-overflow:clip;white-space:nowrap}
 .hero-time{
   position:relative;z-index:1;display:flex;align-items:baseline;justify-content:center;gap:8px;
   font-size:64px;font-weight:700;line-height:1;letter-spacing:1px;margin:8px 0 4px;
@@ -154,7 +154,7 @@ h1,h2,h3,p{margin:0}
 }
 .row .ico{width:26px;height:26px;color:var(--gold);display:grid;place-items:center}
 .row .ico svg{width:24px;height:24px}
-.row .nm{font-size:16px;font-weight:600;color:var(--text)}
+.row .nm{font-family:var(--naskh);font-size:22px;font-weight:400;line-height:1.45;color:var(--text)}
 .row .st{font-size:11px;color:var(--gold);opacity:.85}
 .row .tm{font-size:17px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
 .row.next{
@@ -375,6 +375,24 @@ h1,h2,h3,p{margin:0}
 .d-item.on::after{content:"";width:5px;height:5px;transform:rotate(45deg);background:var(--gold);opacity:.85;margin-inline-end:2px}
 .d-sep{height:1px;background:linear-gradient(90deg,transparent,var(--line-faint),transparent);margin:14px 6px}
 .d-foot{margin-top:auto;padding:16px 6px 2px;font-size:11px;line-height:1.65;color:var(--muted-2);text-align:center}
+
+
+/* ---------- back navigation ---------- */
+.subbar{margin-top:10px;padding-top:9px;border-top:1px solid rgba(232,184,75,.13)}
+.subbar[hidden]{display:none}
+.subbar .wrap{display:flex;align-items:center;gap:10px}
+.sback{
+  width:38px;height:38px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c0a06 78%);
+  border:1px solid var(--line);color:var(--gold-2);cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.sback svg{width:19px;height:19px}
+.sback:active{transform:scale(.93)}
+.subbar .st{font-size:14.5px;font-weight:600;color:var(--gold-2);letter-spacing:.2px}
+.sheet-back{position:absolute;top:8px;inset-inline-start:14px;z-index:2;width:36px;height:36px}
+.sheet-back svg{width:18px;height:18px}
+body.qmode .subbar{border-top-color:rgba(232,184,75,.09)}
 
 /* ---------- sheet ---------- */
 .sheet{position:fixed;inset:0;z-index:40;display:none}
@@ -836,6 +854,14 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
       </svg>
     </span>
   </div>
+  <div class="subbar" id="subBar" hidden>
+    <div class="wrap">
+      <button class="sback" id="btnBack" type="button" aria-label="رجوع">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <span class="st" id="subTitle"></span>
+    </div>
+  </div>
 </header>
 
 <main>
@@ -890,10 +916,6 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
       <div class="prog-line" id="adhkarProg"></div>
       <button class="adh-reset" id="adhReset" type="button">تصفير العدادات</button>
       <div id="adhkarList"></div>
-      <div class="sec-title"><span>المصدر</span><i></i></div>
-      <div class="card" style="padding:16px 18px">
-        <p class="src" id="adhkarSrc"></p>
-      </div>
     </div>
   </section>
 
@@ -901,8 +923,6 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
     <div class="wrap">
       <div class="sec-title"><span>عالج نفسك بالقرآن</span><i></i></div>
       <div id="healList"></div>
-      <div class="sec-title"><span>المصدر</span><i></i></div>
-      <div class="card" style="padding:16px 18px"><p class="src" id="healSrc"></p></div>
     </div>
   </section>
 
@@ -1312,6 +1332,9 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
 <div class="sheet" id="sheet">
   <div class="scrim" data-close></div>
   <div class="panel">
+    <button class="sback sheet-back" id="sheetBack" type="button" aria-label="رجوع">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
     <div class="grip"></div>
     <h3>الإعدادات</h3>
     <div class="sub">الموقع والتنبيهات وخط المصحف</div>
@@ -1366,6 +1389,9 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
 <div class="sheet" id="khatmaSheet">
   <div class="scrim" data-kclose></div>
   <div class="panel">
+    <button class="sback sheet-back" id="khatmaBack" type="button" aria-label="رجوع">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
     <div class="grip"></div>
     <h3>خطة الختمة</h3>
     <div class="sub">اختار المدة وابدأ من النهاردة أو من أي يوم</div>
@@ -1391,6 +1417,9 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
 <div class="sheet" id="nameSheet">
   <div class="scrim" data-nmclose></div>
   <div class="panel">
+    <button class="sback sheet-back" id="nameBack" type="button" aria-label="رجوع">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
     <div class="grip"></div>
     <h3 id="nmTitle">—</h3>
     <div id="nmBody"></div>
@@ -1881,10 +1910,7 @@ function renderAdhkar() {
     renderAdhkar();
     toast('اتصفّرت العدادات');
   };
-  el('adhkarSrc').innerHTML = 'النص من كتاب <b>حصن المسلم من أذكار الكتاب والسنة</b> — سعيد بن علي بن وهف القحطاني، ' +
-    'باب «أذكار الصباح والمساء» (٢٤ ذكرًا)، منقول حرفيًا من موقع الكتاب الرسمي hisnmuslim.com (‎/api/ar/27.json‎). ' +
-    'الأذكار المشتركة بين الصباح والمساء ظاهرة في التابين، واللي مخصوص بواحد منهم متسجّل عليه، ' +
-    'وصيغ المساء اللي وردت في المصدر بين قوسين مربعين.';
+
 }
 
 /* ---------- quran ---------- */
@@ -2592,10 +2618,7 @@ function renderHeal() {
   el('healList').querySelectorAll('.cat').forEach(function (b) {
     b.onclick = function () { go('heal/' + b.dataset.cat); };
   });
-  el('healSrc').innerHTML = 'الآيات منقولة من <b>نص المصحف المُثبت في التطبيق</b> — الرسم العثماني، رواية حفص عن عاصم، ' +
-    'من مشروع تنزيل (tanzil.net) — وبتتعرض من نفس النص، من غير إعادة كتابة. ' +
-    'أي كلام تاني في البطاقات هو نص المصدر زي ما هو، من غير تعديل ولا شرح من التطبيق.' +
-    '<span class="src-note">' + NOTE_NUM + '</span>';
+
 }
 
 var AR_MARKS = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u06DF\u06E0-\u06E8\u06EA-\u06ED]/;
@@ -2719,10 +2742,7 @@ function renderHealCat(id) {
   });
   el('healList').innerHTML = out;
   el('healBack').onclick = function () { go('heal'); };
-  el('healSrc').innerHTML = 'الآيات منقولة من <b>نص المصحف المُثبت في التطبيق</b> — الرسم العثماني، رواية حفص عن عاصم، ' +
-    'من مشروع تنزيل (tanzil.net) — وبتتعرض من نفس النص، من غير إعادة كتابة. ' +
-    'أي كلام تاني في البطاقات هو نص المصدر زي ما هو، من غير تعديل ولا شرح من التطبيق.' +
-    '<span class="src-note">' + NOTE_NUM + '</span>';
+
 }
 
 /* ---------- الرقية الشرعية ---------- */
@@ -3606,18 +3626,29 @@ function closeDrawer() {
 }
 
 /* ---------- routing ---------- */
-function go(path) {
+/* NAV keeps the in-app trail so "رجوع" (arrow or Android back) undoes exactly one step:
+   an open sheet first, then the previous screen. History holds at most one guard entry,
+   so the app can still be exited with back once you are home with nothing open. */
+var NAV = { stack: [], overlays: [], cur: '', lock: 0, unwind: 0 };
+
+function normPath(path) {
   var parts = String(path || '').split('/');
   var tab = parts[0], sub = parts[1] || '';
   if (TABS.indexOf(tab) < 0) { tab = 'prayer'; sub = ''; }
+  return { tab: tab, sub: sub, path: tab + (sub ? '/' + sub : '') };
+}
+
+function paint(path) {
+  var n = normPath(path), tab = n.tab, sub = n.sub;
+  NAV.cur = n.path;
   TABS.forEach(function (t) {
     el('view-' + t).classList.toggle('active', t === tab);
     var b = document.querySelector('.d-item[data-tab="' + t + '"]');
     if (b) b.classList.toggle('on', t === tab);
   });
   document.body.classList.toggle('qmode', tab === 'quran' || tab === 'ruqya');
-  var hp = '#/' + tab + (sub ? '/' + sub : '');
-  if (location.hash !== hp) history.replaceState(null, '', hp);
+  var hp = '#/' + n.path;
+  if (location.hash !== hp) { try { history.replaceState(history.state, '', hp); } catch (e) {} }
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   if (tab === 'qibla') renderQibla();
   if (tab === 'adhkar') renderAdhkar();
@@ -3626,7 +3657,103 @@ function go(path) {
   if (tab === 'tasbih') renderTasbih();
   if (tab === 'ruqya') renderRuqya();
   if (tab === 'fav') renderFav();
+  updateSubBar();
 }
+
+function go(path) {
+  var n = normPath(path);
+  if (!NAV.stack.length) { NAV.stack.push(n.path); paint(n.path); return; }
+  if (NAV.stack[NAV.stack.length - 1] === n.path) { paint(n.path); return; }
+  NAV.stack.push(n.path);
+  paint(n.path);
+  pushStep();
+}
+
+function updateSubBar() {
+  var bar = el('subBar'); if (!bar) return;
+  var n = normPath(NAV.cur), on = n.tab !== 'prayer';
+  bar.hidden = !on;
+  var t = el('subTitle');
+  if (t) {
+    var sec = null;
+    for (var i = 0; i < SECTIONS.length; i++) if (SECTIONS[i].id === n.tab) sec = SECTIONS[i];
+    t.textContent = sec ? sec.label : '';
+  }
+}
+
+/* overlay registry: id -> how to close it (each closer pops its own id) */
+var OV_CLOSE = {
+  drawer: function () { closeDrawer(); },
+  settings: function () { closeSheet(); },
+  khatma: function () { closeKhatmaSheet(); },
+  name: function () { closeNameSheet(); },
+  ayah: function () { closeAyahSheet(); },
+  reader: function () { closeReader(); }
+};
+function ovPush(id) {
+  if (NAV.overlays.indexOf(id) < 0) { NAV.overlays.push(id); pushStep(); }
+}
+function ovPop(id) {
+  var i = NAV.overlays.lastIndexOf(id);
+  if (i >= 0) NAV.overlays.splice(i, 1);
+}
+function closeTopOverlay() {
+  var id = NAV.overlays[NAV.overlays.length - 1];
+  if (!id) return false;
+  var f = OV_CLOSE[id];
+  if (f) f(); else ovPop(id);
+  return true;
+}
+
+/* one history entry per step taken: a navigation or an opened sheet.
+   Each hardware back pops exactly one of them, so back never lands somewhere new
+   and the app only leaves when there is nothing left to undo (home, nothing open). */
+function pushStep() {
+  try { history.pushState({ noor: 1 }, '', '#/' + (NAV.cur || 'prayer')); } catch (e) {}
+}
+
+function backOne() {
+  if (closeTopOverlay()) return true;
+  if (NAV.stack.length > 1) {
+    NAV.stack.pop();
+    paint(NAV.stack[NAV.stack.length - 1]);
+    return true;
+  }
+  return false;
+}
+
+function onPop() {
+  NAV.lock = Date.now();
+  if (backOne()) { NAV.unwind = 0; return; }
+  /* nothing left to undo (home, nothing open): keep walking back over any entries
+     left behind by sheets closed with their own arrow, so one press still exits. */
+  if (NAV.unwind < 12) {
+    NAV.unwind++;
+    setTimeout(function () { try { history.back(); } catch (e) {} }, 0);
+  }
+}
+
+/* wrap every overlay opener/closer so history stays in step with what is on screen */
+/* NB: one wrapper per binding, each capturing its own original - a shared `f` variable
+   would make every wrapper call the last function assigned to it. */
+function ovWrap(orig, id, opening) {
+  return function () {
+    orig.apply(null, arguments);
+    if (opening) ovPush(id); else ovPop(id);
+  };
+}
+openDrawer = ovWrap(openDrawer, 'drawer', true);
+closeDrawer = ovWrap(closeDrawer, 'drawer', false);
+openSheet = ovWrap(openSheet, 'settings', true);
+closeSheet = ovWrap(closeSheet, 'settings', false);
+openKhatmaSheet = ovWrap(openKhatmaSheet, 'khatma', true);
+closeKhatmaSheet = ovWrap(closeKhatmaSheet, 'khatma', false);
+openNameSheet = ovWrap(openNameSheet, 'name', true);
+closeNameSheet = ovWrap(closeNameSheet, 'name', false);
+openAyahSheet = ovWrap(openAyahSheet, 'ayah', true);
+closeAyahSheet = ovWrap(closeAyahSheet, 'ayah', false);
+openSurah = ovWrap(openSurah, 'reader', true);
+closeReader = ovWrap(closeReader, 'reader', false);
 function renderAll() {
   renderHero(); renderTimes(); renderQibla(); renderAdhkar(); renderSurahs(); renderHeal(); renderAyahCard();
 }
@@ -3686,12 +3813,16 @@ function boot() {
   el('drawer').querySelectorAll('[data-dclose]').forEach(function (x) { x.onclick = closeDrawer; });
   el('btnSettings').onclick = function () { closeDrawer(); openSheet(); };
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { closeDrawer(); closeSheet(); }
+    if (e.key === 'Escape') { if (!backOne()) { closeDrawer(); closeSheet(); } }
   });
   el('sheet').querySelectorAll('[data-close]').forEach(function (x) { x.onclick = closeSheet; });
   el('btnGeo').onclick = useGeo;
   el('btnNotify').onclick = askNotify;
-  el('readerBack').onclick = closeReader;
+  el('readerBack').onclick = function () { backOne(); };
+  if (el('btnBack')) el('btnBack').onclick = function () { backOne(); };
+  if (el('sheetBack')) el('sheetBack').onclick = function () { closeSheet(); };
+  if (el('khatmaBack')) el('khatmaBack').onclick = function () { closeKhatmaSheet(); };
+  if (el('nameBack')) el('nameBack').onclick = function () { closeNameSheet(); };
   el('fsUp').onclick = function () { stepQSize(1); renderSettings(); };
   el('fsDown').onclick = function () { stepQSize(-1); renderSettings(); };
   el('surahSearch').addEventListener('input', function (e) { qSearch = e.target.value; renderSurahs(); });
@@ -3706,11 +3837,18 @@ function boot() {
     clearTimeout(boot._st); boot._st = setTimeout(saveScrollPos, 350);
   }, { passive: true });
 
-  window.addEventListener('hashchange', function () { go((location.hash || '').replace('#/', '')); });
+  window.addEventListener('popstate', onPop);
+  window.addEventListener('hashchange', function () {
+    if (Date.now() - NAV.lock < 500) return;
+    var p = (location.hash || '').replace('#/', '');
+    if (p && normPath(p).path !== NAV.cur) go(p);
+  });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { tick(); renderAll(); } });
   window.addEventListener('focus', function () { tick(); });
 
-  go((location.hash || '').replace('#/', '') || 'prayer');
+  var firstRoute = normPath((location.hash || '').replace('#/', '') || 'prayer');
+  if (firstRoute.tab !== 'prayer') NAV.stack.push('prayer');
+  go(firstRoute.path);
 
   setInterval(tick, 1000);
   pruneFired();
