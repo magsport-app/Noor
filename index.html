@@ -901,8 +901,7 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
 #reader .ayat{line-height:2.62;padding:6px 18px 10px;text-align:justify;text-align-last:right}
 
 /* ---------- الرقية الشرعية صوت ---------- */
-#view-ruqya-audio .rhead{padding:150px 24px 12px}
-#view-ruqya-audio .rhead p{margin-top:12px}
+#view-ruqya-audio .rhead{padding:150px 24px 16px}
 #view-ruqya-audio .raudio-top{margin:0 16px 14px;padding:16px 16px 14px;border-radius:16px;
   border:1px solid rgba(232,184,75,.45);background:linear-gradient(180deg,rgba(232,184,75,.09),rgba(255,255,255,.012))}
 #view-ruqya-audio .raudio-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:48px;border-radius:14px;
@@ -910,16 +909,23 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
   font-family:inherit;font-size:14.5px;font-weight:800}
 #view-ruqya-audio .raudio-btn svg{width:17px;height:17px}
 #view-ruqya-audio .raudio-btn.stop{background:linear-gradient(180deg,#2a2113,#171208);color:#f8da84;border-color:rgba(232,184,75,.6)}
-#view-ruqya-audio .rq-rec{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;justify-content:center}
-#view-ruqya-audio .rq-rec-b{height:29px;padding:0 11px;border-radius:99px;border:1px solid rgba(232,184,75,.35);
-  background:rgba(232,184,75,.05);color:#d9c79a;font-family:inherit;font-size:11.5px;font-weight:700}
-#view-ruqya-audio .rq-rec-b.on{background:rgba(232,184,75,.22);border-color:rgba(232,184,75,.9);color:#ffe9a8}
+#view-ruqya-audio .rq-rec{display:flex;flex-direction:column;gap:8px;margin-top:13px}
+#view-ruqya-audio .rq-rec-b{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+  min-height:54px;padding:0 16px;border-radius:13px;border:1px solid rgba(232,184,75,.32);
+  background:rgba(232,184,75,.05);color:#e8dcc0;font-family:inherit;font-size:16.5px;font-weight:700;text-align:right}
+#view-ruqya-audio .rq-rec-b:active{background:rgba(232,184,75,.14)}
+#view-ruqya-audio .rq-rec-b.on{border-color:rgba(232,184,75,.95);color:#ffe9a8;
+  background:linear-gradient(180deg,rgba(232,184,75,.2),rgba(232,184,75,.05))}
+#view-ruqya-audio .rq-nm{flex:1;min-width:0}
+#view-ruqya-audio .rq-ck{flex:0 0 auto;font-size:15px;color:#f8da84;opacity:0}
+#view-ruqya-audio .rq-rec-b.on .rq-ck{opacity:1}
 #view-ruqya-audio .raudio-st{display:block;margin-top:9px;text-align:center;font-size:11.5px;color:#c8ab74}
 #view-ruqya-audio .rcard.on{border-color:rgba(232,184,75,.95);background:linear-gradient(180deg,rgba(232,184,75,.16),rgba(232,184,75,.04));
   box-shadow:0 0 0 1px rgba(232,184,75,.35),0 6px 20px rgba(0,0,0,.35)}
 #view-ruqya-audio .rcard.on .rt{color:#ffe9a8}
-#view-ruqya-audio .rq-dot{width:7px;height:7px;border-radius:50%;background:rgba(232,184,75,.35);flex:0 0 auto}
-#view-ruqya-audio .rcard.on .rq-dot{background:#f8da84;box-shadow:0 0 10px rgba(248,218,132,.8)}
+#view-ruqya-audio .rq-row{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 14px}
+#view-ruqya-audio .rq-dot{width:10px;height:10px;border-radius:50%;background:rgba(232,184,75,.32);flex:0 0 auto}
+#view-ruqya-audio .rcard.on .rq-dot{background:#f8da84;box-shadow:0 0 12px rgba(248,218,132,.9)}
 body.playing #view-ruqya-audio{padding-bottom:132px}
 </style></head>
 <body>
@@ -1371,7 +1377,6 @@ body.playing #view-ruqya-audio{padding-bottom:132px}
     <div class="qbody">
       <div class="rhead">
         <h2>الرقية الشرعية صوت</h2>
-        <p>تلاوة آيات الرقية كلها ورا بعض، بنفس المشغّل والقارئ اللي في الإعدادات. الأدعية مش مسموعة هنا — تتقرأ من قسم «الرقية الشرعية».</p>
       </div>
       <div class="rscroll">
         <div id="ruqyaAudioTop"></div>
@@ -3564,17 +3569,16 @@ function renderRuqyaAudio() {
       '<span>تشغيل الرقية كاملة</span></button>' +
     '<span class="raudio-st" id="raudioState">' + arNum(n) + ' آية — ' + auRuqName(AU.ruqReciter) + '</span>' +
     '<div class="rq-rec" id="rqRec">' + AU_RUQYA_LIST.map(function (r) {
-      return '<button type="button" class="rq-rec-b' + (r.id === AU.ruqReciter ? ' on' : '') + '" data-rid="' + r.id + '">' + esc(r.n) + '</button>';
+      return '<button type="button" class="rq-rec-b' + (r.id === AU.ruqReciter ? ' on' : '') + '" data-rid="' + r.id + '">' +
+        '<span class="rq-nm">' + esc(r.n) + '</span><span class="rq-ck" aria-hidden="true">✓</span></button>';
     }).join('') + '</div>' +
   '</div>';
-  var h = '', i, it, su, rng;
+  var h = '', i, it;
   for (i = 0; i < RUQYA_QURAN.length; i++) {
-    it = RUQYA_QURAN[i]; su = QURAN[it.s - 1];
-    if (!su) continue;
-    rng = it.a === it.b ? 'الآية ' + arNum(it.a) : 'الآيات ' + arNum(it.a) + '–' + arNum(it.b);
-    h += '<div class="rcard" data-s="' + it.s + '" data-a="' + it.a + '" data-b="' + it.b + '">' +
-      '<div class="rchd"><b class="rt">' + esc(it.t) + '</b><span class="rq-dot"></span></div>' +
-      '<div class="rsrc">سورة ' + esc(su[0]) + ' — ' + rng + '</div>' +
+    it = RUQYA_QURAN[i];
+    if (!QURAN[it.s - 1]) continue;
+    h += '<div class="rcard rq-row" data-s="' + it.s + '" data-a="' + it.a + '" data-b="' + it.b + '">' +
+      '<span class="rq-dot"></span>' +
     '</div>';
   }
   box.innerHTML = h;
