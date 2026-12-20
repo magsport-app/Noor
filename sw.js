@@ -1,4 +1,4 @@
-const CACHE = 'noor-v79';
+const CACHE = 'noor-v80';
 const AUDIO_CACHE = 'noor-audio-v1';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './fonts/KFGQPC-HAFS.ttf', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 self.addEventListener('install', function (e) {
@@ -32,11 +32,16 @@ self.addEventListener('fetch', function (e) {
     }
     return;
   }
+  /* ملفات الصوت بتتشغّل من الشبكة مباشرة (بتتقطّع، مش بتتحمّل كلها) */
+  if (u.pathname.indexOf('/audio/') >= 0) return;
   e.respondWith(caches.match(r).then(function (hit) {
     if (hit) return hit;
     return fetch(r).then(function (res) {
-      var cl = res.clone();
-      caches.open(CACHE).then(function (c) { c.put(r, cl); });
+      /* مبنخزّنش الردود الفاشلة، عشان ملف ناقص ما يتخزنش 404 للأبد */
+      if (res && res.ok && res.status === 200) {
+        var cl = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(r, cl); });
+      }
       return res;
     }).catch(function () { return caches.match('./index.html'); });
   }));

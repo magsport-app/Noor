@@ -79,7 +79,8 @@ h1,h2,h3,p{margin:0}
 }
 .menu-btn:active{transform:scale(.95)}
 .menu-btn svg{width:20px;height:20px}
-.hbtns{display:flex;align-items:center;gap:8px;justify-self:start}
+.hbtns{display:flex;align-items:flex-start;gap:8px;justify-self:start}
+.hcol{display:flex;flex-direction:column;align-items:center;gap:6px}
 .menu-btn[hidden],.d-item[hidden]{display:none!important}
 @media (max-width:369px){
   :root{--btn:43px}
@@ -383,7 +384,7 @@ h1,h2,h3,p{margin:0}
 /* ---------- back navigation ---------- */
 .subbar{margin-top:7px;padding-top:7px;border-top:1px solid rgba(232,184,75,.13)}
 .subbar[hidden]{display:none}
-.subbar .wrap{display:flex;align-items:center;gap:10px;padding:0 var(--edge)}
+.subbar .wrap{display:flex;align-items:center;justify-content:center;gap:10px;padding:0 var(--edge)}
 .sback{
   width:var(--btn);height:var(--btn);flex:0 0 auto;border-radius:14px;display:grid;place-items:center;
   background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c0a06 78%);
@@ -696,7 +697,7 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
 #view-quran .empty{padding:34px 18px}/* ================= ruqya page (same frame, own content) ================= */
 #view-ruqya, own content) ================= */
 #view-ruqya-audio{display:none}#view-ruqya.active, #view-ruqya-audio.active{position:fixed;inset:0;z-index:3;display:block;overflow:hidden;
-  background:radial-gradient(120% 70% at 50% 0%,#100d09 0%,#08080a 52%,#040405 100%)}#view-ruqya .qbody, #view-ruqya-audio .qbody{padding:0 0 112px}#view-ruqya .rhead, #view-ruqya-audio .rhead{flex:0 0 auto;text-align:center;padding:96px 24px 14px}#view-ruqya .rhead h2, #view-ruqya-audio .rhead h2{margin:0;font-size:23px;font-weight:700;color:#f8f1e0;letter-spacing:.3px;
+  background:radial-gradient(120% 70% at 50% 0%,#100d09 0%,#08080a 52%,#040405 100%)}#view-ruqya .qbody, #view-ruqya-audio .qbody{padding:0 0 112px}#view-ruqya .rhead, #view-ruqya-audio .rhead{flex:0 0 auto;text-align:center;padding:150px 24px 14px}#view-ruqya .rhead h2, #view-ruqya-audio .rhead h2{margin:0;font-size:23px;font-weight:700;color:#f8f1e0;letter-spacing:.3px;
   text-shadow:0 0 20px rgba(245,197,66,.28)}#view-ruqya .rhead p, #view-ruqya-audio .rhead p{margin:56px auto 0;max-width:345px;font-size:12.5px;line-height:1.95;color:#cdbb95}#view-ruqya .rscroll, #view-ruqya-audio .rscroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
   margin-top:4px;padding:0 0 10px;scrollbar-width:none;position:relative}#view-ruqya .rscroll::before, #view-ruqya-audio .rscroll::before{content:"";position:sticky;top:0;z-index:2;display:block;height:18px;
   margin-bottom:-18px;pointer-events:none;
@@ -711,7 +712,7 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
   background:linear-gradient(180deg,rgba(232,184,75,.045),rgba(255,255,255,.01))}#view-ruqya .rstep .sn, #view-ruqya-audio .rstep .sn{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
   border:1.6px solid rgba(232,184,75,.72);color:#ffe9a8;font-size:13px;font-weight:700;
   background:rgba(232,184,75,.09);box-shadow:0 0 14px rgba(232,184,75,.16)}#view-ruqya .rstep .sb, #view-ruqya-audio .rstep .sb{flex:1;min-width:0}#view-ruqya .rstep b, #view-ruqya-audio .rstep b{display:block;font-size:13.5px;color:#f8f1e0;margin-bottom:3px}#view-ruqya .rstep p, #view-ruqya-audio .rstep p{margin:0;font-size:12.5px;line-height:1.9;color:#cdbb95}
-@media (max-width:370px){#view-ruqya .rhead, #view-ruqya-audio .rhead{padding-top:88px}#view-ruqya .rhead p, #view-ruqya-audio .rhead p{margin-top:48px;font-size:12px}
+@media (max-width:370px){#view-ruqya .rhead, #view-ruqya-audio .rhead{padding-top:146px}#view-ruqya .rhead p, #view-ruqya-audio .rhead p{margin-top:48px;font-size:12px}
 }
 
 @media (max-width:380px){
@@ -857,6 +858,7 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
 .rp-t.err{color:#f0a35a}
 .rp-bar{height:4px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
 .rp-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#dfa93a,#f8da84);border-radius:99px;transition:width .2s linear}
+.rp-b[hidden]{display:none!important}
 .rp-btns{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:9px}
 .rp-b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(232,184,75,.08);border:1px solid var(--line-soft);color:var(--gold-2)}
 .rp-b svg{width:20px;height:20px}
@@ -939,23 +941,20 @@ body.playing #view-ruqya-audio{padding-bottom:132px}
 #view-mualem .rscroll::-webkit-scrollbar{width:0;height:0}
 #view-mualem .mrec{display:flex;flex-direction:column;gap:8px;margin:0 16px 16px}
 #view-mualem .mrec-b{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
-  min-height:54px;padding:0 16px;border-radius:13px;border:1px solid rgba(232,184,75,.32);
-  background:rgba(232,184,75,.05);color:#e8dcc0;font-family:inherit;font-size:16.5px;font-weight:700;text-align:right}
-#view-mualem .mrec-b.on{border-color:rgba(232,184,75,.95);color:#ffe9a8;
-  background:linear-gradient(180deg,rgba(232,184,75,.2),rgba(232,184,75,.05))}
+  min-height:50px;padding:0 4px;border:0;border-bottom:1px solid rgba(232,184,75,.14);
+  border-radius:0;background:none;color:#e8dcc0;font-family:inherit;font-size:16.5px;font-weight:700;text-align:right}
+#view-mualem .mrec-b:last-child{border-bottom:0}
+#view-mualem .mrec-b.on{color:#ffe9a8;border-bottom-color:rgba(232,184,75,.5)}
 #view-mualem .mrec-nm{flex:1;min-width:0}
 #view-mualem .mrec-ck{flex:0 0 auto;font-size:15px;color:#f8da84;opacity:0}
 #view-mualem .mrec-b.on .mrec-ck{opacity:1}
-#view-mualem .mrow{display:flex;align-items:center;gap:14px;width:calc(100% - 32px);margin:0 16px 9px;padding:12px 16px;
-  border-radius:15px;border:1px solid rgba(232,184,75,.3);
-  background:linear-gradient(180deg,rgba(232,184,75,.05),rgba(255,255,255,.012));
-  font-family:inherit;text-align:right}
+#view-mualem .mrow{display:flex;align-items:center;gap:14px;width:calc(100% - 32px);margin:0 16px;padding:10px 4px;
+  border-radius:0;border:0;border-bottom:1px solid rgba(232,184,75,.12);
+  background:none;font-family:inherit;text-align:right}
 #view-mualem .mrow-n{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
   border:1.6px solid rgba(232,184,75,.7);background:rgba(232,184,75,.1);color:#ffe9a8;font-size:13.5px;font-weight:700}
 #view-mualem .mrow-nm{flex:1;min-width:0;font-family:var(--naskh);font-size:24px;line-height:1.5;color:#f8f1e0}
-#view-mualem .mrow.on{border-color:rgba(232,184,75,.95);
-  background:linear-gradient(180deg,rgba(232,184,75,.2),rgba(232,184,75,.05));
-  box-shadow:0 0 0 1px rgba(232,184,75,.3),0 6px 20px rgba(0,0,0,.4)}
+#view-mualem .mrow.on{border-bottom-color:rgba(232,184,75,.6)}
 #view-mualem .mrow.on .mrow-nm{color:#ffe9a8}
 #view-mualem .mrow.on .mrow-n{background:rgba(232,184,75,.28);color:#fff6d8}
 </style></head>
@@ -964,11 +963,16 @@ body.playing #view-ruqya-audio{padding-bottom:132px}
 <header class="top">
   <div class="wrap">
     <div class="hbtns">
-      <button class="menu-btn" id="btnMenu" aria-label="الأقسام" aria-expanded="false" aria-controls="drawer">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-          <path d="M3.6 7.2h16.8M3.6 12h16.8M3.6 16.8h16.8"/>
-        </svg>
-      </button>
+      <div class="hcol">
+        <button class="menu-btn" id="btnMenu" aria-label="الأقسام" aria-expanded="false" aria-controls="drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M3.6 7.2h16.8M3.6 12h16.8M3.6 16.8h16.8"/>
+          </svg>
+        </button>
+        <button class="sback" id="btnBack" type="button" aria-label="رجوع" hidden>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 12h13.4"/><path d="M11.9 5.9l6.1 6.1-6.1 6.1"/></svg>
+        </button>
+      </div>
       <button class="menu-btn" id="btnInstall" aria-label="تثبيت التطبيق" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 3.6v9.1"/>
@@ -1003,9 +1007,6 @@ body.playing #view-ruqya-audio{padding-bottom:132px}
   </div>
   <div class="subbar" id="subBar" hidden>
     <div class="wrap">
-      <button class="sback" id="btnBack" type="button" aria-label="رجوع">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-      </button>
       <span class="st" id="subTitle"></span>
     </div>
   </div>
@@ -1421,7 +1422,6 @@ body.playing #view-ruqya-audio{padding-bottom:132px}
       </div>
       <div class="rscroll">
         <div id="ruqyaAudioTop"></div>
-        <div id="ruqyaAudioList"></div>
       </div>
     </div>
   </section>
@@ -3594,35 +3594,29 @@ function ruqyaAllList() {
   return list;
 }
 function auPlayRuqyaAll() {
-  var list = ruqyaAllList();
+  var list = auRuqFile() ? [{ s: 0, a: 0, g: 0 }] : ruqyaAllList();
   if (!list.length) return;
   auStop();
   AU.list = list; AU.on = true; AU.mode = 'ruqya-audio';
   auLoad(0, true);
 }
 function renderRuqyaAudio() {
-  var top = el('ruqyaAudioTop'), box = el('ruqyaAudioList');
-  if (!top || !box) return;
+  var top = el('ruqyaAudioTop');
+  if (!top) return;
+  var file = auRuqFile();
   var n = ruqyaAllList().length;
   top.innerHTML = '<div class="raudio-top">' +
     '<button class="raudio-btn" id="raudioPlay" type="button">' +
       '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.1-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg>' +
       '<span>تشغيل الرقية كاملة</span></button>' +
-    '<span class="raudio-st" id="raudioState">' + arNum(n) + ' آية — ' + auRuqName(AU.ruqReciter) + '</span>' +
+    '<span class="raudio-st" id="raudioState">' +
+      (file ? 'تلاوة واحدة — ' + auRuqName(AU.ruqReciter) : arNum(n) + ' آية — ' + auRuqName(AU.ruqReciter)) +
+    '</span>' +
     '<div class="rq-rec" id="rqRec">' + AU_RUQYA_LIST.map(function (r) {
       return '<button type="button" class="rq-rec-b' + (r.id === AU.ruqReciter ? ' on' : '') + '" data-rid="' + r.id + '">' +
         '<span class="rq-nm">' + esc(r.n) + '</span><span class="rq-ck" aria-hidden="true">✓</span></button>';
     }).join('') + '</div>' +
   '</div>';
-  var h = '', i, it;
-  for (i = 0; i < RUQYA_QURAN.length; i++) {
-    it = RUQYA_QURAN[i];
-    if (!QURAN[it.s - 1]) continue;
-    h += '<div class="rcard rq-row" data-s="' + it.s + '" data-a="' + it.a + '" data-b="' + it.b + '">' +
-      '<span class="rq-dot"></span>' +
-    '</div>';
-  }
-  box.innerHTML = h;
   var b = el('raudioPlay');
   if (b) b.onclick = function () {
     if (AU.on && AU.mode === 'ruqya-audio') { auStop(); }
@@ -4439,7 +4433,8 @@ var AU_RUQYA_LIST = [
   { id: 'ar.shaatree', n: 'أبو بكر الشاطري' },
   { id: 'ar.hudhaify', n: 'علي بن عبدالرحمن الحذيفي' },
   { id: 'ar.ahmedajamy', n: 'أحمد بن علي العجمي' },
-  { id: 'ar.muhammadayyoub', n: 'محمد أيوب' }
+  { id: 'ar.muhammadayyoub', n: 'محمد أيوب' },
+  { id: 'mousa', n: 'عبدالله الموسى', file: 'audio/ruqya-mousa.mp3' }
 ];
 var AU_RUQYA_KEY = 'noor_reciter_ruqya';
 
@@ -4532,6 +4527,13 @@ function auRuqName(id) {
   for (var i = 0; i < AU_RUQYA_LIST.length; i++) if (AU_RUQYA_LIST[i].id === id) return AU_RUQYA_LIST[i].n;
   return AU_RUQYA_LIST[0].n;
 }
+/* بعض القرّاء عندهم الرقية ملف واحد متصل بدل تلاوة آية آية */
+function auRuqFile() {
+  for (var i = 0; i < AU_RUQYA_LIST.length; i++) {
+    if (AU_RUQYA_LIST[i].id === AU.ruqReciter) return AU_RUQYA_LIST[i].file || '';
+  }
+  return '';
+}
 function auLoadRuqyaReciter() {
   var v = '';
   try { v = localStorage.getItem(AU_RUQYA_KEY) || ''; } catch (e) {}
@@ -4544,7 +4546,7 @@ function auSetRuqyaReciter(id) {
   if (!ok) return;
   AU.ruqReciter = id;
   try { localStorage.setItem(AU_RUQYA_KEY, id); } catch (e) {}
-  if (AU.on && AU.mode === 'ruqya-audio') auLoad(AU.i, true);
+  if (AU.on && AU.mode === 'ruqya-audio') auStop();
   if (typeof renderRuqyaAudio === 'function') renderRuqyaAudio();
   toast('القارئ: ' + auRuqName(id));
 }
@@ -4565,6 +4567,7 @@ function auSetReciter(id, silent) {
 }
 function auUrl(g, it) {
   if (AU.mode === 'mualem' && it) return muRec().srv + muPad(it.s) + '.mp3';
+  if (AU.mode && AU.mode.indexOf('ruqya') === 0 && auRuqFile()) return auRuqFile();
   var rec = (AU.mode && AU.mode.indexOf('ruqya') === 0) ? AU.ruqReciter : AU.reciter;
   return 'https://cdn.islamic.network/quran/audio/128/' + rec + '/' + g + '.mp3';
 }
@@ -4574,9 +4577,13 @@ function auRender() {
   bar.hidden = !AU.on;
   if (!AU.on) return;
   var it = AU.list[AU.i];
+  var pv = el('rpPrev'), nx = el('rpNext');
+  if (pv) pv.hidden = AU.list.length <= 1;
+  if (nx) nx.hidden = AU.list.length <= 1;
   var c = el('rpCount');
   if (c) c.textContent = it ? (AU.mode === 'mualem'
     ? 'سورة ' + (QURAN[it.s - 1] ? QURAN[it.s - 1][0] : '')
+    : AU.mode === 'ruqya-audio' && auRuqFile() ? 'تلاوة واحدة'
     : AU.mode && AU.mode.indexOf('ruqya') === 0
     ? 'سورة ' + (QURAN[it.s - 1] ? QURAN[it.s - 1][0] : '') + ' — آية ' + arNum(it.a)
     : arNum(AU.i + 1) + ' / ' + arNum(AU.list.length)) : '';
@@ -4590,11 +4597,6 @@ function auRender() {
   }
   document.body.classList.toggle('playing', !!AU.on);
   if (AU.mode === 'ruqya-audio' && it) {
-    var cards = document.querySelectorAll('#ruqyaAudioList .rcard');
-    for (var ci = 0; ci < cards.length; ci++) {
-      var cs = +cards[ci].getAttribute('data-s'), ca = +cards[ci].getAttribute('data-a'), cb = +cards[ci].getAttribute('data-b');
-      cards[ci].classList.toggle('on', cs === it.s && it.a >= ca && it.a <= cb);
-    }
     var tb = el('raudioPlay');
     if (tb) {
       tb.classList.toggle('stop', !!AU.playing);
@@ -4602,14 +4604,17 @@ function auRender() {
       if (lb) lb.textContent = AU.playing ? 'إيقاف' : 'تشغيل الرقية كاملة';
     }
     var tst = el('raudioState');
-    if (tst) tst.textContent = (AU.err ? AU.err : AU.playing ? 'بيتلا' : 'متوقف') + ' — ' + auRuqName(AU.ruqReciter);
-  } else {
-    document.querySelectorAll('#ruqyaAudioList .rcard.on').forEach(function (x) { x.classList.remove('on'); });
+    if (tst) {
+      var lbl = AU.err ? AU.err : AU.playing ? 'بيتلا' : 'متوقف';
+      if (auRuqFile() && !AU.err) lbl = 'تلاوة واحدة';
+      tst.textContent = lbl + ' — ' + auRuqName(AU.ruqReciter);
+    }
   }
   if (typeof refitPage === 'function') refitPage();
   var st = el('rpState');
   if (st) {
-    st.textContent = AU.err ? AU.err : AU.loading ? 'جاري التحميل…' : AU.done ? 'خلص ورد النهاردة' : AU.playing ? 'بيتلا' : 'متوقف';
+    var doneLbl = (AU.mode === 'ruqya-audio' && auRuqFile()) ? 'خلصت التلاوة' : 'خلص ورد النهاردة';
+    st.textContent = AU.err ? AU.err : AU.loading ? 'جاري التحميل…' : AU.done ? doneLbl : AU.playing ? 'بيتلا' : 'متوقف';
     st.className = 'rp-t' + (AU.err ? ' err' : '');
   }
   var pb = el('rpPlay');
@@ -4693,7 +4698,7 @@ function auPrev() { if (AU.i > 0) auLoad(AU.i - 1, true); }
 function auFinish() {
   AU.playing = false; AU.loading = false; AU.done = true;
   auRender();
-  toast('خلص ورد النهاردة — ربنا يتقبل');
+  toast(AU.mode === 'ruqya-audio' && auRuqFile() ? 'خلصت التلاوة — ربنا يتقبل' : 'خلص ورد النهاردة — ربنا يتقبل');
 }
 function auToggle() {
   if (!AU.on) return;
@@ -4714,7 +4719,6 @@ function auStop() {
   if (AU.url) { try { URL.revokeObjectURL(AU.url); } catch (e) {} AU.url = null; }
   var p = el('rplayer'); if (p) p.hidden = true;
   document.body.classList.remove('playing');
-  document.querySelectorAll('#ruqyaAudioList .rcard.on').forEach(function (x) { x.classList.remove('on'); });
   document.querySelectorAll('#mualemList .mrow.on').forEach(function (x) { x.classList.remove('on'); });
   var tb2 = el('raudioPlay');
   if (tb2) { tb2.classList.remove('stop'); var lb2 = tb2.querySelector('span'); if (lb2) lb2.textContent = 'تشغيل الرقية كاملة'; }
@@ -4912,7 +4916,11 @@ function go(path) {
 function updateSubBar() {
   var bar = el('subBar'); if (!bar) return;
   var n = normPath(NAV.cur), on = n.tab !== 'prayer';
-  bar.hidden = !on;
+  /* لو الشاشة عندها عنوانها الكبير، منكررش نفس العنوان في الشريط */
+  var vw = document.getElementById('view-' + n.tab);
+  var hasHead = !!(vw && vw.querySelector('.rhead h2'));
+  bar.hidden = !on || hasHead;
+  var bb = el('btnBack'); if (bb) bb.hidden = !on;
   var t = el('subTitle');
   if (t) {
     var sec = null;
