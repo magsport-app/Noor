@@ -293,6 +293,21 @@ h1,h2,h3,p{margin:0}
 @keyframes updin{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
 
 
+
+.adh-reset{margin:12px 0 0;height:34px;padding:0 15px;border-radius:99px;border:1px solid rgba(232,184,75,.45);
+  background:rgba(232,184,75,.06);color:#e8b84b;font-size:12px;font-weight:700}
+.asheet{position:fixed;inset:0;z-index:70;display:none}
+.asheet.open{display:block}
+.ascrim{position:absolute;inset:0;background:rgba(0,0,0,.62)}
+.apanel{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));border-radius:18px;padding:8px;
+  background:linear-gradient(180deg,#16110a,#0b0a07);border:1px solid rgba(232,184,75,.45);
+  box-shadow:0 18px 40px rgba(0,0,0,.72)}
+.abtn{display:block;width:100%;height:48px;border:0;background:transparent;color:#f6efdc;
+  font-size:14.5px;font-weight:600;border-radius:12px;font-family:inherit}
+.abtn:active{background:rgba(232,184,75,.1)}
+.abtn + .abtn{border-top:1px solid rgba(232,184,75,.16)}
+.abtn.acancel{color:#c8ab74;font-weight:500}
+
 /* ---------- favourites + ayah of the day ---------- */
 .fav{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 auto;
   padding:0;border-radius:50%;border:1px solid rgba(232,184,75,.42);background:rgba(232,184,75,.05);
@@ -735,6 +750,7 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
         <button data-when="evening">أذكار المساء</button>
       </div>
       <div class="prog-line" id="adhkarProg"></div>
+      <button class="adh-reset" id="adhReset" type="button">تصفير العدادات</button>
       <div id="adhkarList"></div>
       <div class="sec-title"><span>المصدر</span><i></i></div>
       <div class="card" style="padding:16px 18px">
@@ -1042,6 +1058,16 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
     </div>
   </section>
 </main>
+
+<div class="asheet" id="ayahSheet">
+  <div class="ascrim" data-aclose></div>
+  <div class="apanel">
+    <button class="abtn" id="asCopy">نسخ</button>
+    <button class="abtn" id="asImg">مشاركة كصورة</button>
+    <button class="abtn" id="asFav">مفضلة</button>
+    <button class="abtn acancel" id="asCancel">إلغاء</button>
+  </div>
+</div>
 
 <div class="reader" id="reader">
   <div class="reader-bar">
@@ -1571,6 +1597,14 @@ function renderAdhkar() {
       renderAdhkar();
     };
   });
+  var ar = el('adhReset');
+  if (ar) ar.onclick = function () {
+    var stt = adhState();
+    Object.keys(stt).forEach(function (k) { delete stt[k]; });
+    save('noor.adhkar', ADH);
+    renderAdhkar();
+    toast('اتصفّرت العدادات');
+  };
   el('adhkarSrc').innerHTML = 'النص من كتاب <b>حصن المسلم من أذكار الكتاب والسنة</b> — سعيد بن علي بن وهف القحطاني، ' +
     'باب «أذكار الصباح والمساء» (٢٤ ذكرًا)، منقول حرفيًا من موقع الكتاب الرسمي hisnmuslim.com (‎/api/ar/27.json‎). ' +
     'الأذكار المشتركة بين الصباح والمساء ظاهرة في التابين، واللي مخصوص بواحد منهم متسجّل عليه، ' +
@@ -2454,6 +2488,157 @@ var RUQYA_STEPS = [
 ];
 
 
+
+/* ---------- ayah sheet + share as image ---------- */
+var AS_REF = null, AS_TXT = '';
+function openAyahSheet(ref, txt) {
+  AS_REF = ref; AS_TXT = txt;
+  var sh = el('ayahSheet');
+  if (!sh) return;
+  var fv = el('asFav');
+  var k = 'q:' + ref[0] + ':' + ref[1];
+  if (fv) fv.textContent = favHas(k) ? 'شيلها من المفضلة' : 'مفضلة';
+  sh.classList.add('open');
+}
+function closeAyahSheet() { var sh = el('ayahSheet'); if (sh) sh.classList.remove('open'); }
+
+function wrapCanvas(g, text, maxW) {
+  var words = text.split(' '), lines = [], line = '';
+  for (var i = 0; i < words.length; i++) {
+    var t = line ? line + ' ' + words[i] : words[i];
+    if (g.measureText(t).width > maxW && line) { lines.push(line); line = words[i]; }
+    else line = t;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function ayahCanvas(ref) {
+  var W = 1080, H = 1350;
+  var cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  var g = cv.getContext('2d');
+  var su = QURAN[ref[0] - 1], txt = su[2][ref[1] - 1];
+
+  g.fillStyle = '#07070a'; g.fillRect(0, 0, W, H);
+  var rg = g.createRadialGradient(W / 2, 90, 30, W / 2, 90, 980);
+  rg.addColorStop(0, 'rgba(232,184,75,.13)');
+  rg.addColorStop(.55, 'rgba(232,184,75,.03)');
+  rg.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = rg; g.fillRect(0, 0, W, H);
+
+  /* arch */
+  g.lineJoin = 'round';
+  g.strokeStyle = 'rgba(232,184,75,.85)'; g.lineWidth = 5;
+  g.beginPath();
+  g.moveTo(74, H - 74); g.lineTo(74, 430);
+  g.quadraticCurveTo(W / 2, 130, W - 74, 430);
+  g.lineTo(W - 74, H - 74); g.closePath(); g.stroke();
+  g.strokeStyle = 'rgba(232,184,75,.32)'; g.lineWidth = 2;
+  g.beginPath();
+  g.moveTo(96, H - 96); g.lineTo(96, 440);
+  g.quadraticCurveTo(W / 2, 168, W - 96, 440);
+  g.lineTo(W - 96, H - 96); g.closePath(); g.stroke();
+  g.fillStyle = '#f5c542';
+  [[74, H - 74], [W - 74, H - 74]].forEach(function (p) { g.beginPath(); g.arc(p[0], p[1], 7, 0, 6.3); g.fill(); });
+
+  /* ayah text */
+  g.direction = 'rtl';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillStyle = '#f6efdc';
+  g.font = '600 56px ' + (getComputedStyle(document.body).getPropertyValue('--naskh') || 'serif');
+  var lines = wrapCanvas(g, txt, 800);
+  var lh = 104;
+  var y = H / 2 - (lines.length - 1) * lh / 2;
+  if (y < 470) y = 470;
+  lines.forEach(function (l, i) { g.fillText(l, W / 2, y + i * lh); });
+
+  /* surah line */
+  g.fillStyle = '#e8b84b';
+  g.font = '500 34px ' + (getComputedStyle(document.body).getPropertyValue('--naskh') || 'serif');
+  g.fillText('سورة ' + su[0] + ' — آية ' + arNum(ref[1]), W / 2, Math.min(H - 300, y + lines.length * lh + 40));
+
+  /* wordmark */
+  g.fillStyle = 'rgba(246,239,220,.92)';
+  g.font = '600 44px ui-serif, Georgia, serif';
+  g.fillText('ISLAMIC', W / 2, H - 150);
+  g.strokeStyle = 'rgba(232,184,75,.5)'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(W / 2 - 150, H - 190); g.lineTo(W / 2 + 150, H - 190); g.stroke();
+  return cv;
+}
+
+function shareAyah(ref) {
+  var cv = ayahCanvas(ref);
+  var done = function (blob) {
+    if (!blob) { toast('مش قادر أعمل الصورة'); return; }
+    var file = null;
+    try { file = new File([blob], 'ayah.png', { type: 'image/png' }); } catch (e) {}
+    if (file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+      navigator.share({ files: [file] }).catch(function () {});
+      return;
+    }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ayah-' + ref[0] + '-' + ref[1] + '.png';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 2000);
+    toast('اتنزلت الصورة');
+  };
+  if (cv.toBlob) cv.toBlob(done, 'image/png');
+  else done(null);
+}
+
+function bindAyahSheet() {
+  var sh = el('ayahSheet');
+  if (!sh) return;
+  sh.querySelectorAll('[data-aclose]').forEach(function (x) { x.onclick = closeAyahSheet; });
+  el('asCancel').onclick = closeAyahSheet;
+  el('asCopy').onclick = function () {
+    if (AS_REF) copyRuqya(AS_TXT);
+    closeAyahSheet();
+  };
+  el('asImg').onclick = function () {
+    if (AS_REF) shareAyah(AS_REF);
+    closeAyahSheet();
+  };
+  el('asFav').onclick = function () {
+    if (!AS_REF) return;
+    var k = 'q:' + AS_REF[0] + ':' + AS_REF[1];
+    var on = favToggle({ k: k, t: 'آية', x: AS_TXT, s: AS_REF[0], a: AS_REF[1], src: 'سورة ' + QURAN[AS_REF[0] - 1][0] + ' — آية ' + arNum(AS_REF[1]) });
+    toast(on ? 'اتحفظت في المفضلة' : 'اتشالت من المفضلة');
+    closeAyahSheet();
+  };
+
+  var timer = null, held = false;
+  function start(e) {
+    var t = e.target && e.target.closest ? e.target.closest('.ayah') : null;
+    var card = e.target && e.target.closest ? e.target.closest('#ayahDay') : null;
+    if (!t && !card) return;
+    held = false;
+    timer = setTimeout(function () {
+      held = true;
+      if (t) {
+        var n = +t.id.replace('a', '');
+        var txt = t.cloneNode(true);
+        txt.querySelectorAll('.fav').forEach(function (x) { x.remove(); });
+        openAyahSheet([readerSurah, n], txt.textContent.replace(/[\u0660-\u0669]+\s*$/, '').trim());
+      } else if (AYDAY_REF) {
+        openAyahSheet(AYDAY_REF, QURAN[AYDAY_REF[0] - 1][2][AYDAY_REF[1] - 1]);
+      }
+    }, 480);
+  }
+  function stop() { if (timer) { clearTimeout(timer); timer = null; } }
+  document.addEventListener('pointerdown', start, true);
+  document.addEventListener('pointerup', stop, true);
+  document.addEventListener('pointercancel', stop, true);
+  document.addEventListener('pointermove', stop, true);
+  document.addEventListener('contextmenu', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('.ayah') : null;
+    if (t) e.preventDefault();
+  });
+}
+
 /* ---------- آية اليوم + المفضلة ---------- */
 var AYFLAT = null;
 function ayahFlat() {
@@ -2469,10 +2654,13 @@ function ayahOfDay() {
   var flat = ayahFlat();
   return flat[((doy % flat.length) + flat.length) % flat.length];
 }
+var AYDAY_REF = null;
 function renderAyahCard() {
   var box = el('ayahDay');
   if (!box) return;
-  var r = ayahOfDay(), su = QURAN[r[0] - 1], txt = su[2][r[1] - 1];
+  var r = ayahOfDay();
+  AYDAY_REF = r;
+  var su = QURAN[r[0] - 1], txt = su[2][r[1] - 1];
   var k = 'q:' + r[0] + ':' + r[1];
   box.innerHTML =
     '<div class="aday-h"><span>آية اليوم</span>' +
@@ -2791,6 +2979,8 @@ function boot() {
       });
     });
   }
+  bindAyahSheet();
+
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     var reloading = false, hadCtrl = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange', function () {
