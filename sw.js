@@ -1,4 +1,4 @@
-const CACHE = 'noor-v105';
+const CACHE = 'noor-v108';
 const AUDIO_CACHE = 'noor-audio-v1';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './fonts/KFGQPC-HAFS.ttf', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/notif-96.png'];
 self.addEventListener('install', function (e) {
@@ -72,7 +72,7 @@ self.addEventListener('push', function (e) {
     lang: 'ar',
     dir: 'rtl',
     data: {
-      /* الضغط على الإشعار بيفتح التطبيق على رابط بيشغّل صوت الأذان مرة واحدة */
+      /* الضغط على الإشعار بيفتح التطبيق على مواقيت الصلاة (مفيش صوت أذان جوه التطبيق) */
       url: d.url || ('./?adhan=' + encodeURIComponent(d.k || '') + '&at=' + (d.at || Date.now())),
       prayer: d.k || d.prayer || ''
     }
