@@ -466,6 +466,64 @@ hr.sep{border:0;height:1px;background:var(--line-faint);margin:16px 0}
 .srcs-b li{font-size:9.5px;line-height:1.65;color:var(--muted-2);margin-bottom:4px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 .srcs-b b{color:var(--muted);font-weight:600}
 .srcs-b a{color:var(--gold-3);text-decoration:underline;text-underline-offset:2px}
+/* ---------- أسماء الله الحسنى ---------- */
+.nm-intro{font-size:13px;line-height:1.9;color:var(--muted);padding:0 2px 14px}
+.names-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.nm{
+  display:flex;align-items:center;justify-content:center;min-height:64px;padding:10px 4px;
+  border-radius:15px;border:1px solid var(--line-soft);color:var(--gold-2);
+  font-family:var(--naskh);font-size:17px;line-height:1.5;text-align:center;
+  background:linear-gradient(180deg,rgba(26,23,18,.86),rgba(18,16,12,.86));
+  box-shadow:0 8px 18px rgba(0,0,0,.26);transition:transform .12s,border-color .18s;
+}
+.nm:active{transform:scale(.96);border-color:var(--line)}
+.nm-m{font-size:14.5px;line-height:2;color:var(--text);opacity:.94;margin:2px 0 4px}
+.nm-nodl{font-size:12px;color:var(--muted-2);margin:6px 0 0}
+.nm-foot{font-size:11px;line-height:1.85;color:var(--muted-2);margin-top:16px;padding:0 2px}
+#nmTitle{font-family:var(--naskh);font-size:30px;color:var(--gold-2);text-align:center;margin:6px 0 14px;line-height:1.6}
+.srcs-ar{direction:rtl;text-align:right;font-size:10px;line-height:1.8;color:var(--muted-2);margin-top:10px}
+.srcs-ar a{color:var(--gold-3);text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- السبحة ---------- */
+.tb-wrap{display:flex;flex-direction:column;align-items:center;padding:6px 0 10px}
+.tb-dhikr{font-family:var(--naskh);font-size:26px;line-height:1.7;color:var(--gold-2);text-align:center;margin:6px 0 20px;padding:0 10px}
+.tb-ring{
+  position:relative;width:262px;height:262px;border-radius:50%;border:0;padding:0;background:transparent;
+  font-family:inherit;font-weight:inherit;
+  display:grid;place-items:center;color:inherit;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.tb-ring::after{
+  content:"";position:absolute;inset:26px;border-radius:50%;
+  background:radial-gradient(circle at 50% 32%,rgba(232,184,75,.10),rgba(232,184,75,.02) 60%,rgba(0,0,0,0));
+  border:1px solid var(--line-faint);box-shadow:inset 0 0 34px rgba(0,0,0,.5);
+}
+.tb-ring:active::after{background:radial-gradient(circle at 50% 32%,rgba(232,184,75,.18),rgba(232,184,75,.04) 60%,rgba(0,0,0,0))}
+.tb-svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.tb-track{fill:none;stroke:rgba(232,184,75,.14);stroke-width:7}
+.tb-fill{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .18s ease}
+.tb-num{
+  position:relative;font-family:var(--kufi);font-size:64px;font-weight:700;color:var(--gold-2);
+  font-variant-numeric:tabular-nums;letter-spacing:0;text-shadow:0 0 26px rgba(232,184,75,.35);
+}
+.tb-num.pop{animation:tbpop .18s ease}
+@keyframes tbpop{0%{transform:scale(1)}45%{transform:scale(1.12)}100%{transform:scale(1)}}
+.tb-hint{position:absolute;bottom:56px;font-family:var(--kufi);font-size:12px;color:var(--muted-2);opacity:.9}
+.tb-left{font-size:13px;color:var(--muted);margin-top:16px;letter-spacing:.2px}
+.tb-left.done{color:var(--gold)}
+.tb-chips{display:flex;gap:8px;overflow-x:auto;width:100%;padding:20px 2px 6px;scrollbar-width:none}
+.tb-chips::-webkit-scrollbar{display:none}
+.tb-chip{
+  flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:9px 14px;border-radius:14px;border:1px solid var(--line-soft);
+  color:var(--text);font-size:12.5px;font-family:var(--kufi);
+  background:linear-gradient(180deg,rgba(26,23,18,.86),rgba(18,16,12,.86));
+}
+.tb-chip small{font-size:10px;color:var(--muted-2)}
+.tb-chip.on{border-color:var(--line);color:var(--gold-2);background:linear-gradient(180deg,rgba(232,184,75,.16),rgba(232,184,75,.05))}
+.tb-chip.on small{color:var(--gold-3)}
+.tb-reset{margin-top:14px;min-width:120px}
+
 .vblock{margin-top:14px;padding-top:13px;border-top:1px solid var(--line-faint)}
 .vtxt{font-family:var(--naskh);font-size:19px;line-height:2.05;color:var(--gold-2);text-align:center}
 .vlead{font-size:13.5px;color:var(--gold);opacity:.92;text-align:right;margin-bottom:5px;letter-spacing:.2px}
@@ -847,6 +905,35 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
     </div>
   </section>
 
+  <section class="view" id="view-tasbih">
+    <div class="wrap">
+      <div class="sec-title"><span>السبحة</span><i></i></div>
+      <div class="tb-wrap">
+        <div class="tb-dhikr" id="tbDhikr">سبحان الله</div>
+        <button class="tb-ring" id="tbTap" type="button" aria-label="اضغط للعد">
+          <svg class="tb-svg" viewBox="0 0 260 260" aria-hidden="true">
+            <circle class="tb-track" cx="130" cy="130" r="118"/>
+            <circle class="tb-fill" id="tbFill" cx="130" cy="130" r="118"/>
+          </svg>
+          <span class="tb-num" id="tbNum">٠</span>
+          <span class="tb-hint" id="tbHint">اضغط للبدء</span>
+        </button>
+        <div class="tb-left" id="tbLeft">باقي ٣٣ من ٣٣</div>
+        <div class="tb-chips" id="tbChips"></div>
+        <button class="btn ghost tb-reset" id="tbReset" type="button">تصفير</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-names">
+    <div class="wrap">
+      <div class="sec-title"><span>أسماء الله الحسنى</span><i></i></div>
+      <p class="nm-intro">تسعة وتسعين اسمًا، بترتيب رواية الترمذي. اضغط على الاسم تشوف معناه ودليله.</p>
+      <div class="names-grid" id="namesGrid"></div>
+      <p class="nm-foot">الأسماء ومعانيها من «المقصد الأسنى في شرح أسماء الله الحسنى» — دار الفتوى بأستراليا (darulfatwa.org.au)، وترتيبها على رواية الترمذي.</p>
+    </div>
+  </section>
+
   <section class="view" id="view-quran">
     <div class="qframe" aria-hidden="true">
       <span class="qf-sides"></span>
@@ -1199,6 +1286,12 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
       </svg>
       <span>خطة الختمة</span>
     </button>
+    <button class="d-item" id="btnFavNav" data-tab="fav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3.4l2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.9-5.4 2.9 1-6-4.4-4.3 6.1-.9z"/>
+      </svg>
+      <span>المفضلة</span>
+    </button>
     <button class="d-item" id="btnSettings">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="3.2"/>
@@ -1264,6 +1357,7 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
           <li>This copyright notice shall be included in all verbatim copies of the text, and shall be reproduced appropriately in all files derived from or containing substantial portion of this text.</li>
         </ul>
       </div>
+      <div class="srcs-ar" dir="rtl">أسماء الله الحسنى ومعانيها من «المقصد الأسنى في شرح أسماء الله الحسنى» — دار الفتوى بأستراليا (<a href="https://www.darulfatwa.org.au/ar/" target="_blank" rel="noopener">darulfatwa.org.au</a>)، والقائمة على ترتيب رواية الترمذي.</div>
     </div>
   </div>
 </div>
@@ -1290,6 +1384,16 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
     <button class="btn" id="khSaveBtn" type="button">ابدأ الخطة</button>
     <button class="btn ghost" id="khCancelBtn" type="button" style="margin-top:8px">إلغاء الخطة</button>
     <button class="btn ghost" data-kclose type="button" style="margin-top:8px">إغلاق</button>
+  </div>
+</div>
+
+<div class="sheet" id="nameSheet">
+  <div class="scrim" data-nmclose></div>
+  <div class="panel">
+    <div class="grip"></div>
+    <h3 id="nmTitle">—</h3>
+    <div id="nmBody"></div>
+    <button class="btn ghost" data-nmclose type="button" style="margin-top:14px">إغلاق</button>
   </div>
 </div>
 
@@ -3190,6 +3294,224 @@ function khatmaInit() {
 document.addEventListener('visibilitychange', function () { if (!document.hidden && KH) renderKhatma(); });
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', khatmaInit);
 else khatmaInit();
+/* ---------- أسماء الله الحسنى ---------- */
+/* الأسماء ومعانيها من: المقصد الأسنى في شرح أسماء الله الحسنى — دار الفتوى بأستراليا (darulfatwa.org.au)،
+   بترتيب رواية الترمذي. الدليل بيتعرض من نص المصحف المثبت في التطبيق، مش مكتوب هنا. */
+var NAMES = [
+  {n:'الله',m:'أي من له الأُلوهِيَّةُ وهو أنه تعالى مُستَحِقٌّ للعبادةِ وهي نهايةُ الخشوعِ والخضوعِ',d:[39,62]},
+  {n:'الرحمنُ',m:'وهو من الأسماءِ الخاصَّةِ بالله أي أن الله شَمِلَت رحمتُه المؤمنَ والكافرَ في الدنيا وهو الذي يرحم المؤمنين فقط في الآخرة',d:[1,3]},
+  {n:'الرحيمُ',m:'أي الذي يرحَم المؤمنينَ فقط في الآخرة',d:[33,43]},
+  {n:'المَلِكُ',m:'أي أن الله موصوفٌ بتَمامِ الملْك، ومُلكه أزلي أبدي وأما المُلك الذي يعطيه للعبد في الدنيا فهو حادث يزولُ',d:[20,114]},
+  {n:'القُدُّوسُ',m:'هو المنزَّهُ عن الشريكِ والوَلَدِ وصفاتِ الخلقِ كالحاجةِ للمكانِ أو الزمانِ فهو خالقُهما وما سِواهُما، وهو تباركِ وتعالى المنزَّهُ عن النقائِصِ الطاهِرُ من العُيوبِ',d:[59,23]},
+  {n:'السلامُ',m:'أي الذي سلِم من كُلّ عيبٍ فلا يوصفُ بالظُّلم أو الوَلَديَّة أو الزَّوجِيَّةِ',d:[59,23]},
+  {n:'المؤمِنُ',m:'وهو الذي يَصدُقُ عبادَه وعدَه ويفي بما ضَمِنَه لهم',d:[59,23]},
+  {n:'المُهَيمِنُ',m:'أي الشاهدُ على خلقِهِ بما يكونُ منهم من قولٍ أو فعلٍ أو اعتقادٍ',d:[59,23]},
+  {n:'العزيزُ',m:'هو القويُّ الذي لا يُغلَبُ لأنه تعالى غالِبٌ على أمرِهِ',d:[14,4]},
+  {n:'الجَبَّارُ',m:'هو الذي جَبَرَ مفاقِرَ الخَلقِ أو الذي قَهَرَهُم على ما أرادَ',d:[59,23]},
+  {n:'المتَكَبّرُ',m:'هو العظيمُ المتعالي عن صفاتِ الخَلْق القاهرُ لعُتَاةِ خَلقِهِ',d:[59,23]},
+  {n:'الخَالِقُ',m:'هو مُبرِزُ الأشياء من العَدَمِ إلى الوجودِ فلا خالِقَ إلا هو عَزَّ وجَلَّ',d:[35,3]},
+  {n:'البارىءُ',m:'أي أنه هو خلق الخَلقَ لا عَن مِثالٍ سبق',d:[59,24]},
+  {n:'المصوِّرُ',m:'الذي أَنشَأَ خَلقَهُ على صُوَرٍ مختلفَةٍ تَتَمَيَّزُ بها على اختلافِها وكَثرَتِها',d:[59,24]},
+  {n:'الغَفَّارُ',m:'هو الذي يَغفِرُ الذنوبَ',d:[39,5]},
+  {n:'القَهَّارُ',m:'أي الذي قَهَرَ المخلوقاتِ بالموتِ',d:[13,16]},
+  {n:'الوهَّابُ',m:'هو الذي يجودُ بالعطاءِ من غيرِ استِثَابةٍ أي يثيبُ الطائعينَ فَضلًا منهُ وكَرَمًا',d:[38,9]},
+  {n:'الرزّاقُ',m:'هو المتكفّل بالرزقِ وقد وسعَ رِزقُه المخلوقاتِ كُلَّهُم',d:[51,58]},
+  {n:'الفتّاحُ',m:'هو الذي يَفتَحُ على خَلقِهِ ما انغلَقَ عليهم من أمورِهِم فيُيَسّرُها لهم فَضلاً منه وكَرَمًا',d:[34,26]},
+  {n:'العليمُ',m:'هو العالِمُ بالسرائرِ والخفياتِ التي لا يدرِكُها علمُ المخلوقاتِ ولا يجوزُ أن يُسمى الله عارفًا',d:[4,26]},
+  {n:'القابِضُ',m:'هو الذي يَقتُرُ الرزقَ بحكمته ويَبسطُه بجودِهِ وكَرَمِهِ',d:[2,245]},
+  {n:'البَاسِطُ',m:'هو الذي يَقتُرُ الرزقَ بحكمته ويَبسطُه بجودِهِ وكَرَمِهِ',d:[2,245]},
+  {n:'الخافِضُ',m:'هو الذي يُخْفِضُ الجبارين ويُذِلُّ المتكبرين، ويرفَع أولياءَهُ بالطاعةِ فيُعلي مراتبَهُم',d:null},
+  {n:'الرافِعُ',m:'هو الذي يُخْفِضُ الجبارين ويُذِلُّ المتكبرين، ويرفَع أولياءَهُ بالطاعةِ فيُعلي مراتبَهُم',d:null},
+  {n:'المُعِزُّ',m:'أي أن الله أعزَّ أولياءَه بالنعيمِ المقيم في الجنةِ وأَذَلَّ الكافرينَ بالخلودِ في النارِ',d:[3,26]},
+  {n:'المُذِلُّ',m:'أي أن الله أعزَّ أولياءَه بالنعيمِ المقيم في الجنةِ وأَذَلَّ الكافرينَ بالخلودِ في النارِ',d:[3,26]},
+  {n:'السميعُ',m:'هو السَّامعُ للسِّر والنَّجوى بلا كيفٍ ولا ءالةٍ ولا جارحةٍ، وهو سميعُ الدعاءِ أي مجيبُهُ',d:[40,20]},
+  {n:'البصيرُ',m:'أي أنه تعالى يرى المرئياتِ بلا كيفٍ ولا ءالةٍ ولا جارحةٍ',d:[42,11]},
+  {n:'الحَكَمُ',m:'أي الحاكِمُ بين الخلقِ في الآخرة ولا حَكَمَ غيرُه وهو الحكَمُ العَدلُ',d:[10,109]},
+  {n:'العَدْلُ',m:'هو المنزَّهُ عن الظُّلمِ والجَوْرِ، لأن الظَّلمَ هو وضع الشىء في غَيرِ مَوضِعِهِ',d:null},
+  {n:'اللطيفُ',m:'هو المحسِن إلى عبادِه في خَفاءٍ وسترٍ من حيث لا يحتسِبون',d:[6,103]},
+  {n:'الخَبِيرُ',m:'هو المطَّلع على حقيقةِ الأشياءِ فلا تخفى على الله خافيةٌ وهو عالم بالكلِّيات والجُزئِياتِ ومن أنْكَرَ ذلك كَفَرَ',d:[6,73]},
+  {n:'الحَلِيمُ',m:'هو ذو الصَّفح والأناةِ الذي لا يَستَفِزُّهُ غَضَبٌ ولا عِصيانُ العُصاةِ، والحليمُ هو الصَّفوحُ مع القُدْرَةِ',d:[22,59]},
+  {n:'العظيمُ',m:'فهو عظيمُ الشأنِ مُنَزَّهٌ عن صفاتِ الأجسامِ، فالله أعظمُ قدرًا من كلّ عظيمٍ',d:[42,4]},
+  {n:'الغفورُ',m:'هو الذي تكثُر منه المغفرةُ',d:[15,49]},
+  {n:'الشكورُ',m:'هو الذي يُثيبُ على اليسيرِ من الطاعة الكثيرَ من الثَّوابِ',d:[35,34]},
+  {n:'العلي',m:'هو الذي يَعلو على خَلقِهِ بقَهرِهِ وقدرَتِهِ، ويستحيلُ وصفُه بارتفاعِ المكانِ لأنه تعالى منزَّهٌ عن المكانِ لأنه خالقه',d:[42,4]},
+  {n:'الكبيرُ',m:'هو الجليلُ كبيرُ الشأنِ، والله أكبرُ معناه أنَّ الله أكبرُ من كلِّ شىءٍ قدرًا',d:[34,23]},
+  {n:'الحَفِيظُ',m:'معناه الحافِظُ لمن يشاءُ من الشَّرِّ والأذى والهَلَكَةِ',d:[34,21]},
+  {n:'المُقيتُ',m:'هو المقتدِرُ وهو رازقُ القوتِ',d:[4,85]},
+  {n:'الحَسِيبُ',m:'أي هو المحاسِبُ للعبادِ بما قدَّمَت أيديهِم',d:[4,6]},
+  {n:'الجليلُ',m:'أي الموصوفُ بالجلالِ ورِفعةِ القدرِ',d:null},
+  {n:'الكَريمُ',m:'هو الكثيرُ الخيرِ فيبدأُ بالنعمةِ قبلَ الاستحقاقِ ويتفضّلُ بالإحسانِ من غيرِ استثابةٍ',d:[82,6]},
+  {n:'الرقيبُ',m:'هو الحافظُ الذي لا يغيبُ عنهُ شيءٌ',d:[4,1]},
+  {n:'المجيبُ',m:'هو الذي يجيبُ المضطَرَّ إذا دعاهُ ويغيثُ الملهوفَ إذا استغاثَ به',d:[11,61]},
+  {n:'الواسعُ',m:'هو الذي وَسِعَ رِزقُهُ جميعَ خَلقِهِ',d:[24,32]},
+  {n:'الحكيمُ',m:'هو المُحكِمُ لخلقِ الأشياءِ كما شاءَ لأنه تعالى عالِمٌ بِعواقِبِ الأمورِ',d:[4,26]},
+  {n:'الودودُ',m:'هو الذي يَوَدُّ عبَادَهُ الصالحين فيرضى عنهم ويتقبَّلُ أعمالَهم',d:[85,14]},
+  {n:'المَجيدُ',m:'هو الواسعُ الكرمِ العالي القدرِ',d:[11,73]},
+  {n:'البَاعِثُ',m:'هو الذي يبعثُ الخلقَ بعد الموتِ ويجمَعُهُم ليومٍ لا ريبَ فيه',d:[22,7]},
+  {n:'الشهيدُ',m:'هو الذي لا يغيبُ عن علمِهِ شيءٌ',d:[22,7]},
+  {n:'الحقُّ',m:'هو الثابتُ الوجودِ الذي لا شَكَّ في وجودِهِ',d:[24,25]},
+  {n:'الوكيلُ',m:'هو الكفيلُ بأرزاقِ العِبادِ والعالِمُ بأحوالِهم',d:[4,81]},
+  {n:'القويُّ',m:'هو التَّامُّ القُدرَةِ الذي لا يُعجِزُهُ شيءٌ، ولا يقالُ الله قوةٌ أو قدرةٌ إنما هو ذو القوةِ والقدرةِ، والقوة بمعنى القدرة',d:[22,40]},
+  {n:'المتينُ',m:'هو الذي لا يَمَسُّهُ تَعَبٌ ولا لُغوب',d:[51,58]},
+  {n:'الوليُّ',m:'هو الناصرُ ينصُرُ عبادَه المؤمنينَ، فالأنبياءُ وأتباعُهم هم المنصورون في المعنى لأن عاقبَتهم حميدةٌ',d:[42,28]},
+  {n:'الحميدُ',m:'هو المستحقُّ للحمدِ والثناءِ والمدحِ',d:[31,26]},
+  {n:'المُحْصي',m:'هو الذي أحصى كل شيء علمًا وعددًا',d:[72,28]},
+  {n:'المُبدِئُ',m:'هو الذي ابتدأ الأشياء فأوجدها عن عدمٍ، والمعيدُ هو الذي يعيد الخلق بعد الحياة إلى الممات ثم يعيده بعد الموت إلى الحياة',d:[85,13]},
+  {n:'المعيدُ',m:'هو الذي ابتدأ الأشياء فأوجدها عن عدمٍ، والمعيدُ هو الذي يعيد الخلق بعد الحياة إلى الممات ثم يعيده بعد الموت إلى الحياة',d:[85,13]},
+  {n:'المُحيي',m:'هو الذي يحيي النطفةَ الميتةَ فيخرجُ منها النَّسَمَةَ الحيةَ ويحيي الأجسامَ الباليةَ بإعادة الأرواح إليها عندَ البعثِ',d:null},
+  {n:'المميتُ',m:'الذي يميتُ الأحياءَ ويوهِنُ بالموتِ قوةَ الأصحاءِ الأقوياءِ',d:[45,26]},
+  {n:'الحيُّ',m:'هو الذي لم يَزَل موجودًا وبالحياةِ موصوفًا',d:[40,65]},
+  {n:'القيُّومُ',m:'هو الدائمُ الذي لا يتغيَّر وهو القائمُ بتدبيرِ أمورِ الخلائِق',d:[2,255]},
+  {n:'الواجدُ',m:'هو الغنيُّ الذي لا يفتقر إلى شيء',d:null},
+  {n:'الماجدُ',m:'هو عظيمُ القدرِ واسعُ الكرمِ',d:null},
+  {n:'الواحدُ',m:'هو الواحد الذي لا ثاني له في الأزلية والألوهية',d:[38,65]},
+  {n:'الصَّمَدُ',m:'هو الذي يُصمَدُ إليه في الأمورِ كلِّها ويُقصَدُ في الحوائِجِ والنَّوازِل',d:[112,2]},
+  {n:'القادِرُ',m:'هو الذي لا يعتريه عجزٌ ولا فُتورٌ وهو القادرُ على كل شيءٍ لا يعجزِه شيءٌ',d:[46,33]},
+  {n:'المقتدِرُ',m:'هو القادرُ الذي لا يمتنعُ عليه شيءٌ',d:[54,42]},
+  {n:'المقَدِّمُ',m:'هو المنزِلُ للأشياء منازلَها يقدِمُ ما يشاءُ منها ويؤخرُ ما يشاءُ بحكمتهِ',d:null},
+  {n:'المؤخّرُ',m:'هو المنزِلُ للأشياء منازلَها يقدِمُ ما يشاءُ منها ويؤخرُ ما يشاءُ بحكمتهِ',d:null},
+  {n:'الأولُ',m:'هو الأزليُّ القديمُ الذي ليسَ له بدايةٌ',d:[57,3]},
+  {n:'الآخِرُ',m:'هو الباقي بعدَ فناءِ الخلقِ وهو الدائمُ الذي لا نهايةَ له',d:[57,3]},
+  {n:'الظاهرُ',m:'هو الظاهرُ فوقَ كلّ شيءٍ بالقهرِ والقوةِ والغَلَبَةِ لا بالمكانِ والصورةِ والكيفيةِ فإنها من صفاتِ الخلقِ',d:[57,3]},
+  {n:'الباطنُ',m:'هو الذي لا يستولي عليه تَوهُّمُ الكيفيةِ وهو خالقُ الكيفيَّاتِ والصُّوَرِ',d:[57,3]},
+  {n:'الوالي',m:'هو المالكُ لكلّ شيءٍ ونافذُ المشيئةِ في كلّ شيءٍ',d:null},
+  {n:'المُتعَال',m:'هو المنزَّه عن صفاتِ المخلوقينَ والقاهرُ لخلقِهِ بقدرتِهِ التَّامَّةِ',d:[13,9]},
+  {n:'البرُّ',m:'هو المحسِنُ إلى عبادِهِ الذي عَمَّ بِرُّهُ وإحسانُه جميعَ خلقِهِ فمنهُم شاكِرٌ ومنهم كافر',d:[52,28]},
+  {n:'التوابُ',m:'هو الذي يَقبَلُ التوبةَ كلَّما تكرَّرَ',d:[9,104]},
+  {n:'المنتقمُ',m:'هو الذي يبالغُ في العقوبةِ لمن يشاءُ من الظَّالمين وهو الحَكَمُ العَدلُ',d:[3,4]},
+  {n:'العَفوُّ',m:'هو الذي يصفَحُ عن الذنوبِ ويتركُ مجازاة المُسىءِ كَرَمًا وإحسانًا',d:[22,60]},
+  {n:'الرءوفُ',m:'هو شديدُ الرَّحمةِ',d:[16,7]},
+  {n:'مالكُ المُلكِ',m:'الذي يعود إليه المُلك الذي أعطاه لبعض عباده في الدنيا',d:[3,26]},
+  {n:'ذو الجلالِ والإكرامِ',m:'أي أن الله مستحِقٌّ أن يُجَلَّ فلا يُجحَدَ ولا يُكفَرَ بِهِ، وهو المكرِمُ أهلَ ولايتِهِ بالفوزِ والنورِ التَّامِ يوم القيامةِ',d:[55,27]},
+  {n:'المقْسِطُ',m:'هو العادِلُ في حُكمِهِ المنزَّهُ عن الظُّلمِ والجَورِ لا يُسألُ عما يَفعَل',d:null},
+  {n:'الجامعُ',m:'هو الذي يجمَعُ الخلائقَ ليومٍ لا ريبَ فيه',d:[3,9]},
+  {n:'الغنيُّ',m:'هو الذي استغنى عن خلقِه والخلائقُ تفتقِرُ إليه',d:[47,38]},
+  {n:'المغني',m:'هو الذي جَبَرَ مفاقِرَ الخلقِ وساقَ إليهم أَرزاقَهُم',d:[53,48]},
+  {n:'المانعُ',m:'هو الذي يمنعُ من يشاءُ ما يشاء',d:null},
+  {n:'الضارُّ',m:'هو القادرُ على أن يَضُرَّ من يشاءُ وينفعَ من يشاءُ',d:null},
+  {n:'النافعُ',m:'هو القادرُ على أن يَضُرَّ من يشاءُ وينفعَ من يشاءُ',d:null},
+  {n:'النورُ',m:'أي الذي بنورِهِ أي بهدايَتِهِ يَهتدِي ذو الغَوَايَة فيرشَدُ',d:[24,35]},
+  {n:'الهادي',m:'هو الذي منَّ على مَن شاءَ من عبادِهِ بالهدايةِ والسَّداد',d:[10,25]},
+  {n:'البديعُ',m:'هو الذي خَلَقَ الخلقَ مبدِعًا له ومخترِعًا لا على مِثالٍ سَبَقَ',d:[2,117]},
+  {n:'الباقي',m:'هو الواجب البقاء الذي لا يجوز عليه خلافُه عقلًا',d:[55,27]},
+  {n:'الوارثُ',m:'هو الباقي بعد فناءِ الخلق',d:[15,23]},
+  {n:'الرشيدُ',m:'هو الذي أَرشَدَ الخَلقَ إلى مصالِحِهِم',d:null},
+  {n:'الصَّبورُ',m:'هو الذي لا يعاجِلُ العصاةَ بالانتقامِ منهم بل يُؤَخِّرُ ذلك إلى أجلٍ مُسَمّى ويُمهِلُهُم إلى وقتٍ معلوم',d:null}
+];
+
+
+function renderNames() {
+  var box = el('namesGrid');
+  if (!box) return;
+  var out = '';
+  for (var i = 0; i < NAMES.length; i++) {
+    out += '<button class="nm" type="button" data-i="' + i + '">' + esc(NAMES[i].n) + '</button>';
+  }
+  box.innerHTML = out;
+  box.querySelectorAll('.nm').forEach(function (b) {
+    b.onclick = function () { openNameSheet(+b.getAttribute('data-i')); };
+  });
+}
+function openNameSheet(i) {
+  var x = NAMES[i]; if (!x) return;
+  var sh = el('nameSheet'); if (!sh) return;
+  el('nmTitle').textContent = x.n;
+  el('nmBody').innerHTML =
+    '<p class="nm-m">' + esc(x.m) + '</p>' +
+    (x.d ? verseBlock([x.d[0], x.d[1]]) : '<p class="nm-nodl">الدليل مش مذكور في المصدر لهذا الاسم.</p>');
+  sh.classList.add('open'); sh.setAttribute('aria-hidden', 'false');
+}
+function closeNameSheet() {
+  var sh = el('nameSheet'); if (!sh) return;
+  sh.classList.remove('open'); sh.setAttribute('aria-hidden', 'true');
+}
+
+/* ---------- السبحة ---------- */
+/* العدّاد محفوظ في localStorage (noor_tasbih): الذكر المختار + عدّاد منفصل لكل ذكر. */
+var TASBIH = [
+  { k: 'subhan',    t: 'سبحان الله',              g: 33  },
+  { k: 'hamd',      t: 'الحمد لله',               g: 33  },
+  { k: 'akbar',     t: 'الله أكبر',               g: 34  },
+  { k: 'tahlil',    t: 'لا إله إلا الله',          g: 100 },
+  { k: 'istighfar', t: 'أستغفر الله',             g: 100 },
+  { k: 'salah',     t: 'الصلاة على النبي ﷺ',      g: 100 }
+];
+var TB = load('noor_tasbih', { sel: 0, counts: {} });
+var TB_C = 2 * Math.PI * 118;
+
+function tbSave() { save('noor_tasbih', TB); }
+function tbCur() { return TASBIH[TB.sel] || TASBIH[0]; }
+function tbCount(k) { var c = TB.counts[k]; return typeof c === 'number' ? c : 0; }
+function tbVib(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+
+function renderTasbih() {
+  var d = tbCur(), c = tbCount(d.k), rest = d.g - c;
+  if (el('tbDhikr')) el('tbDhikr').textContent = d.t;
+  if (el('tbNum')) el('tbNum').textContent = arNum(c);
+  if (el('tbHint')) el('tbHint').hidden = c !== 0;
+  if (el('tbLeft')) {
+    el('tbLeft').textContent = rest > 0 ? ('باقي ' + arNum(rest) + ' من ' + arNum(d.g))
+      : ('خلصت ' + arNum(d.g) + ' — كمل براحتك');
+    el('tbLeft').classList.toggle('done', rest <= 0);
+  }
+  var fill = el('tbFill');
+  if (fill) {
+    var p = Math.min(c / d.g, 1);
+    fill.style.strokeDasharray = TB_C.toFixed(1);
+    fill.style.strokeDashoffset = (TB_C * (1 - p)).toFixed(1);
+  }
+  var box = el('tbChips');
+  if (box) {
+    box.innerHTML = TASBIH.map(function (x, i) {
+      return '<button class="tb-chip' + (i === TB.sel ? ' on' : '') + '" type="button" data-i="' + i + '">' +
+        esc(x.t) + '<small>' + arNum(x.g) + '</small></button>';
+    }).join('');
+    box.querySelectorAll('.tb-chip').forEach(function (b) {
+      b.onclick = function () { TB.sel = +b.getAttribute('data-i'); tbSave(); renderTasbih(); };
+    });
+  }
+}
+function tbAdd() {
+  var d = tbCur(), c = tbCount(d.k) + 1;
+  TB.counts[d.k] = c;
+  tbSave();
+  if (c === d.g) tbVib([0, 45, 70, 110]); else tbVib(12);
+  renderTasbih();
+  var n = el('tbNum');
+  if (n) { n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop'); }
+}
+function tbResetAsk() {
+  var b = el('tbReset');
+  if (!b) return;
+  if (b.getAttribute('data-armed') === '1') {
+    TB.counts[tbCur().k] = 0;
+    tbSave(); renderTasbih();
+    b.removeAttribute('data-armed');
+    b.textContent = 'تصفير';
+    toast('اتصفّر العداد');
+    return;
+  }
+  b.setAttribute('data-armed', '1');
+  b.textContent = 'متأكد؟ اضغط تاني للتصفير';
+  setTimeout(function () {
+    if (b.getAttribute('data-armed') === '1') { b.removeAttribute('data-armed'); b.textContent = 'تصفير'; }
+  }, 4000);
+}
+
+function extraInit() {
+  var tap = el('tbTap');
+  if (tap) tap.onclick = tbAdd;
+  var rs = el('tbReset');
+  if (rs) rs.onclick = tbResetAsk;
+  var fv = el('btnFavNav');
+  if (fv) fv.onclick = function () { go('fav'); closeDrawer(); };
+  var sh = el('nameSheet');
+  if (sh) sh.querySelectorAll('[data-nmclose]').forEach(function (x) { x.onclick = closeNameSheet; });
+  renderNames();
+  renderTasbih();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', extraInit);
+else extraInit();
 
 /* ---------- sections ---------- */
 /* To add a section: add one entry here, add its <section class="view" id="view-<id>"> in the
@@ -3212,6 +3534,14 @@ var SECTIONS = [
     icon: '<path d="M12 20.6c-2.4-1.6-6.7-4.8-6.7-8.5A3.8 3.8 0 0 1 12 9.5a3.8 3.8 0 0 1 6.7 2.6c0 3.7-4.3 6.9-6.7 8.5z"/><path d="M12 3.2c2 0 3.7 1.3 4.2 3.1M7.8 6.3c.5-1.8 2.2-3.1 4.2-3.1" opacity=".6"/><path d="M6.5 20.9h11" opacity=".5"/>'
   },
   {
+    id: 'tasbih', label: 'السبحة',
+    icon: '<circle cx="12" cy="12" r="6.6"/><circle cx="12" cy="3.4" r="1.6"/><circle cx="20.6" cy="12" r="1.6"/><circle cx="12" cy="20.6" r="1.6"/><circle cx="3.4" cy="12" r="1.6"/><circle cx="18.1" cy="5.9" r="1.3"/><circle cx="18.1" cy="18.1" r="1.3"/><circle cx="5.9" cy="18.1" r="1.3"/><circle cx="5.9" cy="5.9" r="1.3"/>'
+  },
+  {
+    id: 'names', label: 'أسماء الله الحسنى',
+    icon: '<path d="M12 3.4l8.6 8.6-8.6 8.6L3.4 12z"/><path d="M12 8.4l3.6 3.6-3.6 3.6-3.6-3.6z" opacity=".65"/>'
+  },
+  {
     id: 'heal', label: 'عالج نفسك بالقرآن',
     icon: '<path d="M12 7.2C10.2 5.8 7.5 5.4 5 5.9v11c2.5-.5 5.2-.1 7 1.3 1.8-1.4 4.5-1.8 7-1.3v-11c-2.5-.5-5.2-.1-7 1.3z"/><path d="M12 7.2v11"/><path d="M17.4 2.6l.7 1.7 1.8.2-1.4 1.2.4 1.8-1.5-.9-1.5.9.4-1.8-1.4-1.2 1.8-.2z" stroke-width="1.1"/>'
   },
@@ -3227,7 +3557,7 @@ var SECTIONS = [
 var TABS = SECTIONS.map(function (s) { return s.id; });
 
 function buildNav() {
-  el('navList').innerHTML = SECTIONS.map(function (s) {
+  el('navList').innerHTML = SECTIONS.filter(function (s) { return s.id !== 'fav'; }).map(function (s) {
     return '<button class="d-item" data-tab="' + s.id + '">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + s.icon + '</svg>' +
       '<span>' + s.label + '</span></button>';
@@ -3255,7 +3585,7 @@ function go(path) {
   if (TABS.indexOf(tab) < 0) { tab = 'prayer'; sub = ''; }
   TABS.forEach(function (t) {
     el('view-' + t).classList.toggle('active', t === tab);
-    var b = el('navList') && el('navList').querySelector('.d-item[data-tab="' + t + '"]');
+    var b = document.querySelector('.d-item[data-tab="' + t + '"]');
     if (b) b.classList.toggle('on', t === tab);
   });
   document.body.classList.toggle('qmode', tab === 'quran' || tab === 'ruqya');
@@ -3265,6 +3595,8 @@ function go(path) {
   if (tab === 'qibla') renderQibla();
   if (tab === 'adhkar') renderAdhkar();
   if (tab === 'heal') { healCat = sub; renderHeal(); }
+  if (tab === 'names') renderNames();
+  if (tab === 'tasbih') renderTasbih();
   if (tab === 'ruqya') renderRuqya();
   if (tab === 'fav') renderFav();
 }
