@@ -1749,7 +1749,7 @@ body.inner .top-orn{display:none}
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v109</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v110</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
   </div>
 </div>
@@ -2267,7 +2267,8 @@ function onOrient(e) {
 }
 
 /* ---------- adhkar ---------- */
-/* خمس مجموعات، كل واحدة بعنوانها. مفيش سطر مصدر تحت الذكر. */
+/* خمس مجموعات، كل واحدة شاشة لوحدها: القسم بيفتح على قايمة الأقسام،
+   والدوس على قسم بيفتح أذكاره. مفيش سطر مصدر تحت الذكر. */
 var ADH_GROUPS = [
   ['morning', 'أذكار الصباح'],
   ['evening', 'أذكار المساء'],
@@ -2275,6 +2276,61 @@ var ADH_GROUPS = [
   ['wake',    'أذكار الاستيقاظ'],
   ['prayer',  'أذكار بعد الصلاة']
 ];
+var adhkarCat = '';
+var ADH_ICO = '<path d="M12 20.6c-2.4-1.6-6.7-4.8-6.7-8.5A3.8 3.8 0 0 1 12 9.5a3.8 3.8 0 0 1 6.7 2.6c0 3.7-4.3 6.9-6.7 8.5z"/><path d="M12 3.2c2 0 3.7 1.3 4.2 3.1M7.8 6.3c.5-1.8 2.2-3.1 4.2-3.1" opacity=".6"/><path d="M6.5 20.9h11" opacity=".5"/>';
+var SALAH_ICO = '<path d="M7.2 20.4c-1.6-1.5-2.5-3.4-2.5-5.4 0-2 .9-3.6 2.2-4.9"/><path d="M16.8 20.4c1.6-1.5 2.5-3.4 2.5-5.4 0-2-.9-3.6-2.2-4.9"/><path d="M12 4.2c1.5 1.4 2.3 2.6 2.3 3.9 0 1.2-.9 2-2.3 2s-2.3-.8-2.3-2c0-1.3.8-2.5 2.3-3.9z"/><path d="M9.4 12.2c.8.6 1.6.9 2.6.9s1.8-.3 2.6-.9" opacity=".7"/><path d="M4.4 21.4h15.2" opacity=".5"/>';
+
+function catRow(id, name, small, ico) {
+  return '<button class="cat" data-cat="' + id + '">' +
+    '<span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">' + ico + '</svg></span>' +
+    '<span class="c-txt"><b>' + esc(name) + '</b><small>' + small + '</small></span>' +
+    '<svg class="c-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>' +
+  '</button>';
+}
+function groupSmall(items, st) {
+  var done = 0;
+  items.forEach(function (it) { if ((st[it.id] || 0) >= it.r) done++; });
+  var t = arPlural(items.length, 'ذكر واحد', 'ذكران', 'أذكار', 'ذكرًا');
+  if (done) t += ' · خلّصت ' + arNum(done);
+  return t;
+}
+function dhikrCard(it, name, g, st) {
+  var c = st[it.id] || 0;
+  var txt = esc(it.t).replace(/\[([^\]]+)\]/g, '<span class="note">[$1]</span>');
+  return '<div class="card dhikr">' +
+    '<div class="txt">' + txt + '</div>' +
+    '<div class="foot">' +
+      favBtn('a:' + it.id, { k: 'a:' + it.id, t: 'ذكر', x: it.t, src: name }) +
+      '<span class="rep">' + (it.r > 1 ? '×' + it.r : 'مرة واحدة') + '</span>' +
+      '<button class="counter' + (c >= it.r ? ' done' : '') + '" data-id="' + it.id + '" data-g="' + g + '" data-r="' + it.r + '">' +
+        (c >= it.r ? 'تم ✓' : c + ' / ' + it.r) +
+      '</button>' +
+    '</div>' +
+  '</div>';
+}
+function wireCounters(box, redraw) {
+  box.querySelectorAll('.counter').forEach(function (b) {
+    b.onclick = function () {
+      var id = +b.dataset.id, r = +b.dataset.r, stt = adhState(b.dataset.g);
+      var c = stt[id] || 0;
+      c = c >= r ? 0 : c + 1;
+      stt[id] = c;
+      save('noor.adhkar', ADH);
+      if (c === r && r > 1) { if (navigator.vibrate) navigator.vibrate(18); }
+      redraw();
+    };
+  });
+}
+function setProg(progId, resetId, done, total, onReset) {
+  var pe = el(progId);
+  if (pe) {
+    var pct = total ? (done / total * 100) : 0;
+    pe.innerHTML = '<span>' + arNum(done) + ' من ' + arNum(total) + '</span><span class="bar"><i style="width:' + pct + '%"></i></span>';
+  }
+  var rs = el(resetId);
+  if (rs) rs.onclick = onReset;
+}
+
 function adhkarItems(g) {
   return ADHKAR.filter(function (x) {
     if (g === 'morning' || g === 'evening') return x.when === 'both' || x.when === g;
@@ -2288,62 +2344,63 @@ function adhState(g) {
   if (!ADH[g]) ADH[g] = {};
   return ADH[g];
 }
+function adhResetGroup(g) {
+  var stt = adhState(g);
+  Object.keys(stt).forEach(function (k) { delete stt[k]; });
+  save('noor.adhkar', ADH);
+}
 function renderAdhkar() {
-  var out = '', total = 0, doneAll = 0;
-  ADH_GROUPS.forEach(function (gr) {
-    var g = gr[0], name = gr[1], items = adhkarItems(g);
-    if (!items.length) return;
-    var st = adhState(g), done = 0;
-    out += '<div class="sec-title"><span>' + name + '</span><i></i></div>';
-    items.forEach(function (it) {
-      var c = st[it.id] || 0;
-      if (c >= it.r) done++;
-      var txt = esc(it.t).replace(/\[([^\]]+)\]/g, '<span class="note">[$1]</span>');
-      out += '<div class="card dhikr">' +
-        '<div class="txt">' + txt + '</div>' +
-        '<div class="foot">' +
-          favBtn('a:' + it.id, { k: 'a:' + it.id, t: 'ذكر', x: it.t, src: 'الأذكار — ' + name }) +
-          '<span class="rep">' + (it.r > 1 ? '×' + it.r : 'مرة واحدة') + '</span>' +
-          '<button class="counter' + (c >= it.r ? ' done' : '') + '" data-id="' + it.id + '" data-g="' + g + '" data-r="' + it.r + '">' +
-            (c >= it.r ? 'تم ✓' : c + ' / ' + it.r) +
-          '</button>' +
-        '</div>' +
-      '</div>';
-    });
-    total += items.length; doneAll += done;
-  });
-  el('adhkarList').innerHTML = out;
-  var pct = total ? (doneAll / total * 100) : 0;
-  el('adhkarProg').innerHTML = '<span>' + doneAll + ' من ' + total + '</span><span class="bar"><i style="width:' + pct + '%"></i></span>';
-  el('adhkarList').querySelectorAll('.counter').forEach(function (b) {
-    b.onclick = function () {
-      var id = +b.dataset.id, r = +b.dataset.r, stt = adhState(b.dataset.g);
-      var c = stt[id] || 0;
-      c = c >= r ? 0 : c + 1;
-      stt[id] = c;
-      save('noor.adhkar', ADH);
-      if (c === r && r > 1) { if (navigator.vibrate) navigator.vibrate(18); }
+  var box = el('adhkarList');
+  if (!box) return;
+  var i, g, name, items, st, out = '';
+  if (!adhkarCat) {
+    /* المستوى الأول: قايمة الأقسام */
+    var total = 0, doneAll = 0;
+    for (i = 0; i < ADH_GROUPS.length; i++) {
+      g = ADH_GROUPS[i][0]; name = ADH_GROUPS[i][1];
+      items = adhkarItems(g); st = adhState(g);
+      items.forEach(function (it) { if ((st[it.id] || 0) >= it.r) doneAll++; });
+      total += items.length;
+      out += catRow(g, name, groupSmall(items, st), ADH_ICO);
+    }
+    box.innerHTML = out;
+    setProg('adhkarProg', 'adhReset', doneAll, total, function () {
+      ADH_GROUPS.forEach(function (gr) { adhResetGroup(gr[0]); });
       renderAdhkar();
-    };
-  });
-  var ar = el('adhReset');
-  if (ar) ar.onclick = function () {
-    ADH_GROUPS.forEach(function (gr) {
-      var stt = adhState(gr[0]);
-      Object.keys(stt).forEach(function (k) { delete stt[k]; });
+      toast('اتصفّرت العدادات');
     });
-    save('noor.adhkar', ADH);
-    renderAdhkar();
-    toast('اتصفّرت العدادات');
-  };
+  } else {
+    /* المستوى التاني: أذكار القسم */
+    name = '';
+    for (i = 0; i < ADH_GROUPS.length; i++) if (ADH_GROUPS[i][0] === adhkarCat) name = ADH_GROUPS[i][1];
+    if (!name) { adhkarCat = ''; renderAdhkar(); return; }
+    items = adhkarItems(adhkarCat); st = adhState(adhkarCat);
+    var done = 0;
+    out = '<div class="sec-title"><span>' + esc(name) + '</span><i></i></div>';
+    items.forEach(function (it) {
+      if ((st[it.id] || 0) >= it.r) done++;
+      out += dhikrCard(it, 'الأذكار — ' + name, adhkarCat, st);
+    });
+    box.innerHTML = out;
+    setProg('adhkarProg', 'adhReset', done, items.length, function () {
+      adhResetGroup(adhkarCat);
+      renderAdhkar();
+      toast('اتصفّرت العدادات');
+    });
+  }
+  wireCounters(box, renderAdhkar);
+  box.querySelectorAll('.cat').forEach(function (b) {
+    b.onclick = function () { go('adhkar/' + b.dataset.cat); };
+  });
 }
 
 /* ---------- دعاء الصلوات ---------- */
-/* الأدعية اللي بتتقال في الصلاة وحواليها — كل باب بعنوانه، من نفس المصدر.
-   الأبواب بتيجي بترتيب ظهورها في قايمة الأذكار (when='salah' + h). */
+/* نفس الفكرة: القسم بيفتح على قايمة الأبواب، والباب بيفتح أدعيته لوحده.
+   الأدعية من نفس المصدر، وكل باب بعنوانه، ومفيش سطر مصدر ظاهر. */
 var SALAH_NOTE = {
   'دعاء صلاة الاستخارة': 'طريقة الاستخدام كما في الحديث: «إِذَا هَمَّ أَحَدُكُمْ بِالْأَمْرِ فَلْيَرْكَعْ رَكْعَتَيْنِ مِنْ غَيْرِ الْفَرِيضَةِ، ثُمَّ لْيَقُلْ»'
 };
+var salahCat = '';
 function salahGroups() {
   var out = [], map = {};
   ADHKAR.forEach(function (x) {
@@ -2354,52 +2411,47 @@ function salahGroups() {
   return out;
 }
 function renderSalah() {
-  var gs = salahGroups(), out = '', total = 0, doneAll = 0;
-  gs.forEach(function (gr) {
-    var st = adhState('salah'), done = 0;
-    out += '<div class="sec-title"><span>' + esc(gr.h) + '</span><i></i></div>';
-    if (SALAH_NOTE[gr.h]) out += '<p class="src" style="margin:0 4px 12px">' + esc(SALAH_NOTE[gr.h]) + '</p>';
-    gr.items.forEach(function (it) {
-      var c = st[it.id] || 0;
-      if (c >= it.r) done++;
-      var txt = esc(it.t).replace(/\[([^\]]+)\]/g, '<span class="note">[$1]</span>');
-      out += '<div class="card dhikr">' +
-        '<div class="txt">' + txt + '</div>' +
-        '<div class="foot">' +
-          favBtn('a:' + it.id, { k: 'a:' + it.id, t: 'ذكر', x: it.t, src: 'دعاء الصلوات — ' + gr.h }) +
-          '<span class="rep">' + (it.r > 1 ? '×' + it.r : 'مرة واحدة') + '</span>' +
-          '<button class="counter' + (c >= it.r ? ' done' : '') + '" data-id="' + it.id + '" data-g="salah" data-r="' + it.r + '">' +
-            (c >= it.r ? 'تم ✓' : c + ' / ' + it.r) +
-          '</button>' +
-        '</div>' +
-      '</div>';
-    });
-    total += gr.items.length; doneAll += done;
-  });
   var box = el('salahList');
   if (!box) return;
-  box.innerHTML = out;
-  var pct = total ? (doneAll / total * 100) : 0;
-  el('salahProg').innerHTML = '<span>' + doneAll + ' من ' + total + '</span><span class="bar"><i style="width:' + pct + '%"></i></span>';
-  box.querySelectorAll('.counter').forEach(function (b) {
-    b.onclick = function () {
-      var id = +b.dataset.id, r = +b.dataset.r, stt = adhState('salah');
-      var c = stt[id] || 0;
-      c = c >= r ? 0 : c + 1;
-      stt[id] = c;
-      save('noor.adhkar', ADH);
-      if (c === r && r > 1) { if (navigator.vibrate) navigator.vibrate(18); }
+  var gs = salahGroups(), out = '', i, gr;
+  if (!salahCat) {
+    var total = 0, doneAll = 0;
+    for (i = 0; i < gs.length; i++) {
+      gr = gs[i];
+      var st0 = adhState('salah');
+      gr.items.forEach(function (it) { if ((st0[it.id] || 0) >= it.r) doneAll++; });
+      total += gr.items.length;
+      out += catRow('c' + i, gr.h, groupSmall(gr.items, st0), SALAH_ICO);
+    }
+    box.innerHTML = out;
+    setProg('salahProg', 'salahReset', doneAll, total, function () {
+      adhResetGroup('salah');
       renderSalah();
-    };
+      toast('اتصفّرت العدادات');
+    });
+  } else {
+    var idx = -1;
+    for (i = 0; i < gs.length; i++) if ('c' + i === salahCat) idx = i;
+    if (idx < 0) { salahCat = ''; renderSalah(); return; }
+    gr = gs[idx];
+    var st = adhState('salah'), done = 0;
+    out = '<div class="sec-title"><span>' + esc(gr.h) + '</span><i></i></div>';
+    if (SALAH_NOTE[gr.h]) out += '<p class="src" style="margin:0 4px 12px">' + esc(SALAH_NOTE[gr.h]) + '</p>';
+    gr.items.forEach(function (it) {
+      if ((st[it.id] || 0) >= it.r) done++;
+      out += dhikrCard(it, 'دعاء الصلوات — ' + gr.h, 'salah', st);
+    });
+    box.innerHTML = out;
+    setProg('salahProg', 'salahReset', done, gr.items.length, function () {
+      adhResetGroup('salah');
+      renderSalah();
+      toast('اتصفّرت العدادات');
+    });
+  }
+  wireCounters(box, renderSalah);
+  box.querySelectorAll('.cat').forEach(function (b) {
+    b.onclick = function () { go('salah/' + b.dataset.cat); };
   });
-  var rs = el('salahReset');
-  if (rs) rs.onclick = function () {
-    var stt = adhState('salah');
-    Object.keys(stt).forEach(function (k) { delete stt[k]; });
-    save('noor.adhkar', ADH);
-    renderSalah();
-    toast('اتصفّرت العدادات');
-  };
 }
 
 /* ---------- quran ---------- */
@@ -5648,8 +5700,8 @@ function paint(path) {
   if (location.hash !== hp) { try { history.replaceState(history.state, '', hp); } catch (e) {} }
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   if (tab === 'qibla') renderQibla();
-  if (tab === 'adhkar') renderAdhkar();
-  if (tab === 'salah') renderSalah();
+  if (tab === 'adhkar') { adhkarCat = sub; renderAdhkar(); }
+  if (tab === 'salah') { salahCat = sub; renderSalah(); }
   if (tab === 'heal') { healCat = sub; renderHeal(); }
   if (tab === 'quran-audio') renderQuranAudio();
   if (tab === 'zakat') renderZakat();
