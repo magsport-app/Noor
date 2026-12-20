@@ -447,6 +447,25 @@ hr.sep{border:0;height:1px;background:var(--line-faint);margin:16px 0}
   font-size:13.5px;line-height:1.9;color:var(--muted);
   padding:0 2px 14px;margin-bottom:2px;
 }
+/* ---------- سطر الرعاية الطبية ---------- */
+.emg-note{
+  display:flex;gap:10px;align-items:flex-start;padding:11px 13px;margin:0 0 13px;border-radius:15px;
+  border:1px solid rgba(232,184,75,.26);
+  background:linear-gradient(180deg,rgba(232,184,75,.075),rgba(232,184,75,.022));
+}
+.emg-note svg{width:17px;height:17px;flex:0 0 auto;color:var(--gold);opacity:.78;margin-top:1px}
+.emg-note p{margin:0;font-size:12px;line-height:1.92;color:var(--muted);letter-spacing:.1px}
+.emg-list{margin:0 0 15px}
+.emg-card{margin:0 0 15px}
+/* ---------- بلوك المصادر في الإعدادات ---------- */
+.srcs{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-faint)}
+.srcs-h{font-size:11.5px;font-weight:700;color:var(--gold);opacity:.9;letter-spacing:.4px;margin-bottom:7px}
+.srcs-b{direction:ltr;text-align:left}
+.srcs-b p{margin:0 0 6px;font-size:9.5px;line-height:1.65;color:var(--muted-2);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.srcs-b ul{margin:0;padding-left:14px}
+.srcs-b li{font-size:9.5px;line-height:1.65;color:var(--muted-2);margin-bottom:4px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.srcs-b b{color:var(--muted);font-weight:600}
+.srcs-b a{color:var(--gold-3);text-decoration:underline;text-underline-offset:2px}
 .vblock{margin-top:14px;padding-top:13px;border-top:1px solid var(--line-faint)}
 .vtxt{font-family:var(--naskh);font-size:19px;line-height:2.05;color:var(--gold-2);text-align:center}
 .vlead{font-size:13.5px;color:var(--gold);opacity:.92;text-align:right;margin-bottom:5px;letter-spacing:.2px}
@@ -1233,6 +1252,19 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
         <div class="qrcap">امسح الكود ونزّل التطبيق على أي موبايل</div>
       </div>
     <p class="src" id="aboutSrc"></p>
+    <div class="srcs">
+      <div class="srcs-h">المصادر</div>
+      <div class="srcs-b" dir="ltr">
+        <p><b>Tanzil Quran Text</b><br>Copyright (C) 2007-2021 Tanzil Project<br>License: Creative Commons Attribution 3.0</p>
+        <p>This copy of the Quran text is carefully produced, highly verified and continuously monitored by a group of specialists in Tanzil Project.</p>
+        <p><b>TERMS OF USE:</b></p>
+        <ul>
+          <li>Permission is granted to copy and distribute verbatim copies of this text, but CHANGING IT IS NOT ALLOWED.</li>
+          <li>This Quran text can be used in any website or application, provided that its source (<a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a>) is clearly indicated, and a link is made to <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a> to enable users to keep track of changes.</li>
+          <li>This copyright notice shall be included in all verbatim copies of the text, and shall be reproduced appropriately in all files derived from or containing substantial portion of this text.</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1267,6 +1299,16 @@ body.qmode .menu-btn{background:radial-gradient(circle at 50% 30%,#1a1408 0%,#0c
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
   <span id="toastText"></span>
 </div>
+<!--
+Tanzil Quran Text
+Copyright (C) 2007-2021 Tanzil Project
+License: Creative Commons Attribution 3.0
+This copy of the Quran text is carefully produced, highly verified and continuously monitored by a group of specialists in Tanzil Project.
+TERMS OF USE:
+- Permission is granted to copy and distribute verbatim copies of this text, but CHANGING IT IS NOT ALLOWED.
+- This Quran text can be used in any website or application, provided that its source (Tanzil Project) is clearly indicated, and a link is made to tanzil.net (https://tanzil.net) to enable users to keep track of changes.
+- This copyright notice shall be included in all verbatim copies of the text, and shall be reproduced appropriately in all files derived from or containing substantial portion of this text.
+-->
 
 <script>
 /* ============ نور — app ============ */
@@ -1930,7 +1972,7 @@ function renderSettings() {
   el('aboutSrc').innerHTML = '<b>ISLAMIC</b> — مواقيت الصلاة والقبلة والأذكار والمصحف. ' +
     'بيشتغل بدون إنترنت بعد أول فتح. ' +
     'مواقيت الصلاة: حساب فلكي على طريقة الهيئة المصرية العامة للمساحة، متحقَّق منه على جدول الهيئة الرسمي (esa.gov.eg). ' +
-    'الأذكار: حصن المسلم (hisnmuslim.com). المصحف: مشروع تنزيل (tanzil.net).';
+    'الأذكار: حصن المسلم (hisnmuslim.com).';
 }
 
 /* ---------- notifications ---------- */
@@ -2321,6 +2363,20 @@ HEAL_CATS.forEach(function (c) { if (c.id === 'qalb') c.items.push(HEART_CARD); 
 var NOTE_NUM = 'أرقام الآيات على ترقيم المصحف؛ وإذا اختلف رقم مطبوع في النسخة الورقية، فالمعروض في التطبيق هو رقم المصحف.';
 var healCat = '';
 
+/* سطر الرعاية الطبية: بيتعرض فوق قائمة الأبواب، وفوق كل بطاقة من بطاقات الحالات الطارئة.
+   نصه زي ما هو، ومش جزء من نص البطاقة الشرعي. */
+var EMERGENCY_LINE = 'دي نصوص شرعية للرقية والدعاء، ومش بديل عن العلاج الطبي. في حالة تسمم أو لسعة أو ألم في الصدر، اتصل بالإسعاف أو روح المستشفى فورًا.';
+var URGENT_CATS = { ladgha: 1, summ: 1, qalb: 1, maradqalb: 1 };
+function emgNote(cls) {
+  return '<div class="emg-note' + (cls ? ' ' + cls : '') + '">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M12 3.2l7.2 2.6v5.6c0 4.3-2.9 7.9-7.2 9.4-4.3-1.5-7.2-5.1-7.2-9.4V5.8z"/>' +
+      '<path d="M12 8.5v4.3"/><circle cx="12" cy="15.7" r=".95" fill="currentColor" stroke="none"/>' +
+    '</svg>' +
+    '<p>' + esc(EMERGENCY_LINE) + '</p>' +
+  '</div>';
+}
+
 function healOrn() {
   return '<span class="eh-orn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">' +
     '<path d="M12 7.2C10.2 5.8 7.5 5.4 5 5.9v11c2.5-.5 5.2-.1 7 1.3 1.8-1.4 4.5-1.8 7-1.3v-11c-2.5-.5-5.2-.1-7 1.3z"/>' +
@@ -2390,6 +2446,7 @@ function renderHeal() {
       '<span class="eh-note">الآيات بتتقرأ من نص المصحف اللي جوه التطبيق، مش مكتوبة بإيد.</span>' +
     '</div>';
   } else {
+    out += emgNote('emg-list');
     HEAL_CATS.forEach(function (c) {
       out += '<button class="cat" data-cat="' + c.id + '">' +
         '<span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">' +
@@ -2523,6 +2580,7 @@ function renderHealCat(id) {
       flush();
     }
     out += '<div class="card heal">' +
+      (URGENT_CATS[cat.id] ? emgNote('emg-card') : '') +
       (it.h ? '<div class="heal-h">' + esc(it.h) + '</div>' : '') +
       (it.t ? '<p class="heal-p">' + esc(it.t) + '</p>' : '') +
       vs +
