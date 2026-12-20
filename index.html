@@ -2166,7 +2166,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v144</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v145</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
   </div>
 </div>
@@ -6337,7 +6337,7 @@ function auRender() {
     }
     var tst = el('raudioState');
     if (tst) {
-      var lbl = AU.err ? AU.err : AU.playing ? 'بيتلا' : 'متوقف';
+      var lbl = AU.err ? AU.err : AU.playing ? 'يتلو الآن' : 'متوقف';
       if (auRuqFile() && !AU.err) lbl = 'تلاوة واحدة';
       tst.textContent = lbl + ' — ' + auRuqName(AU.ruqReciter);
     }
@@ -6347,7 +6347,7 @@ function auRender() {
   if (st) {
     var doneLbl = (AU.mode === 'ruqya-audio' && auRuqFile()) ? 'خلصت التلاوة'
       : AU.mode === 'qaudio' ? 'خلصت السورة' : 'خلص ورد النهاردة';
-    st.textContent = AU.err ? AU.err : AU.loading ? 'جاري التحميل…' : AU.done ? doneLbl : AU.playing ? 'بيتلا' : 'متوقف';
+    st.textContent = AU.err ? AU.err : AU.loading ? 'جاري التحميل…' : AU.done ? doneLbl : AU.playing ? 'يتلو الآن' : 'متوقف';
     st.className = 'rp-t' + (AU.err ? ' err' : '');
   }
   var pb = el('rpPlay');
