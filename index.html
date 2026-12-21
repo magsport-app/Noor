@@ -376,6 +376,19 @@ body:not(.inner) #btnMenu .menu-cap{display:block}
 .abtn[disabled] i{display:inline;font-style:normal;font-size:11px;font-weight:500;color:#a9926a;margin-inline-start:6px}
 #asMu .as-head{text-align:center;font-size:12.5px;color:var(--muted);padding:8px 4px 10px;font-weight:600}
 .abtn.as-sheikh{height:auto;min-height:48px;padding:8px 6px;font-size:14px}
+#tafsirSheet{z-index:72}
+#tafsirSheet .apanel{display:flex;flex-direction:column;max-height:88vh;max-height:88dvh;padding:12px 12px calc(12px + env(safe-area-inset-bottom));overflow:hidden}
+.taf-h{flex:0 0 auto;text-align:center;font-size:17px;font-weight:700;color:var(--gold-2);padding:5px 4px 11px;border-bottom:1px solid var(--line-soft)}
+.taf-status{flex:0 0 auto;text-align:center;font-size:12px;line-height:1.7;color:var(--muted);padding:9px 6px 3px}
+.taf-status:empty{display:none}
+.taf-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 2px 8px}
+.taf-item{padding:12px 8px;border-bottom:1px solid var(--line-soft)}
+.taf-item:last-child{border-bottom:0}
+.taf-ayah{font-family:var(--mushaf);font-size:21px;line-height:1.9;color:var(--text);direction:rtl;text-align:right}
+.taf-ayah-n{display:inline-grid;place-items:center;min-width:27px;height:27px;margin-inline-start:5px;border:1px solid var(--line-soft);border-radius:50%;font-family:inherit;font-size:11px;color:var(--gold-2);vertical-align:middle}
+.taf-text{margin:8px 0 0;font-family:var(--naskh);font-size:17px;line-height:1.95;color:var(--text);direction:rtl;text-align:justify;white-space:pre-wrap}
+.taf-source{flex:0 0 auto;margin:8px 0 0;padding:9px 4px 2px;border-top:1px solid var(--line-soft);text-align:center;font-size:11px;line-height:1.7;color:var(--muted-2)}
+.taf-source a{color:var(--gold-2);text-decoration:underline;text-underline-offset:2px}
 /* المصحف المعلم: لستة سور خفيفة */
 .mhint{text-align:center;font-size:12px;color:#a9926a;padding:14px 16px 6px;line-height:1.7}
 .mhint .mu-who{color:#e8b84b;font-weight:700}
@@ -2071,9 +2084,20 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <button class="abtn" id="asImg">مشاركة الصورة</button>
     <button class="abtn" id="asListenMaher">سماع بصوت ماهر المعيقلي</button>
     <button class="abtn" id="asListenAfasy">سماع بصوت مشاري راشد العفاسي</button>
+    <button class="abtn" id="asTafsir">تفسير</button>
     <button class="abtn" id="asCopy">نسخ</button>
-    <button class="abtn" id="asFav">مفضلة</button>
     <button class="abtn acancel" id="asCancel">إلغاء</button>
+  </div>
+</div>
+
+<div class="asheet" id="tafsirSheet" aria-hidden="true">
+  <div class="ascrim" data-tafclose></div>
+  <div class="apanel" role="dialog" aria-modal="true" aria-labelledby="tafsirTitle">
+    <div class="taf-h" id="tafsirTitle">التفسير الميسر</div>
+    <div class="taf-status" id="tafsirStatus" role="status" aria-live="polite"></div>
+    <div class="taf-list" id="tafsirList"></div>
+    <div class="taf-source">التفسير الميسر — <a href="https://quranenc.com/en/browse/arabic_moyassar" target="_blank" rel="noopener noreferrer">quranenc.com</a> — V1.0.1</div>
+    <button class="abtn acancel" id="tafsirClose" type="button">إغلاق</button>
   </div>
 </div>
 
@@ -2298,7 +2322,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v163</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v164</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
     <button class="about-tanzil" id="aboutTanzil" type="button" aria-haspopup="dialog" aria-controls="tanzilSheet" aria-expanded="false">نص القرآن: مشروع تنزيل — tanzil.net — رخصة CC BY 3.0</button>
   </div>
@@ -3884,6 +3908,7 @@ function openPage(p, focusS, focusA) {
   body.scrollTop = 0;
   fitBands();
   fitPageToScreen();
+  tafsirWarmPage(p);
   if (focusS && body.scrollHeight > body.clientHeight + 2 && !(r.s0 === focusS && r.a0 === (focusA || 1))) {
     var t = el('a' + focusS + '-' + (focusA || 1));
     if (t) {
@@ -4734,9 +4759,6 @@ function openAyahSheet(ref, txt) {
   AS_REF = ref; AS_TXT = txt;
   var sh = el('ayahSheet');
   if (!sh) return;
-  var fv = el('asFav');
-  var k = 'q:' + ref[0] + ':' + ref[1];
-  if (fv) fv.textContent = favHas(k) ? 'شيلها من المفضلة' : 'مفضلة';
   var inMu = !!MU_READ;
   var muBox = el('asMu');
   if (muBox) {
@@ -4766,6 +4788,184 @@ function openAyahSheet(ref, txt) {
   sh.classList.add('open');
 }
 function closeAyahSheet() { var sh = el('ayahSheet'); if (sh) sh.classList.remove('open'); }
+
+/* ---------- التفسير الميسر: جلب السورة عند الطلب وتخزينها محليًا ---------- */
+var TAFSIR_DB_NAME = 'noor-quran-tafsir';
+var TAFSIR_DB_STORE = 'surahs';
+var TAFSIR_EDITION_VERSION = 'V1.0.1';
+var TAFSIR_REQUEST_ID = 0;
+var TAFSIR_PENDING = {};
+function tafsirOpenDb() {
+  return new Promise(function (resolve, reject) {
+    if (!window.indexedDB) { reject(new Error('indexedDB unavailable')); return; }
+    var req;
+    try { req = indexedDB.open(TAFSIR_DB_NAME, 1); } catch (e) { reject(e); return; }
+    req.onupgradeneeded = function () {
+      var db = req.result;
+      if (!db.objectStoreNames.contains(TAFSIR_DB_STORE)) db.createObjectStore(TAFSIR_DB_STORE, { keyPath: 'key' });
+    };
+    req.onsuccess = function () { resolve(req.result); };
+    req.onerror = function () { reject(req.error || new Error('IndexedDB open failed')); };
+    req.onblocked = function () { reject(new Error('IndexedDB blocked')); };
+  });
+}
+function tafsirCacheGet(sura) {
+  return tafsirOpenDb().then(function (db) {
+    return new Promise(function (resolve, reject) {
+      var tx;
+      try { tx = db.transaction(TAFSIR_DB_STORE, 'readonly'); }
+      catch (e) { db.close(); reject(e); return; }
+      var req = tx.objectStore(TAFSIR_DB_STORE).get('arabic_moyassar:' + TAFSIR_EDITION_VERSION + ':' + sura);
+      req.onsuccess = function () { var rec = req.result; db.close(); resolve(rec && rec.payload ? rec.payload : null); };
+      req.onerror = function () { db.close(); reject(req.error || new Error('IndexedDB read failed')); };
+    });
+  });
+}
+function tafsirCachePut(sura, payload) {
+  return tafsirOpenDb().then(function (db) {
+    return new Promise(function (resolve, reject) {
+      var tx;
+      try { tx = db.transaction(TAFSIR_DB_STORE, 'readwrite'); }
+      catch (e) { db.close(); reject(e); return; }
+      tx.objectStore(TAFSIR_DB_STORE).put({
+        key: 'arabic_moyassar:' + TAFSIR_EDITION_VERSION + ':' + sura,
+        edition: 'arabic_moyassar', version: TAFSIR_EDITION_VERSION, sura: sura,
+        payload: payload, savedAt: Date.now()
+      });
+      tx.oncomplete = function () { db.close(); resolve(); };
+      tx.onerror = function () { db.close(); reject(tx.error || new Error('IndexedDB write failed')); };
+      tx.onabort = function () { db.close(); reject(tx.error || new Error('IndexedDB write aborted')); };
+    });
+  });
+}
+function tafsirValidPayload(payload, sura) {
+  return !!(payload && Array.isArray(payload.result) && payload.result.length &&
+    payload.result.every(function (r) { return +r.sura === sura && typeof r.aya !== 'undefined' && typeof r.translation === 'string'; }));
+}
+function tafsirGetSurah(sura) {
+  var pendingKey = String(sura);
+  if (TAFSIR_PENDING[pendingKey]) return TAFSIR_PENDING[pendingKey];
+  var task = tafsirCacheGet(sura).catch(function () { return null; }).then(function (cached) {
+    if (tafsirValidPayload(cached, sura)) return { payload: cached, cached: true, stored: true };
+    if (navigator.onLine === false) return Promise.reject({ offline: true });
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 18000) : null;
+    return fetch('https://quranenc.com/api/v1/translation/sura/arabic_moyassar/' + sura,
+      controller ? { signal: controller.signal, mode: 'cors', credentials: 'omit' } : { mode: 'cors', credentials: 'omit' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('QuranEnc HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (payload) {
+        if (!tafsirValidPayload(payload, sura)) throw new Error('Unexpected QuranEnc response');
+        return tafsirCachePut(sura, payload).then(function () {
+          return { payload: payload, cached: false, stored: true };
+        }, function () {
+          return { payload: payload, cached: false, stored: false };
+        });
+      })
+      .catch(function (err) {
+        if (err && err.offline) throw err;
+        if (navigator.onLine === false) throw { offline: true };
+        throw err;
+      })
+      .finally(function () { if (timer) clearTimeout(timer); });
+  });
+  TAFSIR_PENDING[pendingKey] = task;
+  task.then(function () { delete TAFSIR_PENDING[pendingKey]; }, function () { delete TAFSIR_PENDING[pendingKey]; });
+  return task;
+}
+function tafsirPageReferences(page) {
+  var r = pageRange(page), out = [];
+  if (!r) return out;
+  for (var s = r.s0; s <= r.s1; s++) {
+    var surah = QURAN[s - 1];
+    if (!surah) continue;
+    var from = s === r.s0 ? r.a0 : 1;
+    var to = s === r.s1 ? r.a1 : surah[2].length;
+    for (var a = from; a <= to; a++) out.push({ sura: s, aya: a });
+  }
+  return out;
+}
+function tafsirWarmPage(page) {
+  var seen = {};
+  tafsirPageReferences(page).forEach(function (ref) {
+    if (seen[ref.sura]) return;
+    seen[ref.sura] = true;
+    tafsirGetSurah(ref.sura).catch(function () {});
+  });
+}
+function tafsirRenderPage(page, dataBySurah) {
+  var box = el('tafsirList');
+  if (!box) return;
+  while (box.firstChild) box.removeChild(box.firstChild);
+  tafsirPageReferences(page).forEach(function (ref) {
+    var surah = QURAN[ref.sura - 1], verse = surah && surah[2][ref.aya - 1];
+    var payload = dataBySurah[ref.sura];
+    if (!verse || !payload) return;
+    var rec = null;
+    for (var i = 0; i < payload.result.length; i++) {
+      if (+payload.result[i].aya === ref.aya) { rec = payload.result[i]; break; }
+    }
+    if (!rec) return;
+    var item = document.createElement('article'); item.className = 'taf-item';
+    var ayah = document.createElement('div'); ayah.className = 'taf-ayah';
+    var number = document.createElement('span'); number.className = 'taf-ayah-n'; number.textContent = arNum(ref.aya);
+    ayah.appendChild(number);
+    ayah.appendChild(document.createTextNode(verse));
+    var text = document.createElement('p'); text.className = 'taf-text';
+    text.textContent = rec.translation;
+    item.appendChild(ayah); item.appendChild(text);
+    if (typeof rec.footnotes === 'string' && rec.footnotes) {
+      var notes = document.createElement('p'); notes.className = 'taf-text taf-notes';
+      notes.textContent = rec.footnotes; item.appendChild(notes);
+    }
+    box.appendChild(item);
+  });
+  return box.childNodes.length;
+}
+function openTafsirSheet() {
+  var page = readerPage, refs = tafsirPageReferences(page), sh = el('tafsirSheet');
+  if (!sh || !refs.length) { toast('مش قادر أفتح التفسير دلوقتي'); return; }
+  closeAyahSheet();
+  var reqId = ++TAFSIR_REQUEST_ID;
+  var suras = [];
+  refs.forEach(function (r) { if (suras.indexOf(r.sura) < 0) suras.push(r.sura); });
+  var box = el('tafsirList'), status = el('tafsirStatus');
+  while (box.firstChild) box.removeChild(box.firstChild);
+  status.textContent = 'بيتم تحميل التفسير...';
+  sh.classList.add('open'); sh.setAttribute('aria-hidden', 'false');
+  ovPush('tafsir');
+  Promise.all(suras.map(function (sura) {
+    return tafsirGetSurah(sura).then(function (result) { return { sura: sura, result: result }; });
+  })).then(function (results) {
+    if (reqId !== TAFSIR_REQUEST_ID) return;
+    var data = {}, allStored = true;
+    results.forEach(function (entry) { data[entry.sura] = entry.result.payload; if (!entry.result.stored) allStored = false; });
+    var rendered = tafsirRenderPage(page, data);
+    if (rendered !== refs.length) {
+      status.textContent = 'بعض آيات الصفحة غير متاحة في التفسير حاليًا.';
+    } else {
+      status.textContent = allStored ? '' : 'التفسير جاهز، لكن لم يُحفظ للاستخدام دون إنترنت.';
+    }
+    if (!box.childNodes.length) status.textContent = 'التفسير غير متاح حاليًا.';
+  }).catch(function (err) {
+    if (reqId !== TAFSIR_REQUEST_ID) return;
+    status.textContent = err && err.offline ? 'محتاج نت أول مرة' : 'مش قادر أجيب التفسير دلوقتي، جرّب تاني';
+  });
+}
+function closeTafsirSheet() {
+  var sh = el('tafsirSheet');
+  TAFSIR_REQUEST_ID++;
+  if (sh) { sh.classList.remove('open'); sh.setAttribute('aria-hidden', 'true'); }
+  ovPop('tafsir');
+}
+function bindTafsirSheet() {
+  var sh = el('tafsirSheet');
+  if (!sh) return;
+  sh.querySelectorAll('[data-tafclose]').forEach(function (x) { x.onclick = closeTafsirSheet; });
+  el('tafsirClose').onclick = closeTafsirSheet;
+}
 
 var QRDATA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyCAIAAABnRsZeAAAHIElEQVR4nO3dS44bNhRFwSjw/rfc2QFhhId+pFw116cl+YCDC/rz8/PzD0Dn3+k3AHwbWQFisgLEZAWIyQoQkxUgJitATFaAmKwAMVkBYrICxGQFiMkKEJMVICYrQExWgJisADFZAWKyAsRkBYjJChCTFSAmK0BMVoCYrAAxWQFisgLEZAWIyQoQkxUgJitATFaAmKwAMVkBYrICxGQFiMkKEJMVICYrQOzX1At/Pp+plz7k5+fn0DPvfFbrd3XnM+/Y+Rb8JitOK0BMVoCYrAAxWQFisgLEZAWIyQoQkxUgJitAbGxluza1DlzbWWHeuWfdeeZzm9Rz72rnd/V9v8lznFaAmKwAMVkBYrICxGQFiMkKEJMVICYrQExWgNilK9u1qX3n1DNPrXt3TG1Sp173xd/kOU4rQExWgJisADFZAWKyAsRkBYjJChCTFSAmK0DsyZXt32Zqobt2bv155/2s/D6nFSAmK0BMVoCYrAAxWQFisgLEZAWIyQoQkxUgZmX7h6yXo+vF6s7q9NxC99y7Ovdp8Gc4rQAxWQFisgLEZAWIyQoQkxUgJitATFaAmKwAsSdXtuduUT1n5z3vrE7PbWGndsN3evE3eY7TChCTFSAmK0BMVoCYrAAxWQFisgLEZAWIyQoQu3Rl+30rzHObVI+tHrv2fb/Jc5xWgJisADFZAWKyAsRkBYjJChCTFSAmK0BMVoDYxx2cNzh34+yLr3vnM/P7nFaAmKwAMVkBYrICxGQFiMkKEJMVICYrQExWgNjYXbYv3nX6fQvOnb93yovv6m/bDTutADFZAWKyAsRkBYjJChCTFSAmK0BMVoCYrACxJ++yPXcD69RWcu3O9/x9i+Q7P8mpZ97htALEZAWIyQoQkxUgJitATFaAmKwAMVkBYrICxC5d2Z67r/TORePUVvLOjeaddxWvTS2w16xsgS8hK0BMVoCYrAAxWQFisgLEZAWIyQoQkxUg9mv6DfwfVqeVqU9ybWpHe26Du/Z9twI7rQAxWQFisgLEZAWIyQoQkxUgJitATFaAmKwAsbGV7YtbyRc3muec+4vW7lwG7zzzi7cgrzmtADFZAWKyAsRkBYjJChCTFSAmK0BMVoCYrACxz513YU6ZWkOu/W2vu/bimtnKFmCLrAAxWQFisgLEZAWIyQoQkxUgJitATFaA2KV32d7pxcXq1ILzxfX2uRuUd7z4L8VpBYjJChCTFSAmK0BMVoCYrAAxWQFisgLEZAWIja1s117caK7XkOcWqzsrzHMLzqlt6PfdC7t257tyWgFisgLEZAWIyQoQkxUgJitATFaAmKwAMVkBYpeubHecu/l1apN6boO789hzn4Z7YX/fnctgpxUgJitATFaAmKwAMVkBYrICxGQFiMkKEJMVIDa2sn3xztGpPeud7vyLXvwWXnzPa04rQExWgJisADFZAWKyAsRkBYjJChCTFSAmK0BsbGV75x2cU5vFc5vjncfe+S3s3Oy749wdyeded4rTChCTFSAmK0BMVoCYrAAxWQFisgLEZAWIyQoQu/Qu26nbPac2mlOfxtSOdu3O38ba1Ldw5zfotALEZAWIyQoQkxUgJitATFaAmKwAMVkBYrICxD4v3lf64u2eO+5cUt557++dv407v8FznFaAmKwAMVkBYrICxGQFiMkKEJMVICYrQExWgNild9mee+yUO2/nnbrpdueZX7yr+Nxj16b+pTitADFZAWKyAsRkBYjJChCTFSAmK0BMVoCYrACxsZXtnXeO7lgvGqcWq+fWveeWsi/er3zumV/8l+K0AsRkBYjJChCTFSAmK0BMVoCYrAAxWQFisgLExla2a3feVntu7zi1pHzxL5q69/dOd75npxUgJitATFaAmKwAMVkBYrICxGQFiMkKEJMVIHbpynZtasG5Y2rPeu4G1hfvWJ16z1O/q6kNrtMKEJMVICYrQExWgJisADFZAWKyAsRkBYjJChB7cmX7op0bWO/c/t55i+qdn9XUM09xWgFisgLEZAWIyQoQkxUgJitATFaAmKwAMVkBYla2f8jOjvbcBnfndc85t/29c8187r7hKU4rQExWgJisADFZAWKyAsRkBYjJChCTFSAmK0DsM3Uj6Z3/0/3a1Fbyzk9j7c715/d9knf+RU4rQExWgJisADFZAWKyAsRkBYjJChCTFSAmK0Ds0rts79xo7jh3l+3aubtdz31HU3e7nvucz7lzg+u0AsRkBYjJChCTFSAmK0BMVoCYrAAxWQFisgLExu6yBb6V0woQkxUgJitATFaAmKwAMVkBYrICxGQFiMkKEJMVICYrQExWgJisADFZAWKyAsRkBYjJChCTFSAmK0BMVoCYrAAxWQFisgLEZAWIyQoQkxUgJitATFaAmKwAMVkBYrICxGQFiMkKEJMVICYrQExWgJisADFZAWKyAsT+A6+EKyyoYkevAAAAAElFTkSuQmCC';
 var QRIMG = new Image();
@@ -4981,13 +5181,7 @@ function bindAyahSheet() {
   }
   if (el('asListenMaher')) el('asListenMaher').onclick = listenWith('ar.mahermuaiqly');
   if (el('asListenAfasy')) el('asListenAfasy').onclick = listenWith('ar.alafasy');
-  el('asFav').onclick = function () {
-    if (!AS_REF) return;
-    var k = 'q:' + AS_REF[0] + ':' + AS_REF[1];
-    var on = favToggle({ k: k, t: 'آية', x: AS_TXT, s: AS_REF[0], a: AS_REF[1], src: 'سورة ' + QURAN[AS_REF[0] - 1][0] + ' — آية ' + arNum(AS_REF[1]) });
-    toast(on ? 'اتحفظت في المفضلة' : 'اتشالت من المفضلة');
-    closeAyahSheet();
-  };
+  el('asTafsir').onclick = openTafsirSheet;
 
   var timer = null, held = false, px = 0, py = 0;
   function start(e) {
@@ -6203,7 +6397,8 @@ var AU_RUQYA_LIST = [
   { id: 'ar.hudhaify', n: 'علي بن عبدالرحمن الحذيفي' },
   { id: 'ar.ahmedajamy', n: 'أحمد بن علي العجمي' },
   { id: 'ar.muhammadayyoub', n: 'محمد أيوب' },
-  { id: 'mousa', n: 'عبدالله الموسى', file: 'audio/ruqya-mousa.mp3' }
+  { id: 'mousa', n: 'عبدالله الموسى', file: 'audio/ruqya-mousa.mp3' },
+  { id: 'gibreel', n: 'محمد جبريل', file: 'audio/ruqya-gibreel.mp3' }
 ];
 var AU_RUQYA_KEY = 'noor_reciter_ruqya';
 
@@ -8160,6 +8355,9 @@ var OV_CLOSE = {
   khdone: function () { closeKhDoneSheet(); },
   name: function () { closeNameSheet(); },
   ayah: function () { closeAyahSheet(); },
+  tafsir: function () { closeTafsirSheet(); },
+  qtheme: function () { closeQTheme(); },
+  duaName: function () { closeDuaName(); },
   reader: function () { closeReader(); },
   theme: function () { closeThSheet(); },
   mine: function () { closeMineSheet(); },
@@ -8212,6 +8410,16 @@ function backOne() {
   if (dr && dr.classList.contains('open')) { closeDrawer(); return true; }
   if (closeTopOverlay()) return true;
   if (LEVELS.length) {
+    var topLevel = LEVELS[LEVELS.length - 1];
+    var audioSection = NAV.cur === 'quran-audio' || NAV.cur === 'ruqya-audio';
+    if (topLevel.id === 'player' && audioSection && NAV.stack.length > 1) {
+      LEVELS.pop();
+      try { topLevel.fn(); } catch (e) {}
+      NAV.stack.pop();
+      paint(NAV.stack[NAV.stack.length - 1]);
+      ensureGuard();
+      return true;
+    }
     var L = LEVELS.pop();
     try { L.fn(); } catch (e) {}
     ensureGuard();
@@ -8255,6 +8463,10 @@ openSheet = ovWrap(openSheet, 'settings', true);
 closeSheet = ovWrap(closeSheet, 'settings', false);
 openAboutSheet = ovWrap(openAboutSheet, 'about', true);
 closeAboutSheet = ovWrap(closeAboutSheet, 'about', false);
+openQTheme = ovWrap(openQTheme, 'qtheme', true);
+closeQTheme = ovWrap(closeQTheme, 'qtheme', false);
+openDuaName = ovWrap(openDuaName, 'duaName', true);
+closeDuaName = ovWrap(closeDuaName, 'duaName', false);
 openTanzilSheet = ovWrap(openTanzilSheet, 'tanzil', true);
 closeTanzilSheet = ovWrap(closeTanzilSheet, 'tanzil', false);
 openKhatmaSheet = ovWrap(openKhatmaSheet, 'khatma', true);
@@ -8587,6 +8799,7 @@ function bindPageSwipe() {
     if (reg.waiting) swActivate(reg.waiting);
   }
   bindAyahSheet();
+  bindTafsirSheet();
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     var hadCtrl = !!navigator.serviceWorker.controller;
