@@ -1147,6 +1147,23 @@ body.inner .top-orn{display:none}
 .zk-note{font-size:11.5px;color:var(--muted-2);line-height:2;margin:12px 2px 0;text-align:center}
 /* حاسبة الميراث */
 .mr-hint{margin:6px 2px 2px}
+.mr-card{padding:4px 16px}
+.mr-pick{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line-faint);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mr-pick:last-child{border-bottom:0}
+.mr-tick{flex:0 0 auto;width:23px;height:23px;border-radius:7px;border:1px solid rgba(232,184,75,.4);
+  display:flex;align-items:center;justify-content:center;color:#0b0f0c;transition:background .15s,border-color .15s}
+.mr-tick svg{width:15px;height:15px;opacity:0;transition:opacity .15s}
+.mr-pick.on .mr-tick{background:linear-gradient(180deg,#f0cd72,#d9a833);border-color:#e8b84b}
+.mr-pick.on .mr-tick svg{opacity:1}
+.mr-plabel{flex:1;min-width:0;font-size:13.5px;color:var(--text)}
+.mr-pick.on .mr-plabel{color:var(--gold-2)}
+.mr-step{display:flex;align-items:center;gap:0;border:1px solid rgba(232,184,75,.32);border-radius:20px;overflow:hidden;background:rgba(0,0,0,.25)}
+.mr-step .mr-b{width:30px;height:28px;border:0;background:none;color:var(--gold);font-size:16px;line-height:1;
+  font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mr-step .mr-b:active{background:rgba(232,184,75,.14)}
+.mr-step b{min-width:24px;text-align:center;font-size:13px;font-weight:700;color:var(--gold-2);
+  font-variant-numeric:tabular-nums;direction:ltr}
+.mr-lab{font-size:11.5px;color:var(--gold);margin-top:1px}
 .mr-row{padding:9px 0;border-bottom:1px solid var(--line-faint)}
 .mr-row:last-child{border-bottom:0}
 .mr-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
@@ -1161,7 +1178,7 @@ body.inner .top-orn{display:none}
 .mr-note{font-size:11.5px;color:var(--muted-2);line-height:1.95;margin-top:9px;padding-top:9px;border-top:1px solid var(--line-faint)}
 .mr-total{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .mr-total b{font-size:16px}
-.mr-jump{position:fixed;inset-inline-end:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:48;display:none;
+.mr-jump{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:48;display:none;
   align-items:center;gap:7px;padding:9px 15px;border-radius:24px;cursor:pointer;
   background:linear-gradient(180deg,#1d2b23,#121a16);border:1px solid rgba(232,184,75,.45);
   color:var(--gold-2);font-family:inherit;font-size:12.5px;font-weight:700;
@@ -1660,42 +1677,10 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="wrap">
       <div class="sec-title"><span>صافي التركة</span><i></i></div>
       <div class="card zk-card">
-        <div class="zk-row"><label for="mrEstate">صافي التركة بعد الديون والوصية</label><input class="kinput zk-in" id="mrEstate" data-mr="estate" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div class="zk-row"><label for="mrEstate">صافي التركة (اختياري)</label><input class="kinput zk-in" id="mrEstate" data-mr="estate" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div>
       </div>
-      <p class="zk-hint mr-hint">الوصية بتتنفّذ في حدود الثلث، والديون بتتخصم قبل القسمة. اكتب عدد كل وارث، وسيب الخانة فاضية لو مش موجود.</p>
-      <div class="sec-title"><span>الزوجية</span><i></i></div>
-      <div class="card zk-card">
-        <div class="zk-row"><label for="mr-husband">الزوج</label><input class="kinput zk-in" id="mr-husband" data-mr="husband" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
-        <div class="zk-row"><label for="mr-wives">الزوجات</label><input class="kinput zk-in" id="mr-wives" data-mr="wives" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
-      </div>
-      <div class="sec-title"><span>الأصول</span><i></i></div>
-      <div class="card zk-card">
-        <div class="zk-row"><label for="mr-father">الأب</label><input class="kinput zk-in" id="mr-father" data-mr="father" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
-        <div class="zk-row"><label for="mr-mother">الأم</label><input class="kinput zk-in" id="mr-mother" data-mr="mother" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
-        <div class="zk-row"><label for="mr-gfather">الجد الصحيح</label><input class="kinput zk-in" id="mr-gfather" data-mr="gfather" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
-        <div class="zk-row"><label for="mr-gmotherM">الجدة (أم الأم)</label><input class="kinput zk-in" id="mr-gmotherM" data-mr="gmotherM" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
-        <div class="zk-row"><label for="mr-gmotherP">الجدة (أم الأب)</label><input class="kinput zk-in" id="mr-gmotherP" data-mr="gmotherP" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
-      </div>
-      <div class="sec-title"><span>الفروع</span><i></i></div>
-      <div class="card zk-card">
-        <div class="zk-row"><label for="mr-sons">الأبناء</label><input class="kinput zk-in" id="mr-sons" data-mr="sons" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
-        <div class="zk-row"><label for="mr-daughters">البنات</label><input class="kinput zk-in" id="mr-daughters" data-mr="daughters" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
-        <div class="zk-row"><label for="mr-sonsSons">أبناء الابن</label><input class="kinput zk-in" id="mr-sonsSons" data-mr="sonsSons" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
-        <div class="zk-row"><label for="mr-sonsDaughters">بنات الابن</label><input class="kinput zk-in" id="mr-sonsDaughters" data-mr="sonsDaughters" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
-      </div>
-      <div class="sec-title"><span>الإخوة والأخوات</span><i></i></div>
-      <div class="card zk-card">
-        <div class="zk-row"><label for="mr-fullBrothers">الإخوة الأشقاء</label><input class="kinput zk-in" id="mr-fullBrothers" data-mr="fullBrothers" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
-        <div class="zk-row"><label for="mr-fullSisters">الأخوات الشقيقات</label><input class="kinput zk-in" id="mr-fullSisters" data-mr="fullSisters" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
-        <div class="zk-row"><label for="mr-patBrothers">الإخوة لأب</label><input class="kinput zk-in" id="mr-patBrothers" data-mr="patBrothers" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
-        <div class="zk-row"><label for="mr-patSisters">الأخوات لأب</label><input class="kinput zk-in" id="mr-patSisters" data-mr="patSisters" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
-        <div class="zk-row"><label for="mr-matBrothers">الإخوة لأم</label><input class="kinput zk-in" id="mr-matBrothers" data-mr="matBrothers" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
-        <div class="zk-row"><label for="mr-matSisters">الأخوات لأم</label><input class="kinput zk-in" id="mr-matSisters" data-mr="matSisters" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
-      </div>
-      <div class="sec-title"><span>الأعمام</span><i></i></div>
-      <div class="card zk-card">
-        <div class="zk-row"><label for="mr-uncles">الأعمام لأب</label><input class="kinput zk-in" id="mr-uncles" data-mr="uncles" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
-      </div>
+      <p class="zk-hint mr-hint">المبلغ اختياري: لو سيبته فاضي هيظهر نصيب كل وارث بالكسر والنسبة بس. علّم تحت على الورثة الموجودين.</p>
+      <div id="mrPick"></div>
       <div class="card zk-res" id="mrRes"></div>
       <p class="zk-note">الحاسبة للمساعدة، والحالات المعقدة تراجع مع مختص أو دار الإفتاء.</p>
     </div>
@@ -2280,7 +2265,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v150</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v151</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
   </div>
 </div>
@@ -7166,6 +7151,18 @@ function mrMul(a, b) { return mrF(a.n * b.n, a.d * b.d); }
 function mrVal(a) { return a.n / a.d; }
 function mrStr(a) { return a.d === 1 ? String(a.n) : (a.n + '/' + a.d); }
 function mrPct(a) { return Math.round(mrVal(a) * 1000) / 10; }
+/* اسم الفرض بلغة الفقه: النصف، الربع، الثمن، الثلث، الثلثان، السدس */
+function mrFardName(f) {
+  if (!f || !f.n) return '';
+  var v = f.n / f.d;
+  if (v === 0.5) return 'النصف';
+  if (v === 0.25) return 'الربع';
+  if (v === 0.125) return 'الثمن';
+  if (v === 2 / 3) return 'الثلثان';
+  if (v === 1 / 3) return 'الثلث';
+  if (v === 1 / 6) return 'السدس';
+  return '';
+}
 
 var MR_NAMES = {
   husband: 'الزوج', wives: 'الزوجة', father: 'الأب', mother: 'الأم',
@@ -7211,8 +7208,9 @@ function mirathSolve(inp) {
   if (refusal) { out.reason = refusal; return out; }
   var anyHeir = husband || wives > 0 || father || mother || gfather || gmotherM || gmotherP || sons || daughters ||
     sonsSons || sonsDaughters || fb || fs || pb || ps || mb || ms || uncles;
-  if (!anyHeir) { out.reason = 'حدّد الورثة الأول.'; return out; }
-  if (!(E > 0)) { out.reason = 'اكتب صافي التركة عشان نحسب المبالغ.'; return out; }
+  if (!anyHeir) { out.reason = 'علّم على الورثة الموجودين فوق عشان يظهر نصيب كل واحد.'; return out; }
+  /* صافي التركة اختياري: لو مش مكتوب بنعرض الأنصبة بس من غير مبالغ */
+  out.hasMoney = E > 0;
 
   var blocked = {};                     /* key -> سبب الحجب */
   var hasMaleDesc = (sons > 0) || (sonsSons > 0);
@@ -7270,7 +7268,7 @@ function mirathSolve(inp) {
   var sibCount = fb + fs + pb + ps + mb + ms;
 
   /* ===== الفروض ===== */
-  var F = {};
+  var F = {}, FLABEL = {};
   var asaba = null;                      /* مين بياخد الباقي تعصيبًا */
 
   if (husband) F.husband = mrF(1, hasDesc ? 4 : 2);
@@ -7282,6 +7280,7 @@ function mirathSolve(inp) {
     else if ((husband || wives > 0) && (father || gfather)) {
       var sp = husband ? F.husband : F.wives;
       F.mother = mrMul(mrAdd(mrF(1, 1), mrF(-sp.n, sp.d)), mrF(1, 3));   /* ثلث الباقي */
+      FLABEL.mother = 'ثلث الباقي';
     } else F.mother = mrF(1, 3);
   }
   var gmCount = gmotherM + gmotherP;
@@ -7332,6 +7331,8 @@ function mirathSolve(inp) {
   /* ===== مجموع الفروض ===== */
   var sum = mrF(0, 1), k;
   for (k in F) sum = mrAdd(sum, F[k]);
+  var F0 = {};                           /* الفروض قبل الرد والعول — عشان نسمّي النصيب */
+  for (k in F) F0[k] = F[k];
   var sumV = mrVal(sum);
   var rem = mrAdd(mrF(1, 1), mrF(-sum.n, sum.d));
 
@@ -7385,58 +7386,73 @@ function mirathSolve(inp) {
   }
 
   /* ===== تجميع النتيجة ===== */
-  function push(key, frac, count) {
+  function addRow(key, frac, count, isAsaba, fkey) {
     if (!frac || mrVal(frac) <= 0) return;
+    var f0 = F0[fkey || key];
+    var parts = [];
+    if (f0) parts.push((FLABEL[key] || mrFardName(f0)) + ' فرضًا');
+    if (isAsaba) parts.push('الباقي تعصيبًا');
+    var lab = parts.join(' + ');
+    if (f0 && out.radd && !isAsaba && key !== 'husband' && key !== 'wives') lab += ' وردًّا';
+    if (f0 && out.awl) lab += ' (بعد العول)';
+    var v = mrVal(frac);
     out.rows.push({
       key: key, name: (count > 1 ? (MR_PLURAL[key] || MR_NAMES[key]) : MR_NAMES[key]),
-      count: count || 1, frac: frac, pct: mrPct(frac), amount: Math.round(mrVal(frac) * E * 100) / 100,
-      each: count > 1 ? Math.round(mrVal(frac) * E / count * 100) / 100 : null
+      count: count || 1, frac: frac, pct: mrPct(frac), label: lab,
+      amount: out.hasMoney ? Math.round(v * E * 100) / 100 : null,
+      each: (count > 1 && out.hasMoney) ? Math.round(v * E / count * 100) / 100 : null
     });
   }
-  if (F.husband) push('husband', F.husband, 1);
-  if (F.wives) push('wives', F.wives, wives);
-  if (F.father) push('father', mrAdd(F.father, R.father || mrF(0, 1)), 1);
-  else if (R.father) push('father', R.father, 1);
-  if (F.gfather) push('gfather', mrAdd(F.gfather, R.gfather || mrF(0, 1)), 1);
-  else if (R.gfather) push('gfather', R.gfather, 1);
-  if (F.mother) push('mother', F.mother, 1);
+  if (F.husband) addRow('husband', F.husband, 1, false);
+  if (F.wives) addRow('wives', F.wives, wives, false);
+  if (father) {
+    var fa = mrAdd(F.father || mrF(0, 1), R.father || mrF(0, 1));
+    if (mrVal(fa) > 0) addRow('father', fa, 1, !!R.father, 'father');
+  }
+  if (gfather) {
+    var ga = mrAdd(F.gfather || mrF(0, 1), R.gfather || mrF(0, 1));
+    if (mrVal(ga) > 0) addRow('gfather', ga, 1, !!R.gfather, 'gfather');
+  }
+  if (F.mother) addRow('mother', F.mother, 1, false);
   if (F.gmother) {
-    if (gmotherM && gmotherP) { push('gmotherM', mrMul(F.gmother, mrF(1, 2)), 1); push('gmotherP', mrMul(F.gmother, mrF(1, 2)), 1); }
-    else if (gmotherM) push('gmotherM', F.gmother, 1);
-    else if (gmotherP) push('gmotherP', F.gmother, 1);
+    if (gmotherM && gmotherP) { addRow('gmotherM', mrMul(F.gmother, mrF(1, 2)), 1, false); addRow('gmotherP', mrMul(F.gmother, mrF(1, 2)), 1, false); }
+    else if (gmotherM) addRow('gmotherM', F.gmother, 1, false);
+    else if (gmotherP) addRow('gmotherP', F.gmother, 1, false);
   }
   if (sons > 0) {
-    if (R.sons) push('sons', R.sons, sons);
-    if (R.daughters) push('daughters', R.daughters, daughters);
+    if (R.sons) addRow('sons', R.sons, sons, true);
+    if (R.daughters) addRow('daughters', R.daughters, daughters, true);
   } else {
-    if (F.daughters) push('daughters', F.daughters, daughters);
-    if (F.sonsDaughters && R.sonsDaughters) push('sonsDaughters', mrAdd(F.sonsDaughters, R.sonsDaughters), sonsDaughters);
-    else if (F.sonsDaughters) push('sonsDaughters', F.sonsDaughters, sonsDaughters);
-    else if (R.sonsDaughters) push('sonsDaughters', R.sonsDaughters, sonsDaughters);
+    var dTot = mrAdd(F.daughters || mrF(0, 1), R.daughters || mrF(0, 1));
+    if (mrVal(dTot) > 0) addRow('daughters', dTot, daughters, !!R.daughters, 'daughters');
+    if (sonsSons === 0) {
+      var sdTot = mrAdd(F.sonsDaughters || mrF(0, 1), R.sonsDaughters || mrF(0, 1));
+      if (mrVal(sdTot) > 0) addRow('sonsDaughters', sdTot, sonsDaughters, !!R.sonsDaughters, 'sonsDaughters');
+    }
   }
-  if (sonsSons > 0) {
-    if (R.sonsSons) push('sonsSons', R.sonsSons, sonsSons);
-    if (R.sonsDaughters) push('sonsDaughters', R.sonsDaughters, sonsDaughters);
+  if (sons === 0 && sonsSons > 0) {
+    if (R.sonsSons) addRow('sonsSons', R.sonsSons, sonsSons, true);
+    if (R.sonsDaughters) addRow('sonsDaughters', R.sonsDaughters, sonsDaughters, true);
   }
   if (fb > 0) {
-    if (R.fullBrothers) push('fullBrothers', R.fullBrothers, fb);
-    if (R.fullSisters) push('fullSisters', R.fullSisters, fs);
+    if (R.fullBrothers) addRow('fullBrothers', R.fullBrothers, fb, true);
+    if (R.fullSisters) addRow('fullSisters', R.fullSisters, fs, true);
   } else if (fs > 0) {
-    var fsTotal = mrAdd(F.fullSisters || mrF(0, 1), R.fullSisters || mrF(0, 1));
-    if (mrVal(fsTotal) > 0) push('fullSisters', fsTotal, fs);
+    var fsTot = mrAdd(F.fullSisters || mrF(0, 1), R.fullSisters || mrF(0, 1));
+    if (mrVal(fsTot) > 0) addRow('fullSisters', fsTot, fs, !!R.fullSisters, 'fullSisters');
   }
   if (pb > 0) {
-    if (R.patBrothers) push('patBrothers', R.patBrothers, pb);
-    if (R.patSisters) push('patSisters', R.patSisters, ps);
+    if (R.patBrothers) addRow('patBrothers', R.patBrothers, pb, true);
+    if (R.patSisters) addRow('patSisters', R.patSisters, ps, true);
   } else if (ps > 0) {
-    var psTotal = mrAdd(F.patSisters || mrF(0, 1), R.patSisters || mrF(0, 1));
-    if (mrVal(psTotal) > 0) push('patSisters', psTotal, ps);
+    var psTot = mrAdd(F.patSisters || mrF(0, 1), R.patSisters || mrF(0, 1));
+    if (mrVal(psTot) > 0) addRow('patSisters', psTot, ps, !!R.patSisters, 'patSisters');
   }
   if (matCount > 0 && F.mat) {
-    if (mb > 0) push('matBrothers', mrMul(F.mat, mrF(mb, matCount)), mb);
-    if (ms > 0) push('matSisters', mrMul(F.mat, mrF(ms, matCount)), ms);
+    if (mb > 0) addRow('matBrothers', mrMul(F.mat, mrF(mb, matCount)), mb, false);
+    if (ms > 0) addRow('matSisters', mrMul(F.mat, mrF(ms, matCount)), ms, false);
   }
-  if (uncles > 0 && R.uncles) push('uncles', R.uncles, uncles);
+  if (uncles > 0 && R.uncles) addRow('uncles', R.uncles, uncles, true);
 
   out.rows.sort(function (a, b) { return mrVal(b.frac) - mrVal(a.frac); });
   for (k in blocked) out.blocked.push({ key: k, name: MR_NAMES[k] || MR_PLURAL[k] || k, why: blocked[k] });
@@ -7444,29 +7460,27 @@ function mirathSolve(inp) {
   if (out.awl) out.notes.push('المسألة عالت: مجموع الفروض أكبر من التركة، فنقص نصيب كل وارث بنسبة سهامه.');
   if (out.radd) out.notes.push('الباقي بعد الفروض رُدّ على أصحاب الفروض (ما عدا الزوج/الزوجة) لأن مفيش عصبة.');
   var tot = 0;
-  out.rows.forEach(function (r) { tot += r.amount; });
-  out.total = Math.round(tot * 100) / 100;
+  if (out.hasMoney) out.rows.forEach(function (r) { if (r.amount != null) tot += r.amount; });
+  out.total = out.hasMoney ? Math.round(tot * 100) / 100 : null;
   out.ok = true;
   return out;
 }
 /* ==== نهاية المحرك ==== */
 
 /* ==== واجهة حاسبة الميراث ==== */
-var MR_GROUPS = [
-  ['الزوجية', [['husband', 'الزوج'], ['wives', 'الزوجات']]],
-  ['الأصول', [['father', 'الأب'], ['mother', 'الأم'], ['gfather', 'الجد الصحيح'],
-    ['gmotherM', 'الجدة (أم الأم)'], ['gmotherP', 'الجدة (أم الأب)']]],
-  ['الفروع', [['sons', 'الأبناء'], ['daughters', 'البنات'], ['sonsSons', 'أبناء الابن'], ['sonsDaughters', 'بنات الابن']]],
-  ['الإخوة والأخوات', [['fullBrothers', 'الإخوة الأشقاء'], ['fullSisters', 'الأخوات الشقيقات'],
-    ['patBrothers', 'الإخوة لأب'], ['patSisters', 'الأخوات لأب'], ['matBrothers', 'الإخوة لأم'], ['matSisters', 'الأخوات لأم']]],
-  ['الأعمام', [['uncles', 'الأعمام لأب']]]
+var MR_LIST = [
+  ['الزوجية', [['husband', 'الزوج', 1], ['wives', 'الزوجة', 4]]],
+  ['الأصول', [['father', 'الأب', 1], ['mother', 'الأم', 1], ['gfather', 'الجد الصحيح', 1],
+    ['gmotherM', 'الجدة (أم الأم)', 1], ['gmotherP', 'الجدة (أم الأب)', 1]]],
+  ['الفروع', [['sons', 'الابن', 20], ['daughters', 'البنت', 20],
+    ['sonsSons', 'ابن الابن', 20], ['sonsDaughters', 'بنت الابن', 20]]],
+  ['الإخوة والأخوات', [['fullBrothers', 'الأخ الشقيق', 20], ['fullSisters', 'الأخت الشقيقة', 20],
+    ['patBrothers', 'الأخ لأب', 20], ['patSisters', 'الأخت لأب', 20],
+    ['matBrothers', 'الأخ لأم', 20], ['matSisters', 'الأخت لأم', 20]]],
+  ['الأعمام', [['uncles', 'العم لأب', 20]]]
 ];
-var MR = {}, MR_OK = false, MR_RES_VIS = false;
-function mrFresh() {
-  MR = { estate: '' };
-  MR_GROUPS.forEach(function (g) { g[1].forEach(function (f) { MR[f[0]] = ''; }); });
-  return MR;
-}
+var MR = { estate: '', on: {} }, MR_OK = false, MR_RES_VIS = false;
+function mrFresh() { MR = { estate: '', on: {} }; return MR; }
 mrFresh();
 function mrNum(v) {
   if (typeof zkNum === 'function') return zkNum(v);
@@ -7474,10 +7488,42 @@ function mrNum(v) {
   return isFinite(n) ? n : 0;
 }
 function mrFmt(n) { return (typeof zkFmt === 'function') ? zkFmt(n) : String(n); }
-function mrInput(inp) {
+function mrCount(k) { return MR.on[k] || 0; }
+function mrInput() {
   var o = { estate: mrNum(MR.estate) };
-  MR_GROUPS.forEach(function (g) { g[1].forEach(function (f) { o[f[0]] = mrNum(MR[f[0]]); }); });
+  MR_LIST.forEach(function (g) { g[1].forEach(function (f) { o[f[0]] = mrCount(f[0]); }); });
   return o;
+}
+function mrPickHTML() {
+  var h = '';
+  MR_LIST.forEach(function (g) {
+    h += '<div class="sec-title"><span>' + g[0] + '</span><i></i></div><div class="card mr-card">';
+    g[1].forEach(function (f) {
+      var k = f[0], max = f[2];
+      h += '<div class="mr-pick" data-mr-heir="' + k + '" role="button" tabindex="0" aria-pressed="false">' +
+        '<span class="mr-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 12.7l4.5 4.5L19.4 7"/></svg></span>' +
+        '<span class="mr-plabel">' + f[1] + '</span>' +
+        (max > 1
+          ? '<span class="mr-step"><button type="button" class="mr-b" data-mr-dec="' + k + '" aria-label="أقل">−</button>' +
+            '<b data-mr-n="' + k + '">1</b>' +
+            '<button type="button" class="mr-b" data-mr-inc="' + k + '" aria-label="أكتر">+</button></span>'
+          : '') +
+        '</div>';
+    });
+    h += '</div>';
+  });
+  return h;
+}
+function mrSyncPick() {
+  var box = el('mrPick');
+  if (!box) return;
+  box.querySelectorAll('[data-mr-heir]').forEach(function (row) {
+    var k = row.getAttribute('data-mr-heir'), n = mrCount(k);
+    row.classList.toggle('on', n > 0);
+    row.setAttribute('aria-pressed', n > 0 ? 'true' : 'false');
+    var b = row.querySelector('[data-mr-n]');
+    if (b) b.textContent = String(n > 0 ? n : 1);
+  });
 }
 function mrRender() {
   var box = el('mrRes'), jump = el('mrJump'), jt = el('mrJumpTot');
@@ -7485,48 +7531,77 @@ function mrRender() {
   var r = mirathSolve(mrInput(MR));
   MR_OK = !!r.ok;
   if (jump) jump.classList.toggle('show', MR_OK && !MR_RES_VIS);
-  if (jt) jt.textContent = r.ok ? mrFmt(r.total) : '';
+  if (jt) jt.textContent = (r.ok && r.total != null) ? mrFmt(r.total) : '';
   if (!r.ok) { box.innerHTML = '<div class="zk-no">' + r.reason + '</div>'; return; }
   var h = '';
   r.rows.forEach(function (row) {
     h += '<div class="mr-row"><div class="mr-h"><span class="mr-n">' + row.name +
       (row.count > 1 ? ' <i>×' + row.count + '</i>' : '') + '</span><span class="mr-f">' + mrStr(row.frac) + '</span></div>' +
-      '<div class="mr-a"><span>' + row.pct + '%' + (row.each != null ? ' · لكل واحد ' + mrFmt(row.each) : '') + '</span>' +
-      '<b>' + mrFmt(row.amount) + '</b></div></div>';
+      (row.label ? '<div class="mr-lab">' + row.label + '</div>' : '') +
+      '<div class="mr-a"><span>' + row.pct + '%' +
+      (row.amount != null ? (row.each != null ? ' · لكل واحد ' + mrFmt(row.each) : '') : '') + '</span>' +
+      (row.amount != null ? '<b>' + mrFmt(row.amount) + '</b>' : '') + '</div></div>';
   });
+  if (!r.hasMoney) h += '<div class="mr-note">الأنصبة بالكسر من غير مبالغ. اكتب صافي التركة فوق لو عايز المبلغ لكل وارث.</div>';
   if (r.blocked.length) {
     h += '<div class="mr-blocked"><b>مفيش نصيب لـ:</b> ' + r.blocked.map(function (b) {
       return b.name + ' (' + b.why + ')';
     }).join(' · ') + '</div>';
   }
   if (r.notes.length) h += '<div class="mr-note">' + r.notes.join('<br>') + '</div>';
-  h += '<div class="zk-line mr-total"><span>إجمالي الموزَّع</span><b>' + mrFmt(r.total) + '</b></div>';
+  if (r.total != null) h += '<div class="zk-line mr-total"><span>إجمالي الموزَّع</span><b>' + mrFmt(r.total) + '</b></div>';
   box.innerHTML = h;
 }
-function mrSet(id, v) {
-  var i = el(id);
-  if (i) i.value = v;
+function mrToggle(k) {
+  if (mrCount(k)) delete MR.on[k];
+  else MR.on[k] = 1;
+  mrSyncPick();
+  mrRender();
+}
+function mrStep(k, d) {
+  var max = 20;
+  MR_LIST.forEach(function (g) { g[1].forEach(function (f) { if (f[0] === k) max = f[2]; }); });
+  var n = mrCount(k) + d;
+  if (n < 1) n = 1;
+  if (n > max) n = max;
+  MR.on[k] = n;
+  mrSyncPick();
+  mrRender();
 }
 function mrOnInput(e) {
-  var t = e.target, k = t.getAttribute('data-mr');
-  if (!k) return;
-  MR[k] = t.value;
-  mrRender();
+  var t = e.target;
+  if (t.getAttribute && t.getAttribute('data-mr') === 'estate') { MR.estate = t.value; mrRender(); }
+}
+function mrOnClick(e) {
+  var inc = e.target.closest ? e.target.closest('[data-mr-inc]') : null;
+  var dec = e.target.closest ? e.target.closest('[data-mr-dec]') : null;
+  if (inc) { e.preventDefault(); mrStep(inc.getAttribute('data-mr-inc'), 1); return; }
+  if (dec) { e.preventDefault(); mrStep(dec.getAttribute('data-mr-dec'), -1); return; }
+  var row = e.target.closest ? e.target.closest('[data-mr-heir]') : null;
+  if (row) { e.preventDefault(); mrToggle(row.getAttribute('data-mr-heir')); }
+}
+function mrOnKey(e) {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  var row = e.target.closest ? e.target.closest('[data-mr-heir]') : null;
+  if (row) { e.preventDefault(); mrToggle(row.getAttribute('data-mr-heir')); }
 }
 function mrReset() {
   var j = el('mrJump');
   if (j) j.classList.remove('show');
   mrFresh();
-  mrSet('mrEstate', '');
-  MR_GROUPS.forEach(function (g) {
-    g[1].forEach(function (f) { mrSet('mr-' + f[0], ''); });
-  });
+  var e1 = el('mrEstate');
+  if (e1) e1.value = '';
+  mrSyncPick();
   mrRender();
 }
 function renderMirath() {
   var v = el('view-mirath');
   if (v && !v.getAttribute('data-mr-bound')) {
+    var box = el('mrPick');
+    if (box) box.innerHTML = mrPickHTML();
     v.addEventListener('input', mrOnInput);
+    v.addEventListener('click', mrOnClick);
+    v.addEventListener('keydown', mrOnKey);
     var j = el('mrJump');
     if (j) j.onclick = function () { var b = el('mrRes'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
     /* زرار النتيجة بيختفي أول ما كارت النتيجة يبان في الشاشة */
@@ -7542,6 +7617,7 @@ function renderMirath() {
     } catch (e) {}
     v.setAttribute('data-mr-bound', '1');
   }
+  mrSyncPick();
   mrRender();
 }
 /* ---------- البحث الشامل ---------- */
