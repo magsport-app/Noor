@@ -2322,7 +2322,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v165</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v166</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
     <button class="about-tanzil" id="aboutTanzil" type="button" aria-haspopup="dialog" aria-controls="tanzilSheet" aria-expanded="false">نص القرآن: مشروع تنزيل — tanzil.net — رخصة CC BY 3.0</button>
   </div>
@@ -6421,10 +6421,12 @@ var MU = { recId: 'husary', view: 'sheikhs' };
 var MU_READ = false;   /* القارئ مفتوح من المصحف المعلم */
 
 /* ---------- المصحف الشريف صوت: اختار القارئ والسورة واسمع ----------
-   التلاوات بتتجاب من سيرفر mp3quran مباشرة (بثّ) ومش بتتخزن على الجهاز،
-   فمفيش حجم بيتحمّل مرة واحدة. الروابط دي متأكد منها من واجهة mp3quran نفسها
-   (api/v3/reciters) وكل سيرفر اتأكدت إنه بيرجّع السور ١ و٥٠ و١١٤. */
+   التلاوات بتتجاب من mp3quran مباشرة؛ التغطية الجزئية محددة في set. */
 var QA_LIST = [
+  { id: 'mousa',    n: 'عبدالله الموسى',       srv: 'https://cdn.mp3quran.net/audio/abdullah-mousa/r1/' },
+  { id: 'jalil',    n: 'خالد الجليل',           srv: 'https://cdn.mp3quran.net/audio/khalid-jalil/r1/' },
+  { id: 'dosari',   n: 'ياسر الدوسري',         srv: 'https://cdn.mp3quran.net/audio/yasser-dosari/r1/' },
+  { id: 'qatami', n: 'ناصر القطامي', srv: 'https://cdn.mp3quran.net/audio/nasser-qatami/r1/' },
   { id: 'afasy',    n: 'مشاري العفاسي',        srv: 'https://cdn.mp3quran.net/audio/mishary-alafasy/r1/' },
   { id: 'maher',    n: 'ماهر المعيقلي',        srv: 'https://cdn.mp3quran.net/audio/maher-muaiqly/r1/' },
   { id: 'sudais',   n: 'عبدالرحمن السديس',     srv: 'https://cdn.mp3quran.net/audio/abdulrahman-sudais/r1/' },
@@ -6436,15 +6438,22 @@ var QA_LIST = [
   { id: 'ajmi',     n: 'أحمد العجمي',          srv: 'https://cdn.mp3quran.net/audio/ahmad-ajmi/r1/' },
   { id: 'ayyub',    n: 'محمد أيوب',            srv: 'https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/' },
   { id: 'ghamdi',   n: 'سعد الغامدي',          srv: 'https://cdn.mp3quran.net/audio/saad-ghamdi/r1/' },
-  { id: 'dosari',   n: 'ياسر الدوسري',         srv: 'https://cdn.mp3quran.net/audio/yasser-dosari/r1/' },
   { id: 'basit',    n: 'عبدالباسط عبدالصمد',   srv: 'https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/' },
-  { id: 'jalil',    n: 'خالد الجليل',          srv: 'https://cdn.mp3quran.net/audio/khalid-jalil/r1/' },
-  { id: 'mousa',    n: 'عبدالله الموسى',       srv: 'https://cdn.mp3quran.net/audio/abdullah-mousa/r1/' },
   { id: 'baleela',  n: 'بندر بليله',           srv: 'https://cdn.mp3quran.net/audio/bandar-baleela/r1/' },
-  /* إسلام صبحي — سيرفره من واجهة mp3quran (reciter 253)، والسور الـ١١٤ كلها متأكد منها */
   { id: 'islamsobhi', n: 'إسلام صبحي',         srv: 'https://cdn.mp3quran.net/audio/islam-sobhi/r1/' },
   { id: 'jibreel', n: 'محمد جبريل', srv: 'https://cdn.mp3quran.net/audio/muhammad-jibreel/r1/' },
-  { id: 'faresabbad', n: 'فارس عباد', srv: 'https://cdn.mp3quran.net/audio/fares-abbad/r1/' }
+  { id: 'faresabbad', n: 'فارس عباد', srv: 'https://cdn.mp3quran.net/audio/fares-abbad/r1/' },
+  { id: 'mustafaismail', n: 'مصطفى إسماعيل', srv: 'https://cdn.mp3quran.net/audio/mustafa-ismail/r1/' },
+  { id: 'refaat', n: 'محمد رفعت', srv: 'https://cdn.mp3quran.net/audio/muhammad-refaat/r1/',
+    set: [1, 10, 11, 12, 17, 18, 19, 20, 48, 54, 55, 56, 69, 72, 73, 75, 76, 77, 78, 79, 81, 82, 83, 85, 86, 87, 88, 89, 96, 98, 100] },
+  { id: 'tablawi', n: 'محمد الطبلاوي', srv: 'https://cdn.mp3quran.net/audio/muhammad-tablawi/r1/' },
+  { id: 'luhaidan', n: 'محمد اللحيدان', srv: 'https://cdn.mp3quran.net/audio/muhammad-luhaidan/r1/' },
+  { id: 'banna', n: 'محمود علي البنا', srv: 'https://cdn.mp3quran.net/audio/mahmoud-banna/r1/' },
+  { id: 'abkar', n: 'إدريس أبكر', srv: 'https://cdn.mp3quran.net/audio/idrees-abkar/r1/' },
+  { id: 'alaqmi', n: 'أكرم العلاقمي', srv: 'https://cdn.mp3quran.net/audio/akram-alaqmi/r1/' },
+  { id: 'muhaisni', n: 'محمد المحيسني', srv: 'https://cdn.mp3quran.net/audio/muhammad-muhaisni/r1/' },
+  { id: 'raadkurdi', n: 'رعد محمد الكردي', srv: 'https://cdn.mp3quran.net/audio/raad-kurdi/r1/' },
+  { id: 'yassersalama', n: 'ياسر سلامة', srv: 'https://cdn.mp3quran.net/audio/yasser-salama/r1/' }
 ];
 var QA_KEY = 'noor_reciter_qaudio';
 var QA = { recId: 'afasy', view: 'reciters', playingRec: '' };
@@ -6452,6 +6461,11 @@ function qaPad(n) { return ('00' + n).slice(-3); }
 function qaRec() {
   for (var i = 0; i < QA_LIST.length; i++) if (QA_LIST[i].id === QA.recId) return QA_LIST[i];
   return QA_LIST[0];
+}
+function qaSurahIds(r) {
+  if (r && Array.isArray(r.set)) return r.set;
+  var ids = []; for (var n = 1; n <= 114; n++) ids.push(n);
+  return ids;
 }
 function qaLoadReciter() {
   var v = '';
@@ -6491,18 +6505,19 @@ function renderQuranAudio() {
   var body = el('qaBody'), hint = el('qaHint');
   if (!body) return;
   if (QA.view === 'surahs') {
-    var r = qaRec();
-    if (hint) hint.innerHTML = '<span class="mu-who">' + esc(r.n) + '</span> · ' + arNum(114) + ' سورة';
+    var r = qaRec(), ids = qaSurahIds(r);
+    var countLabel = r.set ? 'المتاح: ' + arNum(ids.length) + ' سورة' : arNum(ids.length) + ' سورة';
+    if (hint) hint.innerHTML = '<span class="mu-who">' + esc(r.n) + '</span> · ' + countLabel;
     var h = '<button type="button" class="mu-back" id="qaBack">‹ كل القرّاء</button><div class="mu-slist">';
-    for (var n = 1; n <= 114; n++) {
+    ids.forEach(function (n) {
       var su = QURAN[n - 1];
-      if (!su) continue;
+      if (!su) return;
       h += '<button type="button" class="mu-srow" data-s="' + n + '">' +
         '<span class="mu-ic"><span class="ic-play">' + MU_PLAY + '</span><span class="ic-pause">' + MU_PAUSE + '</span></span>' +
         '<span class="mu-sm">' + esc(su[0]) + '</span>' +
         '<span class="mu-sn">' + arNum(n) + '</span>' +
       '</button>';
-    }
+    });
     h += '</div>';
     body.innerHTML = h;
     var bk = el('qaBack');
