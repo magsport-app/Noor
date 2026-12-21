@@ -148,6 +148,13 @@ body:not(.inner) #btnMenu .menu-cap{display:block}
 .chip.chip-date .cdate{font-size:14px;font-weight:700;color:var(--gold-2);opacity:1;letter-spacing:.2px}
 .hero-label{position:relative;z-index:1;margin-top:18px;font-size:12.5px;color:var(--muted);letter-spacing:.6px}
 .hero-name{position:relative;z-index:1;font-family:var(--naskh);font-size:35px;font-weight:400;color:var(--gold-2);line-height:1.35;margin-top:2px;max-width:100%;overflow:visible;text-overflow:clip;white-space:nowrap}
+.hero-name-row{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:2px;min-width:0}
+.hero-name-row .hero-name{margin-top:0}
+.hero-adhan{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:5px;min-height:32px;padding:0 9px;border-radius:99px;border:1px solid var(--line);background:rgba(232,184,75,.09);color:var(--gold-2);font-family:inherit;font-size:11px;font-weight:700;-webkit-tap-highlight-color:transparent}
+.hero-adhan svg{width:15px;height:15px;flex:0 0 auto}
+.hero-adhan:active{transform:scale(.97)}
+.hero-adhan.playing{background:linear-gradient(180deg,var(--gold-2),#dfa93a);border-color:rgba(255,255,255,.32);color:#1b1408}
+@media (max-width:369px){.hero-name-row{gap:6px}.hero-adhan{padding:0 7px;font-size:10px}.hero-name{font-size:31px}}
 .hero-time{
   position:relative;z-index:1;display:flex;align-items:baseline;justify-content:center;gap:8px;
   font-size:64px;font-weight:700;line-height:1;letter-spacing:1px;margin:8px 0 4px;
@@ -2224,6 +2231,18 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
       <p class="src" style="margin-top:8px">التنبيه بيظهر والتطبيق مفتوح أو في الخلفية. لو قفلته تمامًا، النظام ممكن يمنع الإشعار.</p>
     </div>
     <div class="field">
+      <label class="lb">الأذان الصوتي</label>
+      <div class="adn-card">
+        <div class="swrow">
+          <span class="sw-lb">تشغيل الأذان وقت الصلاة، والتطبيق مفتوح</span>
+          <button class="sw" id="swAutoAdhan" type="button" role="switch" aria-checked="false" aria-label="تشغيل الأذان وقت الصلاة"><i></i></button>
+        </div>
+        <div class="adn-sep"></div>
+        <div class="swrow"><span class="sw-lb">صوت الأذان</span></div>
+        <div class="opts g2" id="adhanVoiceOpts"></div>
+      </div>
+    </div>
+    <div class="field">
       <label class="lb">إشعارات النظام</label>
       <button class="btn ghost" id="btnNotify">تفعيل الإشعارات</button>
     </div>
@@ -2322,7 +2341,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v166</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v167</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
     <button class="about-tanzil" id="aboutTanzil" type="button" aria-haspopup="dialog" aria-controls="tanzilSheet" aria-expanded="false">نص القرآن: مشروع تنزيل — tanzil.net — رخصة CC BY 3.0</button>
   </div>
@@ -2457,10 +2476,20 @@ var CITIES = [
 var DEF = {
   city: 'كفر الشيخ', lat: 31.1107, lon: 30.9388, tz: 'Africa/Cairo', place: 'كفر الشيخ',
   remind: 10, qsize: 24, notify: false, theme: 'night', qtheme: 'day',
-  adhRemind: false, adhSabah: '', adhMasaa: ''
+  autoAdhan: false, adhRemind: false, adhSabah: '', adhMasaa: ''
 };
 var S = load('noor.state', DEF);
 var ADH = load('noor.adhkar', { day: '' });
+var ADHAN_VOICES = [
+  { id: 'omar', n: 'عمر هشام العربي', file: 'audio/adhan-omar.mp3' },
+  { id: 'islamsobhi', n: 'إسلام صبحي', file: 'audio/adhan-islamsobhi.mp3' },
+  { id: 'qassas', n: 'محمد مروان قصاص', file: 'audio/adhan-qassas.mp3' },
+  { id: 'qatami', n: 'ناصر القطامي', file: 'audio/adhan-qatami.mp3' }
+];
+var ADHAN_VOICE_KEY = 'noor_adhan_voice';
+var ADHAN_AUDIO = null, ADHAN_PLAYING = false, ADHAN_AUTOMATIC = false, ADHAN_RUN = 0, ADHAN_FAILED_RUN = 0;
+var ADHAN_AUTO_LAST = Date.now();
+var CHIME_CONTEXTS = [];
 
 function load(k, def) {
   try { var v = JSON.parse(localStorage.getItem(k)); if (v && typeof v === 'object') return Object.assign({}, def, v); } catch (e) {}
@@ -2700,6 +2729,88 @@ function wireHomeQibla() {
   if (place) place.onclick = openCityPicker;
 }
 
+function adhanVoice() {
+  var id = '';
+  try { id = localStorage.getItem(ADHAN_VOICE_KEY) || ''; } catch (e) {}
+  for (var i = 0; i < ADHAN_VOICES.length; i++) if (ADHAN_VOICES[i].id === id) return ADHAN_VOICES[i];
+  return ADHAN_VOICES[0];
+}
+function renderAdhanButton() {
+  var b = el('homeAdhan'); if (!b) return;
+  b.classList.toggle('playing', ADHAN_PLAYING);
+  b.setAttribute('aria-pressed', ADHAN_PLAYING ? 'true' : 'false');
+  b.setAttribute('aria-label', ADHAN_PLAYING ? 'إيقاف الأذان' : 'اسمع الأذان');
+  var icon = b.querySelector('svg'), label = b.querySelector('span');
+  if (icon) icon.innerHTML = ADHAN_PLAYING
+    ? '<path d="M7 9v6M11 9v6"/><path d="M15 10.5a2.1 2.1 0 0 1 0 3"/>'
+    : '<path d="M4 10v4h3l5 4V6l-5 4z"/><path d="M15 9a4 4 0 0 1 0 6M17.5 6.5a7.5 7.5 0 0 1 0 11"/>';
+  if (label) label.textContent = ADHAN_PLAYING ? 'إيقاف الأذان' : 'اسمع الأذان';
+}
+function stopAdhanAudio() {
+  ADHAN_RUN++;
+  if (ADHAN_AUDIO) {
+    try { ADHAN_AUDIO.pause(); ADHAN_AUDIO.currentTime = 0; } catch (e) {}
+  }
+  ADHAN_PLAYING = false; ADHAN_AUTOMATIC = false;
+  renderAdhanButton();
+}
+function adhanFailed(run, automatic) {
+  if (run !== ADHAN_RUN || ADHAN_FAILED_RUN === run) return;
+  ADHAN_FAILED_RUN = run;
+  ADHAN_PLAYING = false; ADHAN_AUTOMATIC = false;
+  if (ADHAN_AUDIO) { try { ADHAN_AUDIO.pause(); ADHAN_AUDIO.currentTime = 0; } catch (e) {} }
+  renderAdhanButton();
+  if (!automatic) toast('مش قادر أشغل الأذان دلوقتي');
+}
+function stopChimes() {
+  CHIME_CONTEXTS.forEach(function (ac) { try { ac.close(); } catch (e) {} });
+  CHIME_CONTEXTS = [];
+}
+function playAdhan(automatic) {
+  automatic = !!automatic;
+  if (ADHAN_PLAYING || (ADHAN_AUDIO && !ADHAN_AUDIO.paused)) {
+    if (automatic) return;
+    stopAdhanAudio(); return;
+  }
+  stopChimes();
+  if (typeof auStop === 'function') auStop();
+  if (ADHAN_AUDIO) { try { ADHAN_AUDIO.pause(); ADHAN_AUDIO.currentTime = 0; } catch (e) {} }
+  try { document.querySelectorAll('audio').forEach(function (a) { try { a.pause(); } catch (e) {} }); } catch (e) {}
+  var voice = adhanVoice();
+  if (!ADHAN_AUDIO) ADHAN_AUDIO = new Audio();
+  var a = ADHAN_AUDIO, run = ++ADHAN_RUN;
+  ADHAN_AUTOMATIC = automatic; ADHAN_PLAYING = true;
+  a.preload = 'none'; a.src = voice.file;
+  a.onended = function () { if (run === ADHAN_RUN) stopAdhanAudio(); };
+  a.onerror = function () { adhanFailed(run, automatic); };
+  renderAdhanButton();
+  try {
+    var p = a.play();
+    if (p && p.then) p.then(function () {
+      if (run === ADHAN_RUN) { ADHAN_PLAYING = true; renderAdhanButton(); }
+    }).catch(function () { adhanFailed(run, automatic); });
+  } catch (e) { adhanFailed(run, automatic); }
+}
+function setAdhanVoice(id) {
+  var voice = null;
+  ADHAN_VOICES.forEach(function (v) { if (v.id === id) voice = v; });
+  if (!voice) return;
+  if (ADHAN_PLAYING) stopAdhanAudio();
+  try { localStorage.setItem(ADHAN_VOICE_KEY, id); } catch (e) {}
+  renderSettings();
+}
+function toggleAutoAdhan() {
+  S.autoAdhan = !S.autoAdhan; ADHAN_AUTO_LAST = Date.now(); saveState();
+  if (!S.autoAdhan && ADHAN_AUTOMATIC) stopAdhanAudio();
+  renderSettings(); renderHero();
+  toast(S.autoAdhan ? 'اتفعّل الأذان الصوتي وقت الصلاة' : 'اتوقف الأذان الصوتي التلقائي');
+}
+function wireHomeAdhan() {
+  var b = el('homeAdhan'); if (!b) return;
+  b.onclick = function () { playAdhan(false); };
+  renderAdhanButton();
+}
+
 function renderHero() {
   var sc = nowSchedule(), n = sc.next;
   if (!n || !n.at || isNaN(n.at.getTime())) {
@@ -2719,7 +2830,10 @@ function renderHero() {
   el('hero').innerHTML = corners() +
     heroTopHtml() +
     '<div class="hero-label">الصلاة القادمة' + (hcalIsTomorrow(n.at) ? ' (بكرة)' : '') + '</div>' +
-    '<div class="hero-name">' + esc(n.name || 'الصلاة') + '</div>' +
+    '<div class="hero-name-row"><div class="hero-name">' + esc(n.name || 'الصلاة') + '</div>' +
+      '<button class="hero-adhan" id="homeAdhan" type="button" aria-pressed="false" aria-label="اسمع الأذان">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6l-5 4z"/><path d="M15 9a4 4 0 0 1 0 6M17.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>اسمع الأذان</span></button>' +
+    '</div>' +
     '<div class="hero-time"><span class="ht-main">' + esc(t[0]) + '</span><small>' + esc(t[1]) + '</small></div>' +
     '<div class="hero-count"><span>باقي</span><b id="cd">' + fmtClock(diff) + '</b></div>' +
     '<div class="bar"><i id="heroBar" style="width:' + pct.toFixed(1) + '%"></i>' +
@@ -2729,6 +2843,7 @@ function renderHero() {
       '<span>' + (S.remind > 0 ? 'التنبيه قبل الأذان بـ ' + S.remind + ' دقايق' : 'التنبيه قبل الأذان متوقف') + '</span>' +
     '</div>';
   wireHomeQibla();
+  wireHomeAdhan();
   fitHeroTime();
 }
 
@@ -4049,6 +4164,22 @@ function renderSettings() {
   el('remindOpts').querySelectorAll('[data-rem]').forEach(function (b) {
     b.onclick = function () { S.remind = +b.dataset.rem; saveState(); renderSettings(); renderHero(); };
   });
+  var auto = el('swAutoAdhan');
+  if (auto) {
+    auto.classList.toggle('on', !!S.autoAdhan);
+    auto.setAttribute('aria-checked', S.autoAdhan ? 'true' : 'false');
+    auto.onclick = toggleAutoAdhan;
+  }
+  var voiceOpts = el('adhanVoiceOpts'), selectedVoice = adhanVoice().id;
+  if (voiceOpts) {
+    voiceOpts.className = 'opts g2c';
+    voiceOpts.innerHTML = ADHAN_VOICES.map(function (v) {
+      return '<button class="opt' + (v.id === selectedVoice ? ' on' : '') + '" type="button" data-adhan-voice="' + esc(v.id) + '">' + esc(v.n) + '</button>';
+    }).join('');
+    voiceOpts.querySelectorAll('[data-adhan-voice]').forEach(function (b) {
+      b.onclick = function () { setAdhanVoice(b.getAttribute('data-adhan-voice')); };
+    });
+  }
   var to = '', tcur = S.theme || 'night';
   QTHEMES.forEach(function (t) {
     to += '<button class="opt' + (tcur === t[0] ? ' on' : '') + '" data-th="' + t[0] + '">' + t[1] + '</button>';
@@ -4095,6 +4226,7 @@ function chime() {
   try {
     var C = window.AudioContext || window.webkitAudioContext; if (!C) return;
     var ac = new C(), t = ac.currentTime;
+    CHIME_CONTEXTS.push(ac);
     [660, 880].forEach(function (f, i) {
       var o = ac.createOscillator(), g = ac.createGain();
       o.type = 'sine'; o.frequency.value = f;
@@ -4103,13 +4235,16 @@ function chime() {
       g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.22 + 0.5);
       o.connect(g); g.connect(ac.destination); o.start(t + i * 0.22); o.stop(t + i * 0.22 + 0.55);
     });
-    setTimeout(function () { try { ac.close(); } catch (e) {} }, 1400);
+    setTimeout(function () {
+      try { ac.close(); } catch (e) {}
+      var i = CHIME_CONTEXTS.indexOf(ac); if (i >= 0) CHIME_CONTEXTS.splice(i, 1);
+    }, 1400);
   } catch (e) {}
 }
-function showNotify(title, body) {
+function showNotify(title, body, silent) {
   try {
     if (!('Notification' in window) || Notification.permission !== 'granted') return;
-    var opts = { body: body, icon: './icons/notification-icon-192.png', badge: './icons/badge-96.png', dir: 'rtl', lang: 'ar', tag: 'noor-adhan' };
+    var opts = { body: body, icon: './icons/notification-icon-192.png', badge: './icons/badge-96.png', dir: 'rtl', lang: 'ar', tag: 'noor-adhan', silent: !!silent };
     if (navigator.serviceWorker && navigator.serviceWorker.controller) {
       navigator.serviceWorker.ready.then(function (r) { r.showNotification(title, opts); }).catch(function () {});
     } else { new Notification(title, opts); }
@@ -4129,16 +4264,28 @@ function checkReminder() {
   var k1 = d + ':' + n.k + ':pre', k2 = d + ':' + n.k + ':now';
   if (diff > 0 && diff <= S.remind * 60000 && !fired[k1]) {
     fired[k1] = 1; save('noor.fired', fired);
-    showNotify('أذان ' + n.name + ' ' + fmtTime(n.at), 'باقي ' + S.remind + ' دقايق على الأذان');
+    showNotify('أذان ' + n.name + ' ' + fmtTime(n.at), 'باقي ' + S.remind + ' دقايق على الأذان', !!S.autoAdhan);
     toast('باقي ' + S.remind + ' دقايق على أذان ' + n.name);
-    chime();
+    if (!S.autoAdhan) chime();
   }
   if (diff <= 0 && diff > -120000 && !fired[k2]) {
     fired[k2] = 1; save('noor.fired', fired);
-    showNotify('حان الآن أذان ' + n.name, fmtTime(n.at) + ' — ' + S.place);
+    showNotify('حان الآن أذان ' + n.name, fmtTime(n.at) + ' — ' + S.place, !!S.autoAdhan);
     toast('حان الآن أذان ' + n.name);
-    chime();
+    if (!S.autoAdhan) chime();
   }
+}
+function checkAutoAdhan(now) {
+  var from = ADHAN_AUTO_LAST; ADHAN_AUTO_LAST = now;
+  if (!S.autoAdhan || !from) return;
+  var p = lastPrayer();
+  if (!p || !p.at) return;
+  var at = p.at.getTime();
+  if (at <= from || at > now || now - at > 120000) return;
+  var key = todayKey() + ':' + p.k + ':auto-adhan';
+  if (fired[key]) return;
+  fired[key] = 1; save('noor.fired', fired);
+  playAdhan(true);
 }
 /* ---------- عالج نفسك بالقرآن ---------- */
 /* بنية القسم: قائمة أبواب (HEAL_CATS)، كل باب فيه بطاقات.
@@ -6889,6 +7036,7 @@ function auEnsureSurah(it) {
 }
 
 function auLoad(i, autoplay, offset) {
+  if (typeof stopAdhanAudio === 'function') stopAdhanAudio();
   if (!AU_AUDIO) AU_AUDIO = new Audio();
   var it = AU.list[i];
   if (!it) { auFinish(); return; }
@@ -6947,6 +7095,7 @@ function auToggle() {
   if (AU.playing) { try { a.pause(); } catch (e) {} AU.playing = false; auRender(); }
   else {
     if (!a.src) { auLoad(AU.i, true); return; }
+    if (typeof stopAdhanAudio === 'function') stopAdhanAudio();
     var p = a.play();
     if (p && p.then) p.then(function () { AU.playing = true; auRender(); }).catch(function () { auLoad(AU.i, true); });
     else { AU.playing = true; auRender(); }
@@ -8569,6 +8718,7 @@ function closeSheet() { el('sheet').classList.remove('open'); }
 /* ---------- tick ---------- */
 var lastKey = '', lastDay = '';
 function tick() {
+  checkAutoAdhan(Date.now());
   var sc = nowSchedule(), n = sc.next;
   if (!n || !n.at) return;
   var now = Date.now(), diff = n.at.getTime() - now;
