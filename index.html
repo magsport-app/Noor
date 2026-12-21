@@ -132,6 +132,10 @@ body:not(.inner) #btnMenu .menu-cap{display:block}
 .hero-top .chip.chip-date .cdate{font-size:11px;white-space:nowrap}
 .hero-top .chip-qibla{cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
 .hero-top .chip-qibla:active{transform:scale(.97)}
+.hero-top .chip-place{cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.hero-top .chip-place:active{transform:scale(.97)}
+.hero-top .chip-place:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+.city-sheet .panel{max-height:88dvh}
 .chip{
   display:inline-flex;flex-direction:row;direction:rtl;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;
   background:rgba(232,184,75,.10);border:1px solid var(--line-soft);font-size:12px;color:var(--gold-2);
@@ -207,6 +211,9 @@ body:not(.inner) #btnMenu .menu-cap{display:block}
 .prow .ptm small{font-size:13px;font-weight:600;color:var(--gold)}
 .prow .pbell{width:26px;height:26px;padding:0;border:0;background:none;color:var(--gold);opacity:.9;display:grid;place-items:center}
 .prow .pbell svg{width:21px;height:21px}
+.prow .pbell.on{opacity:1}
+.prow .pbell:disabled{cursor:default;opacity:.48}
+.prow .pbell:active:not(:disabled){transform:scale(.92)}
 .prow.next{border-color:rgba(232,184,75,.92);box-shadow:0 0 0 1px rgba(232,184,75,.2),0 0 22px rgba(232,184,75,.18),inset 0 0 26px rgba(232,184,75,.07)}
 .prow.past{opacity:.74}
 .pgap{display:grid;place-items:center;margin:2px 0 0;color:rgba(232,184,75,.5)}
@@ -546,6 +553,7 @@ body.qmode .subbar{border-top-color:rgba(232,184,75,.09)}
 .sw:disabled{opacity:.45}
 .cities{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:210px;overflow-y:auto;padding-inline-end:2px}
 .cities .opt{text-align:center}
+.city-sheet .cities.hero-city-list{grid-template-columns:repeat(3,minmax(0,1fr));max-height:min(60dvh,500px)}
 .src{font-size:11.5px;color:var(--muted-2);line-height:1.95}
 .src b{color:var(--muted)}
 .src-note{display:block;margin-top:7px;padding-top:7px;border-top:1px solid var(--line-faint);opacity:.86}
@@ -2202,14 +2210,6 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="grip"></div>
     <h3>الإعدادات</h3>
     <div class="sub">الموقع والتنبيهات وخط المصحف</div>
-    <div class="field">
-      <label class="lb">المدينة</label>
-      <div class="cities" id="cityList"></div>
-      <button class="btn ghost" id="btnGeo" style="margin-top:8px">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-        استخدم موقعي الحالي
-      </button>
-    </div>
     <hr class="sep">
     <div class="field">
       <label class="lb">تنبيه قبل الأذان (بالدقايق)</label>
@@ -2280,6 +2280,26 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
   </div>
 </div>
 
+<div class="sheet city-sheet" id="heroCitySheet" aria-hidden="true">
+  <div class="scrim" data-city-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="heroCityTitle">
+    <button class="sback sheet-back" id="heroCityBack" type="button" aria-label="إغلاق اختيار المدينة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <div class="grip"></div>
+    <h3 id="heroCityTitle">اختار المدينة</h3>
+    <div class="sub">اختار مدينتك لتحديث مواقيت الصلاة</div>
+    <div class="field">
+      <label class="lb">المدينة</label>
+      <div class="cities hero-city-list" id="heroCityList"></div>
+      <button class="btn ghost" id="heroBtnGeo" type="button" style="margin-top:8px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        استخدم موقعي الحالي
+      </button>
+    </div>
+  </div>
+</div>
+
 <div class="sheet" id="hijriSheet" aria-hidden="true">
   <div class="scrim" data-hclose></div>
   <div class="panel">
@@ -2314,7 +2334,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v157</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v158</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
   </div>
 </div>
@@ -2425,7 +2445,7 @@ var CITIES = [
 ];
 
 var DEF = {
-  city: 'المنصورة', lat: 31.0409, lon: 31.3785, tz: 'Africa/Cairo', place: 'المنصورة',
+  city: 'كفر الشيخ', lat: 31.1107, lon: 30.9388, tz: 'Africa/Cairo', place: 'كفر الشيخ',
   remind: 10, qsize: 24, notify: false, theme: 'night', qtheme: 'day',
   adhRemind: false, adhSabah: '', adhMasaa: ''
 };
@@ -2650,6 +2670,7 @@ function icon(k) {
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[k] || ICONS.dhuhr) + '</svg>';
 }
 var BELL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>';
+var BELL_ON = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8z"/><path d="M10.3 21a2 2 0 0 0 3.4 0" fill="none"/></svg>';
 function corners() {
   return '<span class="cn cn1"></span><span class="cn cn2"></span><span class="cn cn3"></span><span class="cn cn4"></span>';
 }
@@ -2657,7 +2678,7 @@ function corners() {
 var QIBLA_ICON_PATH = '<path d="M12 1.9l2.7 1.5h3.1v3.1l1.5 2.7-1.5 2.7v3.1h-3.1L12 16.5l-2.7-1.5H6.2v-3.1L4.7 9.2l1.5-2.7V3.4h3.1z" opacity=".5"/><path d="M12 6.6l4.6 2.1v6.1L12 16.9l-4.6-2.1V8.7z"/><path d="M7.4 8.7L12 10.8l4.6-2.1"/><path d="M12 10.8v6.1"/>';
 function heroTopHtml() {
   return '<div class="hero-top">' +
-    '<span class="chip" dir="rtl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b class="cplace" dir="rtl">' + esc(S.place) + '</b></span>' +
+    '<button class="chip chip-place" id="homeCity" type="button" dir="rtl" aria-haspopup="dialog" aria-controls="heroCitySheet" aria-label="اختيار المدينة: ' + esc(S.place) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b class="cplace" dir="rtl">' + esc(S.place) + '</b></button>' +
     '<span class="chip chip-date" dir="rtl"><span class="cdate" dir="rtl">' + esc(arDigits(hijri(new Date()))) + '</span></span>' +
     '<button class="chip chip-qibla" id="homeQibla" type="button" aria-label="القبلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + QIBLA_ICON_PATH + '</svg><span>القبلة</span></button>' +
   '</div>';
@@ -2665,6 +2686,8 @@ function heroTopHtml() {
 function wireHomeQibla() {
   var b = el('homeQibla');
   if (b) b.onclick = function () { go('qibla'); };
+  var place = el('homeCity');
+  if (place) place.onclick = openCityPicker;
 }
 
 function renderHero() {
@@ -2732,6 +2755,39 @@ function lastPrayer() {
   return null;
 }
 
+function prayerAdhanSelected(k) {
+  return !S.adhanNotify || S.adhanNotify[k] !== false;
+}
+function prayerAdhanOn(k) {
+  return PRAYERS.indexOf(k) >= 0 && pushOn() && pushSupported() && Notification.permission === 'granted' && prayerAdhanSelected(k);
+}
+function ensureAdhanPrefs(defaultOn) {
+  if (!S.adhanNotify || typeof S.adhanNotify !== 'object') S.adhanNotify = {};
+  PRAYERS.forEach(function (k) { if (typeof S.adhanNotify[k] !== 'boolean') S.adhanNotify[k] = !!defaultOn; });
+  return S.adhanNotify;
+}
+function togglePrayerAdhan(k) {
+  if (PRAYERS.indexOf(k) < 0) return;
+  var active = prayerAdhanOn(k);
+  var prefs = ensureAdhanPrefs(pushOn());
+  if (!pushOn() || !pushSupported() || Notification.permission !== 'granted') {
+    PRAYERS.forEach(function (x) { prefs[x] = false; });
+    prefs[k] = true;
+    saveState(); renderTimes(); pushEnable();
+    return;
+  }
+  var previous = prefs[k];
+  prefs[k] = !active;
+  var target = prefs[k];
+  saveState(); renderTimes();
+  toast(target ? 'اتفعّل تنبيه ' + (PRAY_NAMES[k] || '') : 'اتقفل تنبيه ' + (PRAY_NAMES[k] || ''));
+  pushRefresh(true).then(function (ok) {
+    if (!ok && pushOn() && S.adhanNotify && S.adhanNotify[k] === target) {
+      S.adhanNotify[k] = previous; saveState(); renderTimes();
+      toast('تعذر تحديث تنبيه الأذان، رجعته لحالته السابقة');
+    }
+  });
+}
 function renderTimes() {
   var sc = nowSchedule(), now = Date.now(), out = '';
   sc.today.forEach(function (p) {
@@ -2742,13 +2798,13 @@ function renderTimes() {
       '<span class="pico">' + icon(p.k) + '</span>' +
       '<span class="pnm">' + esc(p.name || 'الصلاة') + '</span>' +
       '<span class="ptm"><b>' + esc(t[0]) + '</b><small>' + esc(t[1] || '') + '</small></span>' +
-      '<button class="pbell" type="button" aria-label="تنبيه الأذان">' + BELL + '</button>' +
+      '<button class="pbell' + (prayerAdhanOn(p.k) ? ' on' : '') + '" type="button" data-prayer="' + p.k + '" aria-label="' + (PRAYERS.indexOf(p.k) >= 0 ? (prayerAdhanOn(p.k) ? 'إيقاف' : 'تشغيل') + ' تنبيه أذان ' + esc(p.name || '') : 'لا يوجد تنبيه أذان للشروق') + '" aria-pressed="' + (prayerAdhanOn(p.k) ? 'true' : 'false') + '"' + (PRAYERS.indexOf(p.k) >= 0 && !PUSH_REFRESHING && !PUSH_BUSY ? '' : ' disabled') + '>' + (prayerAdhanOn(p.k) ? BELL_ON : BELL) + '</button>' +
     '</div>';
   });
   out += '<div class="pgap" aria-hidden="true"><svg viewBox="0 0 44 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10l16-7 16 7"/></svg></div>';
   el('times').innerHTML = out;
-  el('times').querySelectorAll('.pbell').forEach(function (b) {
-    b.onclick = function (e) { e.stopPropagation(); if (typeof openSheet === 'function') openSheet(); };
+  el('times').querySelectorAll('.pbell[data-prayer]').forEach(function (b) {
+    b.onclick = function (e) { e.stopPropagation(); togglePrayerAdhan(b.dataset.prayer); };
   });
   el('methodCard').innerHTML =
     '<p class="src">المواقيت محسوبة على طريقة <b>الهيئة المصرية العامة للمساحة</b>: الفجر ١٩.٥°، العشاء ١٧.٥°، ' +
@@ -3973,19 +4029,6 @@ function updateQSizeLabel() {
 
 /* ---------- settings ---------- */
 function renderSettings() {
-  var cl = '';
-  CITIES.forEach(function (c) {
-    var on = c[0] === S.city && !S.geo;
-    cl += '<button class="opt' + (on ? ' on' : '') + '" data-city="' + c[0] + '">' + c[0] + '</button>';
-  });
-  el('cityList').innerHTML = cl;
-  el('cityList').querySelectorAll('[data-city]').forEach(function (b) {
-    b.onclick = function () {
-      var c = CITIES.filter(function (x) { return x[0] === b.dataset.city; })[0];
-      S.city = c[0]; S.place = c[0]; S.lat = c[1]; S.lon = c[2]; S.tz = 'Africa/Cairo'; S.geo = false;
-      saveState(); renderSettings(); renderAll(); if (typeof pushRefresh === 'function') pushRefresh(true); toast('تم تغيير المدينة إلى ' + c[0]);
-    };
-  });
   var ro = '';
   [0, 5, 10, 15, 20].forEach(function (m) {
     ro += '<button class="opt' + (S.remind === m ? ' on' : '') + '" data-rem="' + m + '">' + (m === 0 ? 'بدون' : m) + '</button>';
@@ -6843,7 +6886,7 @@ function pushSaveEndpoint(ep) { try { if (ep) localStorage.setItem(PUSH_EP, ep);
 /* بصمة الاشتراك + الإعدادات: بنبعت /subscribe بس لما البصمة تتغير.
    كل فتحة للتطبيق كانت بتبعت /subscribe من جديد، والسيرفر كان بيعمل سجل جديد كل مرة
    (وصلنا 16 سجل لنفس الاشتراك)، فبقى فيه فحص قبل الإرسال. */
-var PUSH_SIG = 'noor.push.sig', PUSH_REFRESHING = false;
+var PUSH_SIG = 'noor.push.sig', PUSH_REFRESHING = false, PUSH_REFRESH_PENDING = false, PUSH_REFRESH_PROMISE = null;
 function pushSavedSig() { try { return localStorage.getItem(PUSH_SIG) || ''; } catch (e) { return ''; } }
 function pushSaveSig(v) { try { if (v) localStorage.setItem(PUSH_SIG, v); else localStorage.removeItem(PUSH_SIG); } catch (e) {} }
 function pushBodyFor(sub) {
@@ -6920,7 +6963,7 @@ function adhTimes() {
 function pushDayTimes() {
   var sc = nowSchedule(), out = [];
   if (sc && sc.today) sc.today.forEach(function (p) {
-    if (PRAYERS.indexOf(p.k) < 0 || !p.at) return;
+    if (PRAYERS.indexOf(p.k) < 0 || !p.at || !prayerAdhanSelected(p.k)) return;
     out.push({ k: p.k, n: p.name || '', t: pushHHMM(p.at) });
   });
   if (S.adhRemind) {
@@ -7002,10 +7045,10 @@ function pushRender() {
 }
 function pushEnable() {
   if (!pushSupported()) { pushRender(); return toast('المتصفح مش بيدعم إشعارات النظام'); }
-  PUSH_BUSY = true; pushRender();
+  PUSH_BUSY = true; pushRender(); renderTimes();
   var ask = (Notification.permission === 'granted') ? Promise.resolve('granted') : Notification.requestPermission();
   ask.then(function (perm) {
-    if (perm !== 'granted') { PUSH_BUSY = false; pushRender(); return toast('الإشعارات مرفوضة — باقي التطبيق شغال عادي'); }
+    if (perm !== 'granted') { PUSH_BUSY = false; pushRender(); renderTimes(); return toast('الإشعارات مرفوضة — باقي التطبيق شغال عادي'); }
     return pushVapid().then(function (key) {
       var kb = pushKeyBytes(key);
       return navigator.serviceWorker.ready.then(function (reg) {
@@ -7024,23 +7067,24 @@ function pushEnable() {
       var b = pushBodyFor(sub), sig = pushSig(b);
       return pushPost('/subscribe', b).then(function () {
         pushSaveSig(sig);
-        return pushScheduleSync(b.subscription.endpoint, true).catch(function () {});
+        return pushScheduleSync(b.subscription.endpoint, true);
       });
     }).then(function () {
       try { navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (sub) { if (sub) pushSaveEndpoint(sub.endpoint); }); } catch (e) {}
       pushSave(true);
       PUSH_BUSY = false;
-      pushRender();
+      pushRender(); renderTimes();
       toast('تم تفعيل إشعارات الأذان');
     });
   }).catch(function () {
     PUSH_BUSY = false;
-    pushRender();
+    pushRender(); renderTimes();
     toast('مش قادر أفعّل الإشعارات دلوقتي — جرّب تاني');
   });
 }
 function pushDisable() {
   pushSave(false);
+  renderTimes();
   pushSaveEndpoint('');
   pushSaveSig('');
   PUSH_BUSY = false;
@@ -7069,21 +7113,34 @@ function pushTest() {
   });
 }
 function pushRefresh(force) {
-  if (!pushOn() || PUSH_REFRESHING) return;
+  if (!pushOn()) return Promise.resolve(false);
+  if (PUSH_REFRESHING) { PUSH_REFRESH_PENDING = true; return PUSH_REFRESH_PROMISE || Promise.resolve(false); }
   PUSH_REFRESHING = true;
-  navigator.serviceWorker.ready.then(function (reg) {
+  renderTimes();
+  var run = navigator.serviceWorker.ready.then(function (reg) {
     return reg.pushManager.getSubscription();
   }).then(function (sub) {
-    if (!sub) { pushSave(false); pushSaveSig(''); pushRender(); return; }
+    if (!sub) { pushSave(false); pushSaveSig(''); pushRender(); renderTimes(); return false; }
     var saved = pushSavedEndpoint();
     if (saved && saved !== sub.endpoint) pushUnsubOld(saved);
     pushSaveEndpoint(sub.endpoint);
     var b = pushBodyFor(sub), sig = pushSig(b);
     var subStep = (sig === pushSavedSig()) ? Promise.resolve() : pushPost('/subscribe', b).then(function () { pushSaveSig(sig); });
     return subStep.then(function () {
-      return pushScheduleSync(b.subscription.endpoint, !!force).catch(function () {});
+      return pushScheduleSync(b.subscription.endpoint, !!force).then(function () { return true; });
     });
-  }).catch(function () {}).then(function () { PUSH_REFRESHING = false; });
+  }).catch(function () { return false; }).then(function (ok) {
+    PUSH_REFRESHING = false; PUSH_REFRESH_PROMISE = null;
+    if (PUSH_REFRESH_PENDING && pushOn()) {
+      PUSH_REFRESH_PENDING = false;
+      return pushRefresh(true).then(function (nextOk) { renderTimes(); return !!ok && !!nextOk; });
+    }
+    PUSH_REFRESH_PENDING = false;
+    renderTimes();
+    return !!ok;
+  });
+  PUSH_REFRESH_PROMISE = run;
+  return run;
 }
 function pushToggle() { if (pushOn()) pushDisable(); else pushEnable(); }
 
@@ -8226,7 +8283,40 @@ function renderAll() {
 }
 
 /* ---------- geolocation ---------- */
-function useGeo() {
+function renderHeroCityPicker() {
+  var list = el('heroCityList');
+  if (!list) return;
+  var html = '';
+  CITIES.forEach(function (c) {
+    var on = c[0] === S.city && !S.geo;
+    html += '<button class="opt' + (on ? ' on' : '') + '" type="button" data-home-city="' + esc(c[0]) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(c[0]) + '</button>';
+  });
+  list.innerHTML = html;
+  list.querySelectorAll('[data-home-city]').forEach(function (b) {
+    b.onclick = function () {
+      var c = CITIES.filter(function (x) { return x[0] === b.dataset.homeCity; })[0];
+      if (!c) return;
+      S.city = c[0]; S.place = c[0]; S.lat = c[1]; S.lon = c[2]; S.tz = 'Africa/Cairo'; S.geo = false;
+      saveState(); renderSettings(); renderAll(); closeCityPicker();
+      if (typeof pushRefresh === 'function') pushRefresh(true);
+      toast('تم تغيير المدينة إلى ' + c[0]);
+    };
+  });
+}
+function openCityPicker() {
+  renderHeroCityPicker();
+  var s = el('heroCitySheet');
+  if (!s) return;
+  s.classList.add('open'); s.setAttribute('aria-hidden', 'false');
+  var selected = s.querySelector('.hero-city-list .opt.on');
+  if (selected) selected.focus({ preventScroll: true });
+}
+function closeCityPicker() {
+  var s = el('heroCitySheet');
+  if (!s) return;
+  s.classList.remove('open'); s.setAttribute('aria-hidden', 'true');
+}
+function useGeo(fromCityPicker) {
   if (!navigator.geolocation) return toast('الجهاز مش بيدعم تحديد الموقع');
   toast('بجيب موقعك الحالي...');
   navigator.geolocation.getCurrentPosition(function (pos) {
@@ -8236,7 +8326,7 @@ function useGeo() {
     S.city = '';
     S.geo = true;
     try { S.tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Cairo'; } catch (e) {}
-    saveState(); renderSettings(); renderAll(); closeSheet(); if (typeof pushRefresh === 'function') pushRefresh(true);
+    saveState(); renderSettings(); renderAll(); if (fromCityPicker) closeCityPicker(); else closeSheet(); if (typeof pushRefresh === 'function') pushRefresh(true);
     toast('تم استخدام موقعك الحالي');
   }, function () {
     toast('مش قادر أجيب الموقع — اختار المدينة يدويًا');
@@ -8301,10 +8391,15 @@ function boot() {
     if (c) openHijriSheet();
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { if (!backOne()) { closeDrawer(); closeSheet(); } }
+    if (e.key === 'Escape') {
+      if (el('heroCitySheet') && el('heroCitySheet').classList.contains('open')) { closeCityPicker(); return; }
+      if (!backOne()) { closeDrawer(); closeSheet(); }
+    }
   });
   el('sheet').querySelectorAll('[data-close]').forEach(function (x) { x.onclick = closeSheet; });
-  el('btnGeo').onclick = useGeo;
+  el('heroCityBack').onclick = closeCityPicker;
+  el('heroCitySheet').querySelectorAll('[data-city-close]').forEach(function (x) { x.onclick = closeCityPicker; });
+  el('heroBtnGeo').onclick = function () { useGeo(true); };
   el('btnNotify').onclick = askNotify;
   if (el('swPush')) el('swPush').onclick = function () { pushToggle(); };
   if (el('btnPushTest')) el('btnPushTest').onclick = function () { pushTest(); };
