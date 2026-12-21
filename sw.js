@@ -1,6 +1,6 @@
-const CACHE = 'noor-v148';
+const CACHE = 'noor-v149';
 const AUDIO_CACHE = 'noor-audio-v1';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './fonts/KFGQPC-HAFS.ttf', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/notif-96.png'];
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './fonts/KFGQPC-HAFS.ttf', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/notif-96.png', './icons/badge-96.png'];
 self.addEventListener('install', function (e) {
   /* الإصدار الجديد بياخد المكان على طول، والملفات بتتجاب من الشبكة مش من كاش المتصفح */
   self.skipWaiting();
@@ -65,8 +65,14 @@ self.addEventListener('push', function (e) {
     tag: d.tag || 'noor-adhan',
     renotify: true,
     requireInteraction: false,
-    icon: d.icon || './icons/icon-192.png',
-    badge: d.badge || './icons/notif-96.png',
+    /* أيقونات الإشعار بروابط مطلقة: أندرويد بيرسم أيقونة الشريط (badge) كصورة وحيدة اللون،
+       ولو الرابط نسبي أو الصورة مش موجودة بيطلع مربع أبيض */
+    icon: (function () {
+      var i = d.icon || '';
+      if (/^https?:\/\//i.test(i)) return i;
+      return new URL('./icons/icon-192.png', self.registration.scope).href;
+    })(),
+    badge: new URL('./icons/badge-96.png', self.registration.scope).href,
     vibrate: [200, 100, 200, 100, 260],
     silent: false,
     lang: 'ar',

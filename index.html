@@ -2211,7 +2211,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v148</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v149</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
   </div>
 </div>
@@ -3934,7 +3934,7 @@ function chime() {
 function showNotify(title, body) {
   try {
     if (!('Notification' in window) || Notification.permission !== 'granted') return;
-    var opts = { body: body, icon: './icons/icon-192.png', badge: './icons/notif-96.png', dir: 'rtl', lang: 'ar', tag: 'noor-adhan' };
+    var opts = { body: body, icon: './icons/icon-192.png', badge: './icons/badge-96.png', dir: 'rtl', lang: 'ar', tag: 'noor-adhan' };
     if (navigator.serviceWorker && navigator.serviceWorker.controller) {
       navigator.serviceWorker.ready.then(function (r) { r.showNotification(title, opts); }).catch(function () {});
     } else { new Notification(title, opts); }
@@ -6710,6 +6710,21 @@ function pushKeyBytes(key) {
 function pushApi(path) { return String(PUSH_CFG.worker).replace(/\/+$/, '') + path; }
 function pushSavedEndpoint() { try { return localStorage.getItem(PUSH_EP) || ''; } catch (e) { return ''; } }
 function pushSaveEndpoint(ep) { try { if (ep) localStorage.setItem(PUSH_EP, ep); else localStorage.removeItem(PUSH_EP); } catch (e) {} }
+/* بصمة الاشتراك + الإعدادات: بنبعت /subscribe بس لما البصمة تتغير.
+   كل فتحة للتطبيق كانت بتبعت /subscribe من جديد، والسيرفر كان بيعمل سجل جديد كل مرة
+   (وصلنا 16 سجل لنفس الاشتراك)، فبقى فيه فحص قبل الإرسال. */
+var PUSH_SIG = 'noor.push.sig', PUSH_REFRESHING = false;
+function pushSavedSig() { try { return localStorage.getItem(PUSH_SIG) || ''; } catch (e) { return ''; } }
+function pushSaveSig(v) { try { if (v) localStorage.setItem(PUSH_SIG, v); else localStorage.removeItem(PUSH_SIG); } catch (e) {} }
+function pushBodyFor(sub) {
+  var j = sub.toJSON(), b = pushWhere();
+  b.subscription = { endpoint: j.endpoint, keys: { p256dh: j.keys.p256dh, auth: j.keys.auth } };
+  return b;
+}
+function pushSig(b) {
+  var s = b.subscription || {}, k = s.keys || {};
+  return [s.endpoint || '', k.p256dh || '', k.auth || '', b.tz || '', b.lat, b.lon, b.method || '', b.preMinutes].join('|');
+}
 function pushUnsubOld(ep) { if (!ep) return; try { pushPost('/unsubscribe', { endpoint: ep }).catch(function () {}); } catch (e) {} }
 function pushKeySame(sub, kb) {
   try {
@@ -6866,20 +6881,20 @@ function pushEnable() {
       return navigator.serviceWorker.ready.then(function (reg) {
         return reg.pushManager.getSubscription().then(function (sub) {
           if (!sub) return { sub: null };
-          if (pushKeySame(sub, kb)) return { sub: sub };
+          if (pushKeySame(sub, kb)) return { sub: sub };   /* اشتراك شغال بنفس المفتاح: بنعيد استخدامه زي ما هو */
           var oldEp = sub.endpoint;
+          pushUnsubOld(oldEp);                              /* نسجّل القديم عند السيرفر قبل ما نشيله من الجهاز */
           return sub.unsubscribe().then(function () { return { sub: null, oldEp: oldEp }; });
         }).then(function (r) {
-          if (r.oldEp) pushUnsubOld(r.oldEp);
           if (r.sub) return r.sub;
           return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: kb });
         });
       });
     }).then(function (sub) {
-      var j = sub.toJSON(), b = pushWhere();
-      b.subscription = { endpoint: j.endpoint, keys: { p256dh: j.keys.p256dh, auth: j.keys.auth } };
+      var b = pushBodyFor(sub), sig = pushSig(b);
       return pushPost('/subscribe', b).then(function () {
-        return pushScheduleSync(j.endpoint, true).catch(function () {});
+        pushSaveSig(sig);
+        return pushScheduleSync(b.subscription.endpoint, true).catch(function () {});
       });
     }).then(function () {
       try { navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (sub) { if (sub) pushSaveEndpoint(sub.endpoint); }); } catch (e) {}
@@ -6897,6 +6912,7 @@ function pushEnable() {
 function pushDisable() {
   pushSave(false);
   pushSaveEndpoint('');
+  pushSaveSig('');
   PUSH_BUSY = false;
   pushRender();
   toast('اتقفلت إشعارات الأذان');
@@ -6923,20 +6939,21 @@ function pushTest() {
   });
 }
 function pushRefresh(force) {
-  if (!pushOn()) return;
+  if (!pushOn() || PUSH_REFRESHING) return;
+  PUSH_REFRESHING = true;
   navigator.serviceWorker.ready.then(function (reg) {
     return reg.pushManager.getSubscription();
   }).then(function (sub) {
-    if (!sub) { pushSave(false); pushRender(); return; }
+    if (!sub) { pushSave(false); pushSaveSig(''); pushRender(); return; }
     var saved = pushSavedEndpoint();
     if (saved && saved !== sub.endpoint) pushUnsubOld(saved);
     pushSaveEndpoint(sub.endpoint);
-    var j = sub.toJSON(), b = pushWhere();
-    b.subscription = { endpoint: j.endpoint, keys: { p256dh: j.keys.p256dh, auth: j.keys.auth } };
-    return pushPost('/subscribe', b).then(function () {
-      return pushScheduleSync(j.endpoint, !!force).catch(function () {});
+    var b = pushBodyFor(sub), sig = pushSig(b);
+    var subStep = (sig === pushSavedSig()) ? Promise.resolve() : pushPost('/subscribe', b).then(function () { pushSaveSig(sig); });
+    return subStep.then(function () {
+      return pushScheduleSync(b.subscription.endpoint, !!force).catch(function () {});
     });
-  }).catch(function () {});
+  }).catch(function () {}).then(function () { PUSH_REFRESHING = false; });
 }
 function pushToggle() { if (pushOn()) pushDisable(); else pushEnable(); }
 
