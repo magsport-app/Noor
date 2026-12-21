@@ -1,4 +1,4 @@
-const CACHE = 'noor-v160';
+const CACHE = 'noor-v161';
 const AUDIO_CACHE = 'noor-audio-v1';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './fonts/KFGQPC-HAFS.ttf', './icons/header-mark.png', './icons/notification-icon-192.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/notif-96.png', './icons/badge-96.png'];
 self.addEventListener('install', function (e) {
