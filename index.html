@@ -1508,17 +1508,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
       </button>
     </div>
     <div class="brand">
-      <svg class="mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="mg" x1="10" y1="8" x2="52" y2="58" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#f6efdc"/><stop offset=".45" stop-color="#edc76a"/><stop offset="1" stop-color="#b78e3e"/>
-          </linearGradient>
-          <mask id="mc"><rect width="64" height="64" fill="#fff"/><circle cx="44" cy="26" r="20.5" fill="#000"/></mask>
-        </defs>
-        <circle cx="30" cy="34" r="24" fill="url(#mg)" mask="url(#mc)"/>
-        <circle cx="30" cy="34" r="24" fill="none" stroke="#f5c542" stroke-opacity=".3" stroke-width=".7" mask="url(#mc)"/>
-        <path d="M48 11l1.9 4.8 5 .4-3.9 3.3 1.2 4.9-4.2-2.6-4.2 2.6 1.2-4.9-3.9-3.3 5-.4z" fill="#f5c542"/>
-      </svg>
+      <img class="mark" src="./icons/header-mark.png" alt="" aria-hidden="true">
       <div>
         <b class="lat">ISLAMIC</b>
         <span id="hijri">تذكّروا صغيري بدعوة</span>
@@ -2334,7 +2324,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v159</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v160</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
   </div>
 </div>
@@ -4107,7 +4097,7 @@ function chime() {
 function showNotify(title, body) {
   try {
     if (!('Notification' in window) || Notification.permission !== 'granted') return;
-    var opts = { body: body, icon: './icons/icon-192.png', badge: './icons/badge-96.png', dir: 'rtl', lang: 'ar', tag: 'noor-adhan' };
+    var opts = { body: body, icon: './icons/notification-icon-192.png', badge: './icons/badge-96.png', dir: 'rtl', lang: 'ar', tag: 'noor-adhan' };
     if (navigator.serviceWorker && navigator.serviceWorker.controller) {
       navigator.serviceWorker.ready.then(function (r) { r.showNotification(title, opts); }).catch(function () {});
     } else { new Notification(title, opts); }
