@@ -513,6 +513,14 @@ body.qmode .subbar{border-top-color:rgba(232,184,75,.09)}
 .adn-state.on{color:var(--gold-2)}
 .adn-state.warn{color:#e6a94a}
 .adn-note{margin-top:6px;font-size:11.5px;line-height:1.9;color:var(--muted-2)}
+.adn-sep{height:1px;background:var(--line-faint);margin:14px 0 12px}
+.adn-times{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.adn-t{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 9px;
+  border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line-faint)}
+.adn-t span{font-size:12px;color:var(--text);opacity:.9;flex:0 0 auto}
+.adn-t input[type="time"]{background:none;border:0;color:var(--gold-2);font-size:14.5px;font-weight:700;
+  font-variant-numeric:tabular-nums;font-family:inherit;text-align:center;width:124px;min-width:0;padding:0}
+.adn-t input[type="time"]:disabled{opacity:.45}
 .adn-list{margin-top:10px;border-top:1px solid var(--line-faint);padding-top:6px}
 .adn-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 2px;border-bottom:1px solid var(--line-faint)}
 .adn-row:last-child{border-bottom:0}
@@ -2119,6 +2127,15 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
         <p class="adn-state" id="pushState">الحالة: متوقف</p>
         <p class="src adn-note" id="pushNote"></p>
         <button class="btn ghost" id="btnPushTest" type="button" style="margin-top:10px">جرّب إشعار</button>
+        <div class="adn-sep"></div>
+        <div class="swrow">
+          <span class="sw-lb">تذكير أذكار الصباح والمساء</span>
+          <button class="sw" id="swAdh" type="button" role="switch" aria-checked="false" aria-label="تذكير أذكار الصباح والمساء"><i></i></button>
+        </div>
+        <div class="adn-times" id="adhTimeRow">
+          <label class="adn-t"><span>الصباح</span><input type="time" id="adhSabah" value="06:00" step="60"></label>
+          <label class="adn-t"><span>المساء</span><input type="time" id="adhMasaa" value="16:30" step="60"></label>
+        </div>
       </div>
     </div>
     <hr class="sep">
@@ -2194,7 +2211,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v147</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v148</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
   </div>
 </div>
@@ -2306,7 +2323,8 @@ var CITIES = [
 
 var DEF = {
   city: 'المنصورة', lat: 31.0409, lon: 31.3785, tz: 'Africa/Cairo', place: 'المنصورة',
-  remind: 10, qsize: 24, notify: false, theme: 'night', qtheme: 'day'
+  remind: 10, qsize: 24, notify: false, theme: 'night', qtheme: 'day',
+  adhRemind: false, adhSabah: '', adhMasaa: ''
 };
 var S = load('noor.state', DEF);
 var ADH = load('noor.adhkar', { day: '' });
@@ -6730,18 +6748,71 @@ function pushWhere() {
     preMinutes: Math.max(0, +(S.remind || 0))
   };
 }
+/* HH:MM بتوقيت المدينة */
+function pushHHMM(dt) {
+  var q = tzParts(new Date(dt.getTime() + 30000), { hour: '2-digit', minute: '2-digit' });
+  var h = parseInt(q.hour, 10) % 24, mi = String(q.minute);
+  if (mi.length < 2) mi = '0' + mi;
+  return (h < 10 ? '0' : '') + h + ':' + mi;
+}
+/* وقت الصلاة + نص ساعة، ولو المستخدم ظبط وقت بنفسه بنحترمه */
+function adhDefaults() {
+  var sc = nowSchedule(), fajr = null, asr = null;
+  if (sc && sc.today) sc.today.forEach(function (p) {
+    if (p.k === 'fajr') fajr = p.at;
+    if (p.k === 'asr') asr = p.at;
+  });
+  var out = { sabah: '', masaa: '' };
+  if (fajr) out.sabah = pushHHMM(new Date(fajr.getTime() + 30 * 60000));
+  if (asr) out.masaa = pushHHMM(new Date(asr.getTime() + 30 * 60000));
+  return out;
+}
+function adhTimes() {
+  var d = adhDefaults();
+  return { sabah: S.adhSabah || d.sabah || '06:00', masaa: S.adhMasaa || d.masaa || '16:30' };
+}
 /* الخمسة بوقتهم بصيغة HH:MM زي ما التطبيق بيعرضهم بالظبط (بنفس توقيت المدينة) */
 function pushDayTimes() {
   var sc = nowSchedule(), out = [];
-  if (!sc || !sc.today) return out;
-  sc.today.forEach(function (p) {
+  if (sc && sc.today) sc.today.forEach(function (p) {
     if (PRAYERS.indexOf(p.k) < 0 || !p.at) return;
-    var q = tzParts(new Date(p.at.getTime() + 30000), { hour: '2-digit', minute: '2-digit' });
-    var h = parseInt(q.hour, 10) % 24, mi = String(q.minute);
-    if (mi.length < 2) mi = '0' + mi;
-    out.push({ k: p.k, n: p.name || '', t: (h < 10 ? '0' : '') + h + ':' + mi });
+    out.push({ k: p.k, n: p.name || '', t: pushHHMM(p.at) });
   });
+  if (S.adhRemind) {
+    var a = adhTimes();
+    out.push({ k: 'sabah', n: 'أذكار الصباح', t: a.sabah, u: './#/adhkar/morning' });
+    out.push({ k: 'masaa', n: 'أذكار المساء', t: a.masaa, u: './#/adhkar/evening' });
+  }
   return out;
+}
+function adhRender() {
+  var sw = el('swAdh'), a = adhTimes(), i1 = el('adhSabah'), i2 = el('adhMasaa');
+  if (!sw) return;
+  sw.classList.toggle('on', !!S.adhRemind);
+  sw.setAttribute('aria-checked', S.adhRemind ? 'true' : 'false');
+  if (i1) { i1.value = a.sabah; i1.disabled = !S.adhRemind; }
+  if (i2) { i2.value = a.masaa; i2.disabled = !S.adhRemind; }
+  var row = el('adhTimeRow');
+  if (row) row.style.opacity = S.adhRemind ? '' : '.55';
+}
+function adhToggle() {
+  S.adhRemind = !S.adhRemind;
+  if (S.adhRemind) {                       /* أول تفعيل: نثبّت القيم الافتراضية من المواقيت */
+    var a = adhTimes();
+    if (!S.adhSabah) S.adhSabah = a.sabah;
+    if (!S.adhMasaa) S.adhMasaa = a.masaa;
+  }
+  saveState();
+  adhRender();
+  toast(S.adhRemind ? 'اتفعّل تذكير أذكار الصباح والمساء' : 'اتقفل تذكير الأذكار');
+  if (pushOn()) pushRefresh(true);
+}
+function adhSetTime(which, v) {
+  if (!/^\d{2}:\d{2}$/.test(String(v || ''))) return;
+  if (which === 'sabah') S.adhSabah = v; else S.adhMasaa = v;
+  saveState();
+  adhRender();
+  if (pushOn() && S.adhRemind) pushRefresh(true);
 }
 /* إرسال مواقيت النهارده للسيرفر — عشان الإشعار يضرب في نفس دقيقة التطبيق */
 function pushScheduleSync(endpoint, force) {
@@ -6782,6 +6853,7 @@ function pushRender() {
   note.textContent = s === 'on'
     ? 'إشعار واحد وقت كل صلاة (فجر، ظهر، عصر، مغرب، عشاء)، بيوصلك حتى لو التطبيق مقفول. صوت الإشعار هو صوت النظام.'
     : 'إشعار واحد وقت كل صلاة، بيوصلك حتى لو التطبيق مقفول. التفعيل بيستخدم موقعك وتوقيتك اللي في الإعدادات.';
+  adhRender();
 }
 function pushEnable() {
   if (!pushSupported()) { pushRender(); return toast('المتصفح مش بيدعم إشعارات النظام'); }
@@ -6850,7 +6922,7 @@ function pushTest() {
     toast('السيرفر مش بيرد على التجربة دلوقتي');
   });
 }
-function pushRefresh() {
+function pushRefresh(force) {
   if (!pushOn()) return;
   navigator.serviceWorker.ready.then(function (reg) {
     return reg.pushManager.getSubscription();
@@ -6862,7 +6934,7 @@ function pushRefresh() {
     var j = sub.toJSON(), b = pushWhere();
     b.subscription = { endpoint: j.endpoint, keys: { p256dh: j.keys.p256dh, auth: j.keys.auth } };
     return pushPost('/subscribe', b).then(function () {
-      return pushScheduleSync(j.endpoint, false).catch(function () {});
+      return pushScheduleSync(j.endpoint, !!force).catch(function () {});
     });
   }).catch(function () {});
 }
@@ -7594,6 +7666,9 @@ function boot() {
   el('btnNotify').onclick = askNotify;
   if (el('swPush')) el('swPush').onclick = function () { pushToggle(); };
   if (el('btnPushTest')) el('btnPushTest').onclick = function () { pushTest(); };
+  if (el('swAdh')) el('swAdh').onclick = function () { adhToggle(); };
+  if (el('adhSabah')) el('adhSabah').onchange = function () { adhSetTime('sabah', this.value); };
+  if (el('adhMasaa')) el('adhMasaa').onchange = function () { adhSetTime('masaa', this.value); };
   pushRefresh();
   el('readerBack').onclick = function () { backOne(); };
   if (el('mineSave')) el('mineSave').onclick = saveMineSheet;
