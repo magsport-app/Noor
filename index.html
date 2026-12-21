@@ -1123,6 +1123,8 @@ body.playing #view-ruqya-audio{padding-bottom:132px}
 .ab-src{margin:0;font-size:12px;line-height:2.05;color:var(--muted-2);text-align:center}
 .ab-src bdi{white-space:nowrap;unicode-bidi:isolate;direction:ltr}
 .ab-foot{margin-top:20px;padding-top:14px;border-top:1px solid var(--line-faint);text-align:center;font-size:11.5px;color:var(--muted-2)}
+.about-tanzil{display:block;width:100%;margin:9px auto 0;padding:3px 0;border:0;background:none;color:var(--muted-2);font:inherit;font-size:9px;line-height:1.5;text-align:center;opacity:.82;cursor:pointer}
+.about-tanzil:active,.about-tanzil:focus-visible{opacity:1}
 .sec-title.dup{display:none!important}
 body.inner .top-orn{display:none}
 #view-ruqya .rhead, #view-ruqya-audio .rhead, #view-mualem .rhead{padding:134px 16px 0}
@@ -2231,11 +2233,6 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
       <label class="lb">حجم خط المصحف</label>
       <div class="opts" id="sizeOpts"></div>
     </div>
-    <div class="field">
-      <label class="lb">القارئ في التلاوة</label>
-      <div class="opts g2" id="reciterOpts"></div>
-    </div>
-    <hr class="sep">
     <hr class="sep">
 
       <div class="qrbox">
@@ -2243,21 +2240,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
         <div class="qrcap">امسح الكود ونزّل التطبيق على أي موبايل</div>
       </div>
     <p class="src" id="aboutSrc"></p>
-    <div class="srcs">
-      <div class="srcs-h">المصادر</div>
-      <div class="srcs-b" dir="ltr">
-        <p><b>Tanzil Quran Text</b><br>Copyright (C) 2007-2021 Tanzil Project<br>License: Creative Commons Attribution 3.0</p>
-        <p>This copy of the Quran text is carefully produced, highly verified and continuously monitored by a group of specialists in Tanzil Project.</p>
-        <p><b>TERMS OF USE:</b></p>
-        <ul>
-          <li>Permission is granted to copy and distribute verbatim copies of this text, but CHANGING IT IS NOT ALLOWED.</li>
-          <li>This Quran text can be used in any website or application, provided that its source (<a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a>) is clearly indicated, and a link is made to <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a> to enable users to keep track of changes.</li>
-          <li>This copyright notice shall be included in all verbatim copies of the text, and shall be reproduced appropriately in all files derived from or containing substantial portion of this text.</li>
-        </ul>
-      </div>
-      <div class="srcs-ar" dir="rtl">أسماء الله الحسنى ومعانيها من «المقصد الأسنى في شرح أسماء الله الحسنى» — دار الفتوى بأستراليا (<a href="https://www.darulfatwa.org.au/ar/" target="_blank" rel="noopener">darulfatwa.org.au</a>)، والقائمة على ترتيب رواية الترمذي.</div>
-      <div class="srcs-ar" dir="rtl">دعاء ختم القرآن من «التمهيد في علم التجويد» لابن الجزري — فصل «أدعية ختم القرآن الكريم» (ص ٢٢٠–٢٢٣)، المنشور على <a href="https://www.islamweb.net/ar/library/content/230/112/" target="_blank" rel="noopener">إسلام ويب</a>.</div>
-    </div>
+
   </div>
 </div>
 
@@ -2315,8 +2298,30 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v161</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v162</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
+    <button class="about-tanzil" id="aboutTanzil" type="button" aria-haspopup="dialog" aria-controls="tanzilSheet" aria-expanded="false">نص القرآن: مشروع تنزيل — tanzil.net — رخصة CC BY 3.0</button>
+  </div>
+</div>
+
+<div class="sheet" id="tanzilSheet" aria-hidden="true">
+  <div class="scrim" data-tclose></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="tanzilTitle">
+    <button class="sback sheet-back" id="tanzilBack" type="button" aria-label="رجوع">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <div class="grip"></div>
+    <h3 id="tanzilTitle">حقوق نص القرآن</h3>
+      <div class="srcs-b" dir="ltr">
+        <p><b>Tanzil Quran Text</b><br>Copyright (C) 2007-2021 Tanzil Project<br>License: Creative Commons Attribution 3.0</p>
+        <p>This copy of the Quran text is carefully produced, highly verified and continuously monitored by a group of specialists in Tanzil Project.</p>
+        <p><b>TERMS OF USE:</b></p>
+        <ul>
+          <li>Permission is granted to copy and distribute verbatim copies of this text, but CHANGING IT IS NOT ALLOWED.</li>
+          <li>This Quran text can be used in any website or application, provided that its source (<a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a>) is clearly indicated, and a link is made to <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a> to enable users to keep track of changes.</li>
+          <li>This copyright notice shall be included in all verbatim copies of the text, and shall be reproduced appropriately in all files derived from or containing substantial portion of this text.</li>
+        </ul>
+      </div>
   </div>
 </div>
 
@@ -4042,15 +4047,6 @@ function renderSettings() {
   el('sizeOpts').querySelectorAll('[data-size]').forEach(function (b) {
     b.onclick = function () { S.qsize = +b.dataset.size; saveState(); applyQSize(); renderSettings(); };
   });
-  var ro = el('reciterOpts');
-  if (ro) {
-    ro.innerHTML = AU_LIST.map(function (x) {
-      return '<button class="opt' + (AU.reciter === x.id ? ' on' : '') + '" data-rec="' + x.id + '" type="button">' + esc(x.n) + '</button>';
-    }).join('');
-    ro.querySelectorAll('[data-rec]').forEach(function (b) {
-      b.onclick = function () { auSetReciter(b.getAttribute('data-rec')); };
-    });
-  }
   var nb = el('btnNotify');
   if (!('Notification' in window)) { nb.textContent = 'الإشعارات مش مدعومة في المتصفح'; nb.disabled = true; }
   else if (Notification.permission === 'granted') { nb.textContent = 'الإشعارات مفعّلة ✓'; nb.disabled = false; }
@@ -6195,6 +6191,7 @@ var AU_LIST = [
   { id: 'ar.mahermuaiqly', n: 'ماهر المعيقلي' },
   { id: 'ar.alafasy', n: 'مشاري راشد العفاسي' }
 ];
+var AU_DEFAULT_RECITER = 'ar.mahermuaiqly';
 var AU_KEY = 'noor_reciter';
 /* قارئ قسم «الرقية الشرعية صوت» — قائمة ومفتاح مستقلين عن قارئ المصحف */
 var AU_RUQYA_LIST = [
@@ -6439,7 +6436,7 @@ function renderMualem() {
   }
   auRender();
 }
-var AU = { on: false, i: 0, list: [], playing: false, loading: false, done: false, err: '', url: null, userScrollAt: 0, busy: false, mode: '', lpAt: 0, reciter: 'ar.mahermuaiqly', ruqReciter: 'ar.mahermuaiqly' };
+var AU = { on: false, i: 0, list: [], playing: false, loading: false, done: false, err: '', url: null, userScrollAt: 0, busy: false, mode: '', lpAt: 0, reciter: AU_DEFAULT_RECITER, ruqReciter: 'ar.mahermuaiqly' };
 var AU_AUDIO = null;
 var AU_DB = null;
 var auProgScroll = false;
@@ -6481,7 +6478,7 @@ function auLoadReciter() {
   var v = '';
   try { v = localStorage.getItem(AU_KEY) || ''; } catch (e) {}
   for (var i = 0; i < AU_LIST.length; i++) if (AU_LIST[i].id === v) { AU.reciter = v; return; }
-  AU.reciter = AU_LIST[0].id;
+  AU.reciter = AU_DEFAULT_RECITER;
 }
 function auSetReciter(id, silent) {
   var ok = false;
@@ -8156,6 +8153,7 @@ var OV_CLOSE = {
   drawer: function () { closeDrawer(); },
   settings: function () { closeSheet(); },
   about: function () { closeAboutSheet(); },
+  tanzil: function () { closeTanzilSheet(); },
   hcal: function () { closeHijriSheet(); },
   khatma: function () { closeKhatmaSheet(); },
   khdone: function () { closeKhDoneSheet(); },
@@ -8256,6 +8254,8 @@ openSheet = ovWrap(openSheet, 'settings', true);
 closeSheet = ovWrap(closeSheet, 'settings', false);
 openAboutSheet = ovWrap(openAboutSheet, 'about', true);
 closeAboutSheet = ovWrap(closeAboutSheet, 'about', false);
+openTanzilSheet = ovWrap(openTanzilSheet, 'tanzil', true);
+closeTanzilSheet = ovWrap(closeTanzilSheet, 'tanzil', false);
 openKhatmaSheet = ovWrap(openKhatmaSheet, 'khatma', true);
 closeKhatmaSheet = ovWrap(closeKhatmaSheet, 'khatma', false);
 openKhDoneSheet = ovWrap(openKhDoneSheet, 'khdone', true);
@@ -8333,6 +8333,8 @@ function useGeo(fromCityPicker) {
 function openSheet() { el('sheet').classList.add('open'); }
 function openAboutSheet() { var s = el('aboutSheet'); if (!s) return; s.classList.add('open'); s.setAttribute('aria-hidden', 'false'); }
 function closeAboutSheet() { var s = el('aboutSheet'); if (!s) return; s.classList.remove('open'); s.setAttribute('aria-hidden', 'true'); }
+function openTanzilSheet() { var s = el('tanzilSheet'); if (!s) return; s.classList.add('open'); s.setAttribute('aria-hidden', 'false'); var b = el('aboutTanzil'); if (b) b.setAttribute('aria-expanded', 'true'); }
+function closeTanzilSheet() { var s = el('tanzilSheet'); if (!s) return; s.classList.remove('open'); s.setAttribute('aria-hidden', 'true'); var b = el('aboutTanzil'); if (b) b.setAttribute('aria-expanded', 'false'); }
 function closeSheet() { el('sheet').classList.remove('open'); }
 
 /* ---------- tick ---------- */
@@ -8373,6 +8375,9 @@ function boot() {
   el('btnSettings').onclick = function () { closeDrawer(); openSheet(); };
   if (el('btnAbout')) el('btnAbout').onclick = function () { closeDrawer(); openAboutSheet(); };
   if (el('aboutBack')) el('aboutBack').onclick = function () { closeAboutSheet(); };
+  if (el('aboutTanzil')) el('aboutTanzil').onclick = openTanzilSheet;
+  if (el('tanzilBack')) el('tanzilBack').onclick = closeTanzilSheet;
+  if (el('tanzilSheet')) el('tanzilSheet').querySelectorAll('[data-tclose]').forEach(function (x) { x.onclick = closeTanzilSheet; });
   if (el('hijriBack')) el('hijriBack').onclick = function () { closeHijriSheet(); };
   if (el('hcalPrev')) el('hcalPrev').onclick = function () { hcalStep(-1); };
   if (el('hcalGrid')) el('hcalGrid').addEventListener('click', function (e) {
