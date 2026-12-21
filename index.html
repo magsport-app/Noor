@@ -108,6 +108,16 @@ body:not(.inner) #btnMenu .menu-cap{display:block}
   border:1px solid var(--line-soft);border-radius:var(--r);box-shadow:var(--shadow);
 }
 
+/* ---------- combined zakat and inheritance calculator tabs ---------- */
+.calc-tabs-wrap{max-width:520px;margin:8px auto 14px;padding:0 16px}
+.calc-tabs{display:flex;gap:6px;padding:4px;border-radius:15px;border:1px solid var(--line-soft);background:rgba(232,184,75,.045)}
+.calc-tab{flex:1;min-height:40px;padding:8px 12px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--muted);font-family:inherit;font-size:13px;font-weight:700}
+.calc-tab.on{background:linear-gradient(180deg,rgba(232,184,75,.25),rgba(232,184,75,.09));border-color:var(--line);color:var(--gold-2)}
+.calc-tab:active{transform:scale(.99)}
+.calc-pane{display:none}
+.calc-pane.active{display:block}
+.calc-pane[hidden]{display:none!important}
+
 /* ---------- hero ---------- */
 .hero{
   position:relative;border-radius:26px;padding:22px 20px 18px;overflow:visible;
@@ -1718,7 +1728,14 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     </div>
   </section>
 
-  <section class="view" id="view-zakat">
+  <section class="view" id="view-zakat-mirath">
+  <div class="calc-tabs-wrap">
+    <div class="calc-tabs" id="zakatMirathTabs" role="tablist" aria-label="حاسبة الزكاة والميراث">
+      <button class="calc-tab on" type="button" data-calc="zakat" role="tab" aria-selected="true">الزكاة</button>
+      <button class="calc-tab" type="button" data-calc="mirath" role="tab" aria-selected="false">الميراث</button>
+    </div>
+  </div>
+  <div class="calc-pane active" id="view-zakat" role="tabpanel">
     <div class="wrap">
       <div class="sec-title"><span>اللي عندك</span><i></i></div>
       <div class="card zk-card">
@@ -1744,9 +1761,8 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
       <div class="card zk-res" id="zkRes"></div>
       <p class="zk-note">الحساب بيجمع اللي عندك، بيخصم اللي عليك، بيقارن الصافي بالنصاب اللي انت كتبته، ولو وصل النصاب بيطلع ٢.٥٪. مش بيفتي في تفاصيل زي الذهب المستعمل أو الأصول اللي للاستخدام الشخصي، ومش بيتأكد إن المال عدّ عليه حول كامل — دي حاجات ترجع فيها لشيخ لو حالتك فيها تفاصيل.</p>
     </div>
-  </section>
-
-  <section class="view" id="view-mirath">
+  </div>
+  <div class="calc-pane" id="view-mirath" role="tabpanel" hidden>
     <div class="wrap">
       <div class="sec-title"><span>صافي التركة</span><i></i></div>
       <div class="card zk-card">
@@ -1758,7 +1774,8 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
       <p class="zk-note">الحاسبة للمساعدة، والحالات المعقدة تراجع مع مختص أو دار الإفتاء.</p>
     </div>
     <button class="mr-jump" id="mrJump" type="button" aria-label="روح للنتيجة">النتيجة <b id="mrJumpTot"></b></button>
-  </section>
+  </div>
+</section>
 
   <section class="view" id="view-names">
     <div class="wrap">
@@ -2345,7 +2362,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v169</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v170</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
     <button class="about-tanzil" id="aboutTanzil" type="button" aria-haspopup="dialog" aria-controls="tanzilSheet" aria-expanded="false">نص القرآن: مشروع تنزيل — tanzil.net — رخصة CC BY 3.0</button>
   </div>
@@ -8156,6 +8173,8 @@ function buildSearchIndex() {
       srchAdd(L, 'إسلاميات', label, x.n, x.n + ' ' + (x.d || '') + ' ' + (x.p || []).join(' '), 'islamiyat/' + cat + '/' + k, '');
     });
   });
+  srchAdd(L, 'أقسام', 'الزكاة', 'حاسبة الزكاة والميراث', 'زكاة الزكاة حاسبة الزكاة', 'zakat-mirath/zakat', '');
+  srchAdd(L, 'أقسام', 'الميراث', 'حاسبة الزكاة والميراث', 'ميراث الميراث حاسبة الميراث', 'zakat-mirath/mirath', '');
   SECTIONS.forEach(function (s) { srchAdd(L, 'أقسام', s.label, '', s.label, s.id, ''); });
   if (typeof ISLAM_CATS !== 'undefined') ISLAM_CATS.forEach(function (c) {
     var mv = typeof ISLAM_MOVED !== 'undefined' && ISLAM_MOVED.indexOf(c[0]) >= 0;
@@ -8361,12 +8380,8 @@ var SECTIONS = [
     icon: '<path d="M12 4.2l2 4.1 4.5.7-3.3 3.2.8 4.5-4-2.1-4 2.1.8-4.5-3.3-3.2 4.5-.7z"/><path d="M5.2 20.4c2.1-1.2 4.4-1.8 6.8-1.8s4.7.6 6.8 1.8" opacity=".6"/>'
   },
   {
-    id: 'zakat', label: 'حاسبة الزكاة',
-    icon: '<ellipse cx="12" cy="7.4" rx="7" ry="2.8"/><path d="M5 7.4v9.2c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V7.4"/><path d="M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/>'
-  },
-  {
-    id: 'mirath', label: 'حاسبة الميراث',
-    icon: '<path d="M12 3.2v17.6"/><path d="M5.6 8.4h12.8"/><path d="M8.2 8.4c0 4.2-1.4 6.6-3.6 7.8"/><path d="M15.8 8.4c0 4.2 1.4 6.6 3.6 7.8"/><path d="M6.4 20.8h11.2" opacity=".7"/>'
+    id: 'zakat-mirath', label: 'حاسبة الزكاة والميراث',
+    icon: '<ellipse cx="8" cy="7.4" rx="5" ry="2.1"/><path d="M3 7.4v8.2c0 1.5 2.2 2.5 5 2.5s5-1 5-2.5V7.4"/><path d="M3 11.5c0 1.4 2.2 2.4 5 2.4s5-1 5-2.4"/><path d="M18 4v15.5M14.7 9h6.6M15.4 9c0 3.3-1.1 5.3-2.8 6.3M20.6 9c0 3.3 1.1 5.3 2.8 6.3"/>'
   },
   {
     id: 'names', label: 'أسماء الله الحسنى',
@@ -8405,6 +8420,22 @@ function closeDrawer() {
   el('btnMenu').setAttribute('aria-expanded', 'false');
 }
 
+function setZakatMirathTab(which) {
+  var tab = which === 'mirath' ? 'mirath' : 'zakat';
+  ['zakat', 'mirath'].forEach(function (name) {
+    var pane = el('view-' + name), button = document.querySelector('#zakatMirathTabs [data-calc="' + name + '"]');
+    if (pane) { pane.classList.toggle('active', name === tab); pane.hidden = name !== tab; }
+    if (button) {
+      button.classList.toggle('on', name === tab);
+      button.setAttribute('aria-selected', name === tab ? 'true' : 'false');
+      if (!button._calcBound) {
+        button._calcBound = true;
+        button.onclick = function () { go('zakat-mirath/' + name); };
+      }
+    }
+  });
+}
+
 /* ---------- routing ---------- */
 /* NAV keeps the in-app trail so "رجوع" (arrow or Android back) undoes exactly one step:
    an open sheet first, then the previous screen. History holds at most one guard entry,
@@ -8417,12 +8448,18 @@ var LEVELS = [];
 function normPath(path) {
   var parts = String(path || '').split('/');
   var tab = parts[0], sub = parts[1] || '', sub2 = parts[2] || '';
+  if (tab === 'zakat' || tab === 'mirath') { sub = tab; tab = 'zakat-mirath'; sub2 = ''; }
+  if (tab === 'zakat-mirath') {
+    if (sub !== 'mirath' && sub !== 'zakat') sub = 'zakat';
+    sub2 = '';
+  }
   if (TABS.indexOf(tab) < 0) { tab = 'prayer'; sub = ''; sub2 = ''; }
   return { tab: tab, sub: sub, sub2: sub2, path: tab + (sub ? '/' + sub : '') + (sub2 ? '/' + sub2 : '') };
 }
 
 function paint(path) {
   var n = normPath(path), tab = n.tab, sub = n.sub, sub2 = n.sub2;
+  if (tab === 'zakat-mirath') setZakatMirathTab(sub);
   /* لينكات قديمة كانت تحت «أحكام الإسلام» بتفضل شغالة وتتحول لـ«إسلاميات» */
   if (tab === 'islam' && typeof ISLAM_MOVED !== 'undefined' && sub && ISLAM_MOVED.indexOf(sub) >= 0) {
     tab = 'islamiyat'; n.tab = 'islamiyat';
@@ -8431,8 +8468,10 @@ function paint(path) {
   }
   var prevTab = String(NAV.cur || '').split('/')[0];
   NAV.cur = n.path;
-  if (prevTab === 'zakat' && tab !== 'zakat' && typeof zkReset === 'function') zkReset();
-  if (prevTab === 'mirath' && tab !== 'mirath' && typeof mrReset === 'function') mrReset();
+  if (prevTab === 'zakat-mirath' && tab !== 'zakat-mirath') {
+    if (typeof zkReset === 'function') zkReset();
+    if (typeof mrReset === 'function') mrReset();
+  }
   var viewTab = (tab === 'quran' && sub === 'search') ? 'search' : tab;
   TABS.forEach(function (t) {
     el('view-' + t).classList.toggle('active', t === viewTab);
@@ -8454,8 +8493,9 @@ function paint(path) {
   else if (tab === 'quran' && sub === 'search') { SRCH.scope = 'quran'; srchReset(); renderSearch(); }
   if (tab === 'heal') { healCat = sub; renderHeal(); }
   if (tab === 'quran-audio') renderQuranAudio();
-  if (tab === 'zakat') renderZakat();
-  if (tab === 'mirath') renderMirath();
+  if (tab === 'zakat-mirath') {
+    if (sub === 'mirath') renderMirath(); else renderZakat();
+  }
   if (tab === 'dreams' && window.__drRender) window.__drRender(sub);
   if (tab === 'names') renderNames();
   if (tab === 'tasbih') renderTasbih();
