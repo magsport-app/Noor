@@ -2345,7 +2345,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v168</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v169</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
     <button class="about-tanzil" id="aboutTanzil" type="button" aria-haspopup="dialog" aria-controls="tanzilSheet" aria-expanded="false">نص القرآن: مشروع تنزيل — tanzil.net — رخصة CC BY 3.0</button>
   </div>
@@ -2746,6 +2746,9 @@ function stopAdhanAudio() {
   }
   ADHAN_PLAYING = false; ADHAN_AUTOMATIC = false;
   if (el('adhanVoiceOpts')) renderSettings();
+}
+function stopManualAdhanPreview() {
+  if (ADHAN_PLAYING && !ADHAN_AUTOMATIC) stopAdhanAudio();
 }
 function adhanFailed(run, automatic) {
   if (run !== ADHAN_RUN || ADHAN_FAILED_RUN === run) return;
@@ -8467,6 +8470,7 @@ function paint(path) {
 
 function go(path) {
   var n = normPath(path);
+  if (NAV.cur !== n.path) stopManualAdhanPreview();
   if (!NAV.stack.length) { NAV.stack.push(n.path); paint(n.path); return; }
   if (NAV.stack[NAV.stack.length - 1] === n.path) { paint(n.path); return; }
   NAV.stack.push(n.path);
@@ -8570,6 +8574,8 @@ function ensureGuard() {
 }
 
 function backOne() {
+  var settingsSheet = el('sheet');
+  if (settingsSheet && settingsSheet.classList.contains('open')) stopManualAdhanPreview();
   var dr = el('drawer');
   if (dr && dr.classList.contains('open')) { closeDrawer(); return true; }
   if (closeTopOverlay()) return true;
@@ -8712,7 +8718,7 @@ function openAboutSheet() { var s = el('aboutSheet'); if (!s) return; s.classLis
 function closeAboutSheet() { var s = el('aboutSheet'); if (!s) return; s.classList.remove('open'); s.setAttribute('aria-hidden', 'true'); }
 function openTanzilSheet() { var s = el('tanzilSheet'); if (!s) return; s.classList.add('open'); s.setAttribute('aria-hidden', 'false'); var b = el('aboutTanzil'); if (b) b.setAttribute('aria-expanded', 'true'); }
 function closeTanzilSheet() { var s = el('tanzilSheet'); if (!s) return; s.classList.remove('open'); s.setAttribute('aria-hidden', 'true'); var b = el('aboutTanzil'); if (b) b.setAttribute('aria-expanded', 'false'); }
-function closeSheet() { el('sheet').classList.remove('open'); }
+function closeSheet() { stopManualAdhanPreview(); el('sheet').classList.remove('open'); }
 
 /* ---------- tick ---------- */
 var lastKey = '', lastDay = '';
@@ -8905,7 +8911,12 @@ function bindPageSwipe() {
     var p = (location.hash || '').replace('#/', '');
     if (p && normPath(p).path !== NAV.cur) go(p);
   });
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) { tick(); renderAll(); pushRefresh(); } });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stopManualAdhanPreview();
+    else { tick(); renderAll(); pushRefresh(); }
+  });
+  window.addEventListener('blur', function () { stopManualAdhanPreview(); });
+  window.addEventListener('pagehide', function () { stopManualAdhanPreview(); });
   window.addEventListener('focus', function () { tick(); });
 
   var rawRoute = (location.hash || '').replace('#/', '');
