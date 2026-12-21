@@ -2307,7 +2307,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v155</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v156</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
   </div>
 </div>
@@ -8541,7 +8541,7 @@ else boot();
   var MIN = 10, MAX = 2000;
   var AR = '٠١٢٣٤٥٦٧٨٩';
   var MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
-  var busy = false, pollTimer = null;
+  var busy = false, pollTimer = null, pollId = '', pollWhere = '';
 
   function N(n) { return String(n).replace(/[0-9]/g, function (c) { return AR[+c]; }); }
   function E(x) {
@@ -8566,8 +8566,10 @@ else boot();
     } catch (e) { return []; }
   }
   var D = load();
+  var remote = null, remoteSeq = 0;
   function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} }
-  function find(id) { for (var i = 0; i < D.length; i++) if (D[i].id === id) return D[i]; return null; }
+  function find(id) { D = load(); for (var i = 0; i < D.length; i++) if (D[i].id === String(id)) return D[i]; return null; }
+  function findAny(id) { return find(id) || (remote && remote.id === String(id) ? remote : null); }
   function put(rec) {
     for (var i = 0; i < D.length; i++) if (D[i].id === rec.id) { D[i] = rec; save(); return; }
     D.unshift(rec); save();
@@ -8618,88 +8620,80 @@ else boot();
       '<button class="btn" type="button" id="' + idBtn + '">تحديث</button></div>';
   }
 
-  function stopPoll() { if (pollTimer) { clearInterval(pollTimer); pollTimer = null; } }
+  function stopPoll() { if (pollTimer) { clearInterval(pollTimer); pollTimer = null; } pollId = ''; pollWhere = ''; }
   function autoPoll(id, where) {
+    if (pollTimer && pollId === String(id) && pollWhere === where) return;
     stopPoll();
+    pollId = String(id); pollWhere = where;
     var n = 0;
     pollTimer = setInterval(function () {
       n++;
-      var rec = find(id);
-      if (n > 8 || !rec || rec.answer || !onScreen()) { stopPoll(); return; }
+      var rec = findAny(id);
+      var route = where === 'one' ? 'dreams/' + id : 'dreams';
+      var current = (location.hash || '').replace(/^#\//, '');
+      if (n > 8 || !rec || rec.answer || !onScreen() || current !== route) { stopPoll(); return; }
       refresh(id, where, true);
     }, 5000);
   }
 
   function refresh(id, where, silent) {
     if (!silent) {
-      var btns = document.querySelectorAll('#drRefresh, #drOneRefresh');
+      var btns = document.querySelectorAll('#drOneRefresh');
       for (var i = 0; i < btns.length; i++) { btns[i].disabled = true; btns[i].textContent = 'بيتحدّث…'; }
     }
     api('/dream?id=' + encodeURIComponent(id), { method: 'GET' }).then(function (r) {
-      var rec = find(id);
-      if (r.ok && r.body && r.body.id) {
-        if (rec) {
-          rec.answer = r.body.answer == null ? null : String(r.body.answer);
-          rec.auto = !!r.body.auto;
-          rec.updatedAt = r.body.updatedAt || rec.updatedAt || '';
-          put(rec);
+      var localRec = find(id);
+      var remoteRec = remote && remote.id === String(id) ? remote : null;
+      if (r.ok && r.body && String(r.body.id) === String(id)) {
+        var rr;
+        if (localRec) {
+          localRec.answer = r.body.answer == null ? null : String(r.body.answer);
+          localRec.auto = !!r.body.auto;
+          localRec.updatedAt = r.body.updatedAt || localRec.updatedAt || '';
+          put(localRec);
+          rr = find(id);
+        } else if (remoteRec) {
+          remoteRec.at = r.body.at || remoteRec.at || new Date().toISOString();
+          remoteRec.answer = r.body.answer == null ? null : String(r.body.answer);
+          remoteRec.auto = !!r.body.auto;
+          remoteRec.updatedAt = r.body.updatedAt || remoteRec.updatedAt || '';
+          rr = remoteRec;
+        } else {
+          return;
         }
-        var rr = find(id);
-        if (!rr) return;
         if (rr.answer) stopPoll();
         if (where === 'one') renderOne(rr);
-        else showFormAnswer(rr);
         renderList();
         return;
       }
       if (silent) return;
-      if (r.status === 404) {
-        if (where === 'one') {
-          var box = $('drOne');
-          var w = box ? box.querySelector('.dr-msg') : null;
-          if (w) w.innerHTML = 'السيرفر مش لاقي الحلم ده. ممكن يكون اتمسح من عنده.';
-          var b2 = $('drOneRefresh');
-          if (b2) { b2.disabled = false; b2.textContent = 'تحديث'; }
-        } else {
-          note('السيرفر مش لاقي الحلم ده دلوقتي. جرب تاني بعد شوية.', true);
-        }
-        return;
-      }
       if (where === 'one') {
-        var m = $('drOne');
-        var mm = m ? m.querySelector('.dr-msg') : null;
-        if (mm) mm.innerHTML = 'مقدرناش نحدّث الرد (كود ' + N(r.status) + '). جرب تاني بعد شوية.';
-        var b3 = $('drOneRefresh');
-        if (b3) { b3.disabled = false; b3.textContent = 'تحديث'; }
-      } else {
-        note('مقدرناش نحدّث الرد (كود ' + N(r.status) + '). جرب تاني بعد شوية.', true);
-        var b5 = $('drRefresh');
-        if (b5) { b5.disabled = false; b5.textContent = 'تحديث'; }
+        var message = r.status === 404 ? 'السيرفر مش لاقي الحلم ده. ممكن يكون اتمسح من عنده.' :
+          'مقدرناش نحدّث الرد (كود ' + N(r.status) + '). جرب تاني بعد شوية.';
+        if (localRec) {
+          var m = $('drOne') ? $('drOne').querySelector('.dr-msg') : null;
+          if (m) m.textContent = message;
+          var b = $('drOneRefresh');
+          if (b) { b.disabled = false; b.textContent = 'تحديث'; }
+        } else {
+          if (!remoteRec) remote = { id: String(id), at: '', text: '', answer: null, auto: false, remote: true };
+          remoteError(id, message);
+        }
       }
     }).catch(function () {
       if (silent) return;
-      if (where === 'one') {
-        var m2 = $('drOne');
-        var mm2 = m2 ? m2.querySelector('.dr-msg') : null;
-        if (mm2) mm2.innerHTML = 'مفيش اتصال بالسيرفر دلوقتي. جرب تاني لما النت يرجع.';
-        var b4 = $('drOneRefresh');
-        if (b4) { b4.disabled = false; b4.textContent = 'تحديث'; }
+      var localRec = find(id);
+      var message = 'مفيش اتصال بالسيرفر دلوقتي. جرب تاني لما النت يرجع.';
+      if (localRec) {
+        var m = $('drOne') ? $('drOne').querySelector('.dr-msg') : null;
+        if (m) m.textContent = message;
+        var b = $('drOneRefresh');
+        if (b) { b.disabled = false; b.textContent = 'تحديث'; }
       } else {
-        note('مفيش اتصال بالسيرفر دلوقتي. جرب تاني لما النت يرجع.', true);
-        var b6 = $('drRefresh');
-        if (b6) { b6.disabled = false; b6.textContent = 'تحديث'; }
+        if (!remote || remote.id !== String(id)) remote = { id: String(id), at: '', text: '', answer: null, auto: false, remote: true };
+        remoteError(id, message);
       }
     });
-  }
-
-  function showFormAnswer(rec) {
-    var o = $('drOut');
-    if (!o) return;
-    o.innerHTML = answerBlock(rec, 'drRefresh') +
-      '<p class="dr-msg">محفوظ على الجهاز ده — تلاقيه في «أحلامي» تحت.</p>';
-    var b = $('drRefresh');
-    if (b) b.onclick = function () { refresh(rec.id, 'form', false); };
-    if (!rec.answer) autoPoll(rec.id, 'form');
   }
 
   function send() {
@@ -8735,10 +8729,11 @@ else boot();
           auto: !!r.body.auto
         };
         put(rec);
-        if (ta) ta.value = '';
-        count();
+        if (ta) { ta.value = ''; count(); }
+        var out = $('drOut');
+        if (out) out.innerHTML = '';
         renderList();
-        showFormAnswer(rec);
+        if (window.__noorGo) window.__noorGo('dreams/' + rec.id);
         return;
       }
       if (r.status === 429) {
@@ -8786,12 +8781,15 @@ else boot();
   function renderOne(rec) {
     var box = $('drOne');
     if (!box) return;
-    var h = '<div class="sec-title"><span>حلمي</span><i></i></div>' +
-      '<p class="dr-date">' + E(when(rec.at)) + '</p>' +
-      '<div class="card dr-dream"><p>' + E(rec.text) + '</p></div>' +
-      answerBlock(rec, 'drOneRefresh') +
+    var dream = rec.remote ?
+      '<p class="dr-msg">نص الحلم محفوظ على الجهاز اللي اتبعت منه بس.</p>' :
+      '<div class="card dr-dream"><p>' + E(rec.text) + '</p></div>';
+    var tools = rec.remote ? '' :
       '<div class="dr-tools"><button class="btn ghost" type="button" id="drDel">مسح من جهازي</button></div>' +
       '<p class="dr-msg">المسح بيشيل الحلم من الجهاز ده بس، ومش بيتمسح من السيرفر.</p>';
+    var h = '<div class="sec-title"><span>حلمي</span><i></i></div>' +
+      (rec.at ? '<p class="dr-date">' + E(when(rec.at)) + '</p>' : '') +
+      dream + answerBlock(rec, 'drOneRefresh') + tools;
     box.innerHTML = h;
     var rf = $('drOneRefresh');
     if (rf) rf.onclick = function () { refresh(rec.id, 'one', false); };
@@ -8804,27 +8802,71 @@ else boot();
     if (!rec.answer) autoPoll(rec.id, 'one');
   }
 
+  function remoteError(id, message) {
+    var box = $('drOne');
+    if (!box) return;
+    box.innerHTML = '<div class="sec-title"><span>حلمي</span><i></i></div>' +
+      '<p class="dr-msg">' + E(message) + '</p>' +
+      '<div class="dr-tools"><button class="btn ghost" type="button" id="drOneRefresh">تحديث</button></div>';
+    var b = $('drOneRefresh');
+    if (b) b.onclick = function () { refresh(id, 'one', false); };
+  }
+
   function render(sub) {
     var form = $('drForm'), one = $('drOne');
     if (!form || !one) return;
-    var rec = sub ? find(sub) : null;
-    if (sub && !rec) {
-      form.hidden = false; one.hidden = true;
-      renderList();
+    stopPoll();
+    remote = null;
+    var id = sub ? String(sub) : '';
+    var rec = id ? find(id) : null;
+    var seq = ++remoteSeq;
+    if (id && !rec) {
+      form.hidden = true; one.hidden = false;
+      remote = { id: id, at: '', text: '', answer: null, auto: false, remote: true };
+      one.innerHTML = '<div class="sec-title"><span>حلمي</span><i></i></div><p class="dr-msg">بندور على الرد…</p>';
+      api('/dream?id=' + encodeURIComponent(id), { method: 'GET' }).then(function (r) {
+        var current = (location.hash || '').replace(/^#\//, '');
+        if (seq !== remoteSeq || current !== 'dreams/' + id) return;
+        if (r.ok && r.body && String(r.body.id) === id) {
+          remote = {
+            id: id,
+            at: r.body.at || r.body.updatedAt || new Date().toISOString(),
+            text: '',
+            answer: r.body.answer == null ? null : String(r.body.answer),
+            auto: !!r.body.auto,
+            updatedAt: r.body.updatedAt || '',
+            remote: true
+          };
+          renderOne(remote);
+        } else {
+          remoteError(id, r.status === 404 ?
+            'السيرفر مش لاقي الحلم ده. ممكن يكون اتمسح من عنده.' :
+            'مقدرناش نجيب الرد (كود ' + N(r.status) + '). جرب تاني بعد شوية.');
+        }
+      }).catch(function () {
+        var current = (location.hash || '').replace(/^#\//, '');
+        if (seq !== remoteSeq || current !== 'dreams/' + id) return;
+        remoteError(id, 'مفيش اتصال بالسيرفر دلوقتي. جرب تاني لما النت يرجع.');
+      });
       return;
     }
-    form.hidden = !!rec;
-    one.hidden = !rec;
-    if (rec) { renderOne(rec); return; }
+    if (rec) {
+      form.hidden = true; one.hidden = false;
+      renderOne(rec);
+      return;
+    }
+    form.hidden = false; one.hidden = true;
     renderList();
     var ta = $('drText');
-    if (ta) { ta.oninput = count; }
+    if (ta) ta.oninput = count;
     count();
     var btn = $('drSend');
     if (btn) btn.onclick = send;
   }
 
   window.__drRender = render;
+  var initialDreamParts = (location.hash || '').replace(/^#\//, '').split('/');
+  if (initialDreamParts[0] === 'dreams') render(initialDreamParts[1] || '');
 })();
 
 </script>
