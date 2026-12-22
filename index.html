@@ -2443,7 +2443,7 @@ body.ty-open{overflow:hidden}
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v181</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v182</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
     <button class="about-tanzil" id="aboutTanzil" type="button" aria-haspopup="dialog" aria-controls="tanzilSheet" aria-expanded="false">نص القرآن: مشروع تنزيل — tanzil.net — رخصة CC BY 3.0</button>
   </div>
@@ -8548,10 +8548,11 @@ function setZakatMirathTab(which) {
   });
 }
 
-/* ---------- طيور الجنة (v180) ----------
+/* ---------- قناة طيور الجنة (v180 / v182) ----------
    كل الأناشيد هنا في مكان واحد. الـ id هو اللي بعد v= في لينك يوتيوب (١١ حرف/رقم)،
-   والمصدر قناة «طيور الجنة» الرسمية على يوتيوب. */
+   والمصدر قناة «طيور الجنة» الرسمية على يوتيوب. حقل g بيعمل عنوان فرعي للمجموعة. */
 var TYOOR_SONGS = [
+  /* أول ١٢ نشيد (v180) */
   { id: '5wnNBQAkc-A', title: 'ماما جابت بيبي', sub: 'جنى مقداد · طيور الجنة' },
   { id: 'GZCofNw5U60', title: 'أسناني واوا', sub: 'عصومي ووليد · طيور الجنة' },
   { id: 'NxAvriQWl6E', title: 'هالصيصان', sub: 'جاد وإياد مقداد · طيور الجنة' },
@@ -8563,7 +8564,29 @@ var TYOOR_SONGS = [
   { id: 'jpTZ7siINn8', title: 'بابا جابلي بالون (بدون إيقاع)', sub: 'جنى مقداد · طيور الجنة' },
   { id: 'XyMBV6vaUZo', title: 'جننتوني', sub: 'جنى مقداد · طيور الجنة' },
   { id: '2NFWjIE2XhQ', title: 'بوظة', sub: 'مراد شريف وجاد وإياد · طيور الجنة' },
-  { id: 'E0KSqRrV_gM', title: 'الأمورة جنى', sub: 'عصومي ووليد · طيور الجنة' }
+  { id: 'E0KSqRrV_gM', title: 'الأمورة جنى', sub: 'عصومي ووليد · طيور الجنة' },
+  /* أناشيد دينية */
+  { id: 'IwH5fCAamrk', title: 'قمر سيدنا النبي - مؤمن الجناني', sub: 'طيور الجنة', g: 'أناشيد دينية' },
+  { id: '23dQaC4UZoA', title: 'صلى الله على محمد - جنى مقداد', sub: 'طيور الجنة', g: 'أناشيد دينية' },
+  { id: 'Lkr3ihx_538', title: 'لا تنسَ ذكر الله - محمد وديمة بشار', sub: 'طيور الجنة', g: 'أناشيد دينية' },
+  { id: 'xwHjl7TOXHg', title: 'دعاء الاستيقاظ من النوم', sub: 'طيور الجنة', g: 'أناشيد دينية' },
+  { id: '9c5Ke32kMuo', title: 'أسماء الله الحسنى', sub: 'طيور الجنة', g: 'أناشيد دينية' },
+  /* رمضان */
+  { id: 'u078AptzEXc', title: 'سفرة الافطار - المقاديد', sub: 'طيور الجنة', g: 'رمضان' },
+  { id: 'LcOb1C7rM90', title: '#صايم_لا_تكلمني - براء ومراد', sub: 'طيور الجنة', g: 'رمضان' },
+  { id: 'dyyZo6drSGQ', title: 'يا ريت كل السنة رمضان - محمد وديمة بشار', sub: 'طيور الجنة', g: 'رمضان' },
+  { id: 'N4FryYSx3sM', title: 'يا رمضان - براء العويد', sub: 'طيور الجنة', g: 'رمضان' },
+  /* تعليمية */
+  { id: 'X5Uu0ZEf7DA', title: 'حروف - حرف الألف (جاد وإياد مقداد)', sub: 'طيور الجنة', g: 'تعليمية' },
+  { id: 'FOBQJoxk5u8', title: 'بغسل وشي', sub: 'طيور الجنة', g: 'تعليمية' },
+  { id: 'ddbno5-GCFk', title: 'ألوان - جوان وليليان السيلاوي', sub: 'طيور الجنة', g: 'تعليمية' },
+  { id: '9bmiaEDxVtM', title: 'عم بفرشي أسناني - سند مقداد', sub: 'طيور الجنة', g: 'تعليمية' },
+  { id: '21qjRSCBWGk', title: 'حروف الهجاء - جاد وإياد مقداد', sub: 'طيور الجنة', g: 'تعليمية' },
+  /* كلاسيكيات قديمة */
+  { id: 'POv1Q00aXoU', title: 'تي تي - جنى مقداد', sub: 'طيور الجنة', g: 'كلاسيكيات قديمة' },
+  { id: 'EyfPbjiczc4', title: 'البيبي الصغير - جوان وليليان السيلاوي', sub: 'طيور الجنة', g: 'كلاسيكيات قديمة' },
+  { id: 'n2Zq6i-X3Ho', title: 'بابا تلفون - عصومي ووليد', sub: 'طيور الجنة', g: 'كلاسيكيات قديمة' },
+  { id: 'MZqFEtX1MUg', title: 'فتحي يا وردة - ديمة بشار', sub: 'طيور الجنة', g: 'كلاسيكيات قديمة' }
 ];
 var TYOOR_ICO = '<path d="M9.6 17.6V7.2l7-1.75v10.15"/><circle cx="7.1" cy="17.6" r="2.5"/><circle cx="14.1" cy="15.6" r="2.5"/>';
 /* معرّف يوتيوب الحقيقي ١١ حرف/رقم — أي حاجة تانية بتتعامل كمعرّف تجريبي */
@@ -8585,13 +8608,19 @@ function tyImgFallback(root) {
 }
 function renderTyoor() {
   var box = el('tyList'); if (!box) return;
-  box.innerHTML = TYOOR_SONGS.map(function (s, i) {
-    return '<button class="cat ty-row" type="button" data-ty="' + i + '">' +
+  var out = '', lastG = null;
+  TYOOR_SONGS.forEach(function (s, i) {
+    var g = s.g || '';
+    /* v182: عنوان فرعي لكل مجموعة، بأسلوب فواصل التطبيق نفسها */
+    if (g && g !== lastG) out += '<div class="sec-title"><span>' + esc(g) + '</span><i></i></div>';
+    lastG = g;
+    out += '<button class="cat ty-row" type="button" data-ty="' + i + '">' +
       '<span class="c-ico ty-th">' + tyThumb(s) + '</span>' +
       '<span class="c-txt"><b>' + esc(s.title || '') + '</b><small>' + esc(s.sub || '') + '</small></span>' +
       '<span class="ty-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8.6 5.4l10.2 6.6-10.2 6.6z"/></svg></span>' +
     '</button>';
-  }).join('');
+  });
+  box.innerHTML = out;
   tyImgFallback(box);
   box.querySelectorAll('.ty-row').forEach(function (b) {
     b.onclick = function () { tyPlay(parseInt(b.getAttribute('data-ty'), 10)); };
