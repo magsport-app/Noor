@@ -2355,7 +2355,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v171</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v172</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
     <button class="about-tanzil" id="aboutTanzil" type="button" aria-haspopup="dialog" aria-controls="tanzilSheet" aria-expanded="false">نص القرآن: مشروع تنزيل — tanzil.net — رخصة CC BY 3.0</button>
   </div>
@@ -4171,7 +4171,11 @@ function renderSettings() {
   el('remindOpts').className = 'opts g5';
   el('remindOpts').innerHTML = ro;
   el('remindOpts').querySelectorAll('[data-rem]').forEach(function (b) {
-    b.onclick = function () { S.remind = +b.dataset.rem; saveState(); renderSettings(); renderHero(); };
+    b.onclick = function () {
+      var next = +b.dataset.rem, changed = S.remind !== next;
+      S.remind = next; saveState(); renderSettings(); renderHero();
+      if (changed) pushRefresh(true);
+    };
   });
   var auto = el('swAutoAdhan');
   if (auto) {
@@ -7368,7 +7372,7 @@ function pushScheduleSync(endpoint, force) {
   /* في كل فتحة للتطبيق نبعت تاني، وبعد كده مرة في اليوم لما التاريخ يتغير */
   if (!force && PUSH_OPENED && last === day) return Promise.resolve();
   PUSH_OPENED = true;
-  return pushPost('/schedule', { endpoint: endpoint, tz: S.tz, times: pushDayTimes() })
+  return pushPost('/schedule', { endpoint: endpoint, tz: S.tz, times: pushDayTimes(), preMinutes: Math.max(0, +(S.remind || 0)) })
     .then(function () { try { localStorage.setItem(PUSH_DAY, day); } catch (e) {} });
 }
 function pushState() {
