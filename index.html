@@ -226,6 +226,8 @@ body:not(.inner) #btnMenu .menu-cap{display:block}
 .prow .pbell:active:not(:disabled){transform:scale(.92)}
 .prow.next{border-color:rgba(232,184,75,.92);box-shadow:0 0 0 1px rgba(232,184,75,.2),0 0 22px rgba(232,184,75,.18),inset 0 0 26px rgba(232,184,75,.07)}
 .prow.past{opacity:.74}
+/* v179: علامة «غدًا» على الصف اللي كارت الصلاة القادمة بيتكلم عنه بعد العشاء */
+.prow .pnm .pday{display:inline-block;margin-inline-start:8px;padding:0 8px;border-radius:999px;border:1px solid rgba(232,184,75,.42);background:rgba(232,184,75,.12);color:var(--gold);font-family:var(--kufi);font-size:10.5px;font-weight:600;line-height:1.9;vertical-align:middle}
 .pgap{display:grid;place-items:center;margin:2px 0 0;color:rgba(232,184,75,.5)}
 .pgap svg{width:44px;height:12px;display:block}
 
@@ -1528,7 +1530,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
 #hero .hero-ring-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #hero .hero-ring-center{position:absolute;inset:15%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;direction:rtl;min-width:0}
 #hero .hero-ring-center .hero-label{margin:0;color:var(--muted);font-size:14px;line-height:1.5;letter-spacing:.2px}
-#hero .hero-ring-center .hero-name{margin:2px 0 0;color:var(--gold-2);font-family:var(--naskh);font-size:29px;font-weight:600;line-height:1.25;white-space:nowrap}
+#hero .hero-ring-center .hero-name{margin:6px 0 10px;color:var(--gold-2);font-family:var(--naskh);font-size:29px;font-weight:600;line-height:1.25;white-space:nowrap}
 #hero .hero-ring-center .ring-time{width:100%;max-width:none;justify-content:center;overflow:visible;margin:0;color:#fff;background:none;-webkit-text-fill-color:#fff;filter:none;font-size:52px;font-weight:700;line-height:1;letter-spacing:0}
 #hero .hero-ring-center .ring-time .ht-main{color:#fff;-webkit-text-fill-color:#fff}
 #hero .hero-ring-center .hero-count{margin-top:4px;color:var(--muted);font-size:15px;line-height:1.4;gap:7px;white-space:nowrap}
@@ -2383,7 +2385,7 @@ body[data-th="day"] .qth.on,body[data-th="sand"] .qth.on{background:rgba(138,106
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v178</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v179</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
     <button class="about-tanzil" id="aboutTanzil" type="button" aria-haspopup="dialog" aria-controls="tanzilSheet" aria-expanded="false">نص القرآن: مشروع تنزيل — tanzil.net — رخصة CC BY 3.0</button>
   </div>
@@ -2724,7 +2726,7 @@ function nowSchedule() {
   var today = daySchedule(cd.y, cd.m, cd.d);
   var tomorrow = daySchedule(cd.y, cd.m, cd.d + 1);
   var now = Date.now();
-  var next = null, i;
+  var next = null, nextTomorrow = false, i;
   for (i = 0; i < today.length; i++) {
     if (PRAYERS.indexOf(today[i].k) < 0) continue;
     if (today[i].at && today[i].at.getTime() > now) { next = today[i]; break; }
@@ -2732,10 +2734,10 @@ function nowSchedule() {
   if (!next) {
     for (i = 0; i < tomorrow.length; i++) {
       if (PRAYERS.indexOf(tomorrow[i].k) < 0) continue;
-      if (tomorrow[i].at) { next = tomorrow[i]; break; }
+      if (tomorrow[i].at) { next = tomorrow[i]; nextTomorrow = true; break; }
     }
   }
-  return { today: today, next: next };
+  return { today: today, next: next, nextTomorrow: nextTomorrow };
 }
 
 /* ---------- prayer view ---------- */
@@ -2957,13 +2959,18 @@ function togglePrayerAdhan(k) {
 }
 function renderTimes() {
   var sc = nowSchedule(), now = Date.now(), out = '';
+  /* v179: صف «الصلاة القادمة» بياخد توقيته من نفس الكائن اللي الكارت بيرسم منه (sc.next)،
+     ولو الصلاة القادمة بكره — بعد العشاء — بيتكتب على الصف «غدًا» عشان الرقمين ما يتناقضوش */
+  var nx = sc.next, nxTomorrow = !!sc.nextTomorrow;
   sc.today.forEach(function (p) {
-    var isNext = !!(sc.next && p.at && sc.next.at && p.at.getTime() === sc.next.at.getTime());
-    var past = p.at && p.at.getTime() < now;
-    var t = fmtTime(p.at).split(' ');
+    var isNext = !!(nx && nx.at && p.k === nx.k);
+    var tomorrow = isNext && nxTomorrow;
+    var at = tomorrow ? nx.at : p.at;
+    var past = at && at.getTime() < now;
+    var t = fmtTime(at).split(' ');
     out += '<div class="prow' + (isNext ? ' next' : '') + (past && !isNext ? ' past' : '') + '">' +
       '<span class="pico">' + icon(p.k) + '</span>' +
-      '<span class="pnm">' + esc(p.name || 'الصلاة') + '</span>' +
+      '<span class="pnm">' + esc(p.name || 'الصلاة') + (tomorrow ? '<span class="pday">غدًا</span>' : '') + '</span>' +
       '<span class="ptm"><b>' + esc(t[0]) + '</b><small>' + esc(t[1] || '') + '</small></span>' +
       '<button class="pbell' + (prayerAdhanOn(p.k) ? ' on' : '') + '" type="button" data-prayer="' + p.k + '" aria-label="' + (PRAYERS.indexOf(p.k) >= 0 ? (prayerAdhanOn(p.k) ? 'إيقاف' : 'تشغيل') + ' تنبيه أذان ' + esc(p.name || '') : 'لا يوجد تنبيه أذان للشروق') + '" aria-pressed="' + (prayerAdhanOn(p.k) ? 'true' : 'false') + '"' + (PRAYERS.indexOf(p.k) >= 0 && !PUSH_REFRESHING && !PUSH_BUSY ? '' : ' disabled') + '>' + (prayerAdhanOn(p.k) ? BELL_ON : BELL) + '</button>' +
     '</div>';
