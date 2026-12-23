@@ -678,7 +678,7 @@ hr.sep{border:0;height:1px;background:var(--line-faint);margin:16px 0}
 
 /* ---------- السبحة ---------- */
 .tb-wrap{display:flex;flex-direction:column;align-items:center;padding:6px 0 10px}
-.tb-dhikr{font-family:var(--naskh);font-size:26px;line-height:1.7;color:var(--gold-2);text-align:center;margin:6px 0 20px;padding:0 10px}
+.tb-dhikr{font-family:var(--naskh);font-size:21px;line-height:1.4;color:var(--gold-2);text-align:center;margin:4px 0 5px;padding:0 10px}
 .tb-ring{
   position:relative;width:262px;height:262px;border-radius:50%;border:0;padding:0;background:transparent;
   font-family:inherit;font-weight:inherit;
@@ -701,25 +701,66 @@ hr.sep{border:0;height:1px;background:var(--line-faint);margin:16px 0}
 .tb-num.pop{animation:tbpop .18s ease}
 @keyframes tbpop{0%{transform:scale(1)}45%{transform:scale(1.12)}100%{transform:scale(1)}}
 .tb-hint{position:absolute;bottom:56px;font-family:var(--kufi);font-size:12px;color:var(--muted-2);opacity:.9}
-.tb-left{font-size:13px;color:var(--muted);margin-top:16px;letter-spacing:.2px}
+.tb-left{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:.2px}
+.tb-count{display:flex;align-items:baseline;gap:7px;margin-top:4px}
+.tb-count b{font-family:var(--kufi);font-size:31px;font-weight:700;line-height:1.1;color:var(--gold-2);text-shadow:0 0 18px rgba(232,184,75,.32)}
+.tb-count b.pop{animation:tbpop .18s ease}
+.tb-count i{font-style:normal;font-size:12.5px;color:var(--muted)}
+.tb-prog{width:176px;height:6px;margin-top:3px;border-radius:99px;background:rgba(255,255,255,.10);border:1px solid rgba(232,184,75,.16);overflow:hidden}
+.tb-prog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,rgba(232,184,75,.5),var(--gold))}
 .tb-left.done{color:var(--gold)}
 /* v187: اختيار الهدف ٣٣ / ٩٩ / حر */
-.tb-goals{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px}
+.tb-goals{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:0}
 .tb-goal{min-width:54px;padding:7px 12px;border-radius:999px;border:1px solid var(--line-soft);background:rgba(232,184,75,.05);color:var(--muted);font-family:var(--kufi);font-size:13px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tb-goal.on{border-color:var(--line);color:var(--gold-2);background:linear-gradient(180deg,rgba(232,184,75,.18),rgba(232,184,75,.05))}
 .tb-goal:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
-.tb-chips{display:flex;gap:8px;overflow-x:auto;width:100%;padding:20px 2px 6px;scrollbar-width:none}
-.tb-chips::-webkit-scrollbar{display:none}
+/* v194: أربع أشكال للسبحة في كاروسيل أفقي — سحب يمين/شمال، واللي يقف عليه هو المختار */
+.tb-body{width:100%}
+.tb-spacer{flex:1 1 auto;min-height:6px}
+.tb-car{width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tb-car::-webkit-scrollbar{display:none}
+.tb-track{display:flex;align-items:stretch}
+.tb-slide{flex:0 0 100%;width:100%;display:flex;flex-direction:column;align-items:center;min-height:calc(100vh - 268px);scroll-snap-align:start;scroll-snap-stop:always}
+.tb-slide .tb-chips{flex-wrap:wrap;justify-content:center;overflow:visible;row-gap:8px}
+.tb-nav{display:flex;gap:8px;justify-content:center;margin:2px 0 10px}
+.tb-swipe-hint{margin-top:10px;text-align:center;font-size:11.5px;color:var(--muted-2);letter-spacing:.2px}
+.tb-nav-d{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid rgba(232,184,75,.45);background:rgba(232,184,75,.26);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tb-nav-d.on{background:var(--gold);border-color:transparent;box-shadow:0 0 10px rgba(232,184,75,.5)}
+.tb-beads,.tb-dots{position:absolute;inset:0;pointer-events:none}
+.tb-bead{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:rgba(232,184,75,.10);border:1px solid rgba(232,184,75,.30);transform:rotate(var(--a)) translateY(-112px) rotate(calc(-1 * var(--a)));transition:background .15s ease,box-shadow .15s ease,border-color .15s ease}
+.tb-bead.on{background:linear-gradient(180deg,var(--gold-2),var(--gold));border-color:transparent;box-shadow:0 0 10px rgba(232,184,75,.55)}
+.tb-bead.hit{animation:tbhit .32s ease}
+@keyframes tbhit{0%{transform:rotate(var(--a)) translateY(-112px) rotate(calc(-1 * var(--a))) scale(1.65)}100%{transform:rotate(var(--a)) translateY(-112px) rotate(calc(-1 * var(--a))) scale(1)}}
+.tb-beads.s99 .tb-bead{width:7px;height:7px;margin:-3.5px 0 0 -3.5px}
+.tb-dot{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:rgba(232,184,75,.16);transform:rotate(var(--a)) translateY(-104px) rotate(calc(-1 * var(--a)));transition:background .15s ease}
+.tb-dot.on{background:var(--gold-2);box-shadow:0 0 8px rgba(232,184,75,.6)}
+.tb-track-thin{fill:none;stroke:rgba(232,184,75,.14);stroke-width:2.4}
+.tb-fill-thin{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;transition:stroke-dashoffset .18s ease}
+.tb-num-sm{font-size:46px}
+.tb-flat-num{font-family:var(--kufi);font-size:92px;font-weight:700;color:var(--gold-2);line-height:1.05;margin:8px 0 0;font-variant-numeric:tabular-nums;text-shadow:0 0 30px rgba(232,184,75,.35)}
+.tb-flat-num.pop{animation:tbpop .18s ease}
+.tb-flat-tap{width:min(100%,330px);min-height:104px;margin-top:14px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(232,184,75,.18),rgba(232,184,75,.04));color:var(--gold-2);font-family:var(--kufi);font-size:17px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tb-flat-tap:active{transform:scale(.99)}
+.tb-goals-seg{gap:0;border:1px solid var(--line-soft);border-radius:999px;padding:3px;background:rgba(255,255,255,.02)}
+.tb-goals-seg .tb-goal{border:0;background:transparent;min-width:58px;border-radius:999px}
+.tb-goals-seg .tb-goal.on{background:linear-gradient(180deg,rgba(232,184,75,.22),rgba(232,184,75,.07))}
+.tb-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;padding:0 0 2px}
+.tb-slide[data-st="real"] .tb-chips{gap:6px}
 .tb-chip{
-  flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;
-  padding:9px 14px;border-radius:14px;border:1px solid var(--line-soft);
-  color:var(--text);font-size:12.5px;font-family:var(--kufi);
+  min-width:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  padding:8px 5px;border-radius:13px;border:1px solid var(--line-soft);
+  color:var(--text);font-size:12px;line-height:1.45;font-family:var(--kufi);
+  text-align:center;white-space:normal;overflow-wrap:break-word;
   background:linear-gradient(180deg,rgba(26,23,18,.86),rgba(18,16,12,.86));
 }
+.tb-slide[data-st="real"] .tb-chip{padding:5px 4px;border-radius:12px;font-size:11.5px;line-height:1.4}
 .tb-chip small{font-size:10px;color:var(--muted-2)}
 .tb-chip.on{border-color:var(--line);color:var(--gold-2);background:linear-gradient(180deg,rgba(232,184,75,.16),rgba(232,184,75,.05))}
 .tb-chip.on small{color:var(--gold-3)}
-.tb-reset{margin-top:14px;min-width:120px}
+.tb-reset{margin-top:8px;min-width:120px}
+/* v195: زر التصفير صغير وعلى الشمال، بعيد عن مسار الضغط على السبحة */
+.tb-reset-row{display:flex;justify-content:flex-end;width:100%;padding:9px 18px 0}
+.tb-reset-sm{width:auto;min-width:0;padding:6px 15px;font-size:11.5px;line-height:1.35;border-radius:999px;box-shadow:none;font-weight:600}
 
 .vblock{margin-top:14px;padding-top:13px;border-top:1px solid var(--line-faint)}
 .vtxt{font-family:var(--naskh);font-size:19px;line-height:2.05;color:var(--gold-2);text-align:center}
@@ -727,6 +768,49 @@ hr.sep{border:0;height:1px;background:var(--line-faint);margin:16px 0}
 .vref{margin-top:7px;font-size:11.5px;color:var(--muted-2);text-align:center;letter-spacing:.2px}
 .rec{margin-top:17px;padding-top:15px}
 .rec-bas{font-family:var(--naskh);font-size:14.5px;line-height:1.7;color:var(--gold);opacity:.82;text-align:center;margin-bottom:9px}
+
+/* ---------- السبحة: الحبات الحقيقية (v194) ---------- */
+.tb-real{position:relative;width:206px;height:206px;flex:0 0 auto;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;margin:2px 0 16px}
+.tb-real::before{content:"";position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle,var(--bc-glow),transparent 70%);opacity:.26;pointer-events:none}
+.rb-ring{position:absolute;inset:0}
+.rb{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.45),var(--bc-1) 44%,var(--bc-2) 100%);
+  box-shadow:inset -2px -3px 5px rgba(0,0,0,.55),inset 2px 2px 4px rgba(255,255,255,.14);
+  opacity:.38;transform:rotate(var(--a)) translateY(-93px) rotate(calc(-1 * var(--a)));transition:opacity .12s ease,box-shadow .12s ease}
+.rb.on{opacity:1;box-shadow:inset -2px -3px 5px rgba(0,0,0,.5),0 0 10px var(--bc-glow)}
+.rb.hit{animation:rbpop .22s ease}
+@keyframes rbpop{0%{transform:rotate(var(--a)) translateY(-93px) rotate(calc(-1 * var(--a))) scale(1)}45%{transform:rotate(var(--a)) translateY(-93px) rotate(calc(-1 * var(--a))) scale(1.34)}100%{transform:rotate(var(--a)) translateY(-93px) rotate(calc(-1 * var(--a))) scale(1)}}
+.rb-sp{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;border:2px solid #d9b45e;background:rgba(20,17,12,.9);box-shadow:0 0 7px rgba(232,184,75,.45);transform:rotate(var(--a)) translateY(-93px)}
+.rb99 .rb{width:7px;height:7px;margin:-3.5px 0 0 -3.5px}
+.rb99 .rb-sp{width:6px;height:6px;margin:-3px 0 0 -3px;border-width:1.5px}
+.rb-tass{position:absolute;left:50%;top:50%;width:16px;height:26px;transform:translate(-50%,92px);pointer-events:none}
+.rb-tass b{position:absolute;left:50%;top:0;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:linear-gradient(180deg,#f6d98a,#b08324);box-shadow:0 0 9px rgba(232,184,75,.6)}
+.rb-tass u{position:absolute;left:50%;top:7px;width:15px;height:21px;margin-left:-7.5px;border-radius:0 0 4px 4px;
+  background:repeating-linear-gradient(90deg,var(--bc-1) 0 2px,rgba(0,0,0,.45) 2px 3.4px);
+  clip-path:polygon(34% 0,66% 0,100% 100%,0 100%)}
+.rb-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0 58px;pointer-events:none}
+.rb-dhikr{font-family:var(--naskh);font-size:20px;line-height:1.35;color:var(--gold-2);text-align:center;white-space:nowrap}
+.rb-num{font-family:var(--kufi);font-size:38px;font-weight:700;line-height:1.15;color:var(--gold-2);text-shadow:0 0 18px rgba(232,184,75,.35)}
+.rb-num.pop{animation:tbpop .18s ease}
+.rb-of{font-size:11px;color:var(--muted);letter-spacing:.2px}
+.rb-prog{width:132px;height:5px;margin-top:6px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden;border:1px solid rgba(232,184,75,.16)}
+.rb-prog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,rgba(232,184,75,.55),var(--gold));transition:width .18s ease}
+.rb-left{font-size:10.5px;color:var(--muted);margin-top:5px;letter-spacing:.2px}
+.rb-left.done{color:var(--gold)}
+.tb-real.c-green{--bc-1:#37b96a;--bc-2:#0b4a26;--bc-glow:rgba(70,215,120,.55)}
+.tb-real.c-amber{--bc-1:#e2a63a;--bc-2:#6d4410;--bc-glow:rgba(240,180,70,.55)}
+.tb-real.c-black{--bc-1:#3b3b42;--bc-2:#0a0a0c;--bc-glow:rgba(150,150,170,.40)}
+.tb-real.c-pearl{--bc-1:#f4eee2;--bc-2:#b9ab95;--bc-glow:rgba(255,246,225,.50)}
+.rb-colors{display:flex;gap:16px;justify-content:center;align-items:flex-start;margin:2px 0 0}
+.rb-col{display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rb-sw{width:27px;height:27px;border-radius:50%;border:1px solid rgba(232,184,75,.35);box-shadow:inset -2px -3px 6px rgba(0,0,0,.55),0 0 8px rgba(0,0,0,.4)}
+.rb-col.on .rb-sw{outline:2px solid var(--gold);outline-offset:2px}
+.rb-col span{font-size:10px;color:var(--muted)}
+.rb-col.on span{color:var(--gold-2)}
+.sw-green{background:radial-gradient(circle at 34% 28%,#8ef0b4,#1c8f4c 55%,#0a3f20)}
+.sw-amber{background:radial-gradient(circle at 34% 28%,#ffd98a,#d99523 55%,#6b4310)}
+.sw-black{background:radial-gradient(circle at 34% 28%,#6a6a75,#26262b 55%,#08080a)}
+.sw-pearl{background:radial-gradient(circle at 34% 28%,#fffdf7,#e2d8c6 55%,#a99b86)}
 
 /* ---------- أبواب القسم ---------- */
 .cat{
@@ -1760,21 +1844,7 @@ body.ty-open{overflow:hidden}
   <section class="view" id="view-tasbih">
     <div class="wrap">
       <div class="sec-title"><span>السبحة</span><i></i></div>
-      <div class="tb-wrap">
-        <div class="tb-dhikr" id="tbDhikr">سبحان الله</div>
-        <button class="tb-ring" id="tbTap" type="button" aria-label="اضغط للعد">
-          <svg class="tb-svg" viewBox="0 0 260 260" aria-hidden="true">
-            <circle class="tb-track" cx="130" cy="130" r="118"/>
-            <circle class="tb-fill" id="tbFill" cx="130" cy="130" r="118"/>
-          </svg>
-          <span class="tb-num" id="tbNum">٠</span>
-          <span class="tb-hint" id="tbHint">اضغط للبدء</span>
-        </button>
-        <div class="tb-left" id="tbLeft">باقي ٣٣ من ٣٣</div>
-        <div class="tb-goals" id="tbGoals"></div>
-        <div class="tb-chips" id="tbChips"></div>
-        <button class="btn ghost tb-reset" id="tbReset" type="button">تصفير</button>
-      </div>
+      <div class="tb-body" id="tbBody"></div>
     </div>
   </section>
 
@@ -2452,7 +2522,7 @@ body.ty-open{overflow:hidden}
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v187</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v195</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
     <button class="about-tanzil" id="aboutTanzil" type="button" aria-haspopup="dialog" aria-controls="tanzilSheet" aria-expanded="false">نص القرآن: مشروع تنزيل — tanzil.net — رخصة CC BY 3.0</button>
   </div>
@@ -6090,10 +6160,14 @@ var TASBIH = [
   { k: 'istighfar', t: 'أستغفر الله',             g: 100 },
   { k: 'salah',     t: 'الصلاة على النبي ﷺ',      g: 100 }
 ];
-var TB = load('noor_tasbih', { sel: 0, counts: {}, targets: {} });
+var TB_STYLES = [['ring', 'حلقة'], ['beads', 'حبات'], ['flat', 'عدّاد'], ['dots', 'نقاط'], ['real', 'حبات حقيقية']];
+var TB = load('noor_tasbih', { sel: 0, counts: {}, targets: {}, style: 'ring' });
 if (!TB.counts || typeof TB.counts !== 'object') TB.counts = {};
 if (!TB.targets || typeof TB.targets !== 'object') TB.targets = {};
+if (!TB.style) TB.style = 'ring';
+if (!TB.bcolor) TB.bcolor = 'green';
 var TB_C = 2 * Math.PI * 118;
+var TB_ARM = 0;
 
 function tbSave() { save('noor_tasbih', TB); }
 function tbCur() { return TASBIH[TB.sel] || TASBIH[0]; }
@@ -6101,85 +6175,234 @@ function tbCount(k) { var c = TB.counts[k]; return typeof c === 'number' ? c : 0
 /* v187: هدف الذكر — ٣٣ أو ٩٩ أو ٠ يعني حر بلا هدف، والافتراضي هو هدف الذكر الأصلي */
 function tbTarget(d) { var t = TB.targets[d.k]; return (typeof t === 'number') ? t : d.g; }
 function tbVib(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+function tbStyleIdx() { for (var i = 0; i < TB_STYLES.length; i++) if (TB_STYLES[i][0] === TB.style) return i; return 0; }
 
-function renderTasbih() {
-  var d = tbCur(), c = tbCount(d.k), g = tbTarget(d), rest = g ? g - c : 0;
-  if (el('tbDhikr')) el('tbDhikr').textContent = d.t;
-  if (el('tbNum')) el('tbNum').textContent = arNum(c);
-  if (el('tbHint')) el('tbHint').hidden = c !== 0;
-  if (el('tbLeft')) {
-    el('tbLeft').textContent = !g ? ('حر — ' + arNum(c) + ' مرة بلا هدف')
-      : (rest > 0 ? ('باقي ' + arNum(rest) + ' من ' + arNum(g))
-        : ('خلصت ' + arNum(g) + ' — كمل براحتك'));
-    el('tbLeft').classList.toggle('done', !!g && rest <= 0);
-  }
-  var fill = el('tbFill');
-  if (fill) {
-    var p = g ? Math.min(c / g, 1) : 0;
-    fill.style.strokeDasharray = TB_C.toFixed(1);
-    fill.style.strokeDashoffset = (TB_C * (1 - p)).toFixed(1);
-  }
-  var gb = el('tbGoals');
-  if (gb) {
-    gb.innerHTML = [[33, '٣٣'], [99, '٩٩'], [0, 'حر']].map(function (o) {
+function tbChipsHtml() {
+  return TASBIH.map(function (x, i) {
+    return '<button class="tb-chip' + (i === TB.sel ? ' on' : '') + '" type="button" data-i="' + i + '">' +
+      esc(x.t) + '<small>' + arNum(x.g) + '</small></button>';
+  }).join('');
+}
+function tbGoalsHtml(g, seg) {
+  return '<div class="tb-goals' + (seg ? ' tb-goals-seg' : '') + '">' +
+    [[33, '٣٣'], [99, '٩٩'], [0, 'حر']].map(function (o) {
       return '<button class="tb-goal' + (g === o[0] ? ' on' : '') + '" type="button" data-g="' + o[0] + '" aria-pressed="' + (g === o[0]) + '">' + o[1] + '</button>';
-    }).join('');
-    gb.querySelectorAll('.tb-goal').forEach(function (b) {
-      b.onclick = function () {
-        TB.targets[d.k] = +b.getAttribute('data-g');
-        tbSave(); renderTasbih(); tbVib(8);
-      };
-    });
+    }).join('') + '</div>';
+}
+function tbBeadsHtml(g) {
+  if (!g) return '';
+  var n = Math.min(g, 99), out = '';
+  for (var i = 0; i < n; i++) out += '<i class="tb-bead" style="--a:' + (i * 360 / n).toFixed(2) + 'deg"></i>';
+  return '<div class="tb-beads' + (n > 40 ? ' s99' : '') + '" data-r="beads">' + out + '</div>';
+}
+function tbDotsHtml() {
+  var n = 33, out = '';
+  for (var i = 0; i < n; i++) out += '<i class="tb-dot" style="--a:' + (i * 360 / n).toFixed(2) + 'deg"></i>';
+  return '<div class="tb-dots" data-r="dots">' + out + '</div>';
+}
+function tbStageHtml(st, g) {
+  var svg = st === 'dots'
+    ? '<svg class="tb-svg" viewBox="0 0 260 260" aria-hidden="true"><circle class="tb-track-thin" cx="130" cy="130" r="118"/><circle class="tb-fill-thin" data-r="fill" cx="130" cy="130" r="118" stroke-dasharray="' + TB_C.toFixed(1) + '" stroke-dashoffset="' + TB_C.toFixed(1) + '"/></svg>'
+    : '<svg class="tb-svg" viewBox="0 0 260 260" aria-hidden="true"><circle class="tb-track" cx="130" cy="130" r="118"/>' +
+      (st === 'ring' ? '<circle class="tb-fill" data-r="fill" cx="130" cy="130" r="118"/>' : '') + '</svg>';
+  return '<button class="tb-ring" data-tb="tap" type="button" aria-label="اضغط للعد">' + svg +
+    (st === 'beads' ? tbBeadsHtml(g) : '') + (st === 'dots' ? tbDotsHtml() : '') +
+    '<span class="tb-num' + (st === 'dots' ? ' tb-num-sm' : '') + '" data-r="num">٠</span>' +
+    '<span class="tb-hint" data-r="hint">اضغط للبدء</span></button>';
+}
+var TB_COLORS = [['green', 'أخضر'], ['amber', 'عنبري'], ['black', 'أسود'], ['pearl', 'لؤلؤي']];
+function tbRealBeads(g) {
+  var n = g ? Math.min(g, 99) : 33, step = 360 / n, out = '';
+  for (var i = 0; i < n; i++) {
+    if (i > 0 && i % (n > 40 ? 11 : 8) === 0) out += '<i class="rb-sp" style="--a:' + (i * step).toFixed(2) + 'deg"></i>';
+    out += '<i class="rb" style="--a:' + (i * step).toFixed(2) + 'deg"></i>';
   }
-  var box = el('tbChips');
-  if (box) {
-    box.innerHTML = TASBIH.map(function (x, i) {
-      return '<button class="tb-chip' + (i === TB.sel ? ' on' : '') + '" type="button" data-i="' + i + '">' +
-        esc(x.t) + '<small>' + arNum(x.g) + '</small></button>';
-    }).join('');
-    box.querySelectorAll('.tb-chip').forEach(function (b) {
-      b.onclick = function () { TB.sel = +b.getAttribute('data-i'); tbSave(); renderTasbih(); };
-    });
+  return out;
+}
+function tbColorsHtml() {
+  return '<div class="rb-colors">' + TB_COLORS.map(function (c) {
+    return '<button class="rb-col' + (TB.bcolor === c[0] ? ' on' : '') + '" type="button" data-bc="' + c[0] + '" aria-pressed="' + (TB.bcolor === c[0]) + '">' +
+      '<i class="rb-sw sw-' + c[0] + '"></i><span>' + c[1] + '</span></button>';
+  }).join('') + '</div>';
+}
+function tbRealHtml(d, g) {
+  /* v194: اسم الذكر فوق، الخرز في النص، والعدّاد تحت السبحة */
+  return '<div class="tb-slide" data-st="real">' +
+    '<div class="tb-dhikr" data-r="dhikr">' + esc(d.t) + '</div>' +
+    '<div class="tb-chips">' + tbChipsHtml() + '</div>' + tbGoalsHtml(g, false) + '<div class="tb-spacer"></div>' +
+    '<button class="tb-real c-' + (TB.bcolor || 'green') + '" data-tb="tap" type="button" aria-label="اضغط للعد">' +
+      '<span class="rb-ring" data-r="rbeads">' + tbRealBeads(g) + '</span>' +
+      '<span class="rb-tass"><b></b><u></u></span>' +
+    '</button>' +
+    '<div class="tb-count"><b data-r="rnum">٠</b><i data-r="rtarget">' + (g ? ('من ' + arNum(g)) : 'حر') + '</i></div>' +
+    '<div class="tb-prog"><i data-r="rprog"></i></div>' +
+    '<div class="tb-left" data-r="left"></div>' + tbColorsHtml() +
+    '<div class="tb-reset-row"><button class="btn ghost tb-reset-sm" data-tb="reset" type="button">تصفير</button></div></div>';
+}
+function tbSlideHtml(st, d, g) {
+  /* v194: الأذكار فوق، العدّاد تحت في متناول الإبهام، والتصفير آخر حاجة */
+  var head = '<div class="tb-dhikr" data-r="dhikr">' + esc(d.t) + '</div>';
+  var chips = '<div class="tb-chips">' + tbChipsHtml() + '</div>';
+  var left = '<div class="tb-left" data-r="left"></div>';
+  var spacer = '<div class="tb-spacer"></div>';
+  var reset = '<button class="btn ghost tb-reset" data-tb="reset" type="button">تصفير</button>';
+  if (st === 'real') return tbRealHtml(d, g);
+  if (st === 'flat') {
+    return '<div class="tb-slide" data-st="flat">' + chips + head + tbGoalsHtml(g, false) + left + spacer +
+      '<div class="tb-flat-num" data-r="num">٠</div>' +
+      '<button class="tb-flat-tap" data-tb="tap" type="button">اضغط للعد</button>' + reset + '</div>';
   }
+  return '<div class="tb-slide" data-st="' + st + '">' + chips + head + tbGoalsHtml(g, st === 'dots') + left + spacer +
+    tbStageHtml(st, g) + reset + '</div>';
+}
+function tbFillSlides() {
+  var body = el('tbBody'); if (!body) return;
+  var d = tbCur(), g = tbTarget(d), idx = tbStyleIdx();
+  body.innerHTML = '<div class="tb-nav" id="tbNav">' +
+      TB_STYLES.map(function (s, i) {
+        return '<button class="tb-nav-d' + (i === idx ? ' on' : '') + '" type="button" data-jump="' + i + '" aria-label="' + s[1] + '"></button>';
+      }).join('') + '</div>' +
+    '<div class="tb-car" id="tbCar"><div class="tb-track">' +
+      TB_STYLES.map(function (s) { return tbSlideHtml(s[0], d, g); }).join('') +
+    '</div></div>' +
+    '<div class="tb-swipe-hint">اسحب يمين أو شمال لتغيير شكل السبحة</div>';
+  tbRefresh();
+  tbBindCar();
+  var car = el('tbCar');
+  if (car) { car.scrollLeft = -idx * car.clientWidth; }
+}
+function renderTasbih() { tbFillSlides(); }
+
+function tbRefresh(hit) {
+  var root = el('tbBody'); if (!root) return;
+  var d = tbCur(), c = Math.max(0, tbCount(d.k) || 0), g = tbTarget(d);
+  /* v194: الباقي = الهدف − العدّاد بالظبط، ومفيش سالب */
+  var rest = g ? Math.max(g - c, 0) : 0;
+  var left = !g ? ('حر — ' + arNum(c) + ' مرة بلا هدف')
+    : (rest > 0 ? ('باقي ' + arNum(rest) + ' من ' + arNum(g))
+      : ('خلصت ' + arNum(g) + ' — كمل براحتك'));
+  var doneCls = (g && c >= g) ? ' done' : '';
+  var p = g ? Math.min(c / g, 1) : 0;
+  root.querySelectorAll('[data-r="num"]').forEach(function (n) { n.textContent = arNum(c); });
+  root.querySelectorAll('[data-r="left"]').forEach(function (n) { n.textContent = left; n.className = 'tb-left' + doneCls; });
+  root.querySelectorAll('[data-r="hint"]').forEach(function (n) { n.hidden = c !== 0; });
+  root.querySelectorAll('[data-r="fill"]').forEach(function (f) {
+    f.style.strokeDasharray = TB_C.toFixed(1);
+    f.style.strokeDashoffset = (TB_C * (1 - p)).toFixed(1);
+  });
+  root.querySelectorAll('[data-r="beads"]').forEach(function (box) {
+    var n = box.children.length; if (!n) return;
+    var idx = g ? (c % g) : 0;
+    if (g && c > 0 && idx === 0) idx = g;
+    for (var i = 0; i < n; i++) box.children[i].classList.toggle('on', i < idx);
+    if (typeof hit === 'number' && hit >= 0 && hit < n) {
+      var b = box.children[hit];
+      b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
+    }
+  });
+  root.querySelectorAll('[data-r="dots"]').forEach(function (box) {
+    var n = box.children.length, f = Math.round(p * n);
+    for (var i = 0; i < n; i++) box.children[i].classList.toggle('on', i < f);
+  });
+  root.querySelectorAll('[data-r="rbeads"]').forEach(function (box) {
+    var bs = box.querySelectorAll('.rb'), n = bs.length; if (!n) return;
+    var idx = g ? (c % g) : 0;
+    if (g && c > 0 && idx === 0) idx = g;
+    for (var i = 0; i < n; i++) bs[i].classList.toggle('on', i < idx);
+    if (typeof hit === 'number' && hit >= 0 && hit < n) {
+      var b = bs[hit]; b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
+    }
+  });
+  root.querySelectorAll('[data-r="rnum"]').forEach(function (n) { n.textContent = arNum(c); });
+  root.querySelectorAll('[data-r="rtarget"]').forEach(function (n) { n.textContent = g ? ('من ' + arNum(g)) : 'حر'; });
+  root.querySelectorAll('[data-r="rprog"]').forEach(function (n) { n.style.width = (p * 100).toFixed(1) + '%'; });
 }
 function tbAdd() {
   var d = tbCur(), g = tbTarget(d), c = tbCount(d.k) + 1;
   TB.counts[d.k] = c;
   tbSave();
   if (g && c === g) tbVib([0, 45, 70, 110]); else tbVib(12);
-  renderTasbih();
-  var n = el('tbNum');
+  tbRefresh(g ? ((c - 1) % g) : -1);
+  var slide = document.querySelector('#tbBody .tb-slide[data-st="' + TB.style + '"]');
+  var n = slide ? slide.querySelector('[data-r="num"]') : null;
   if (n) { n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop'); }
+  var n2 = slide ? slide.querySelector('[data-r="rnum"]') : null;
+  if (n2) { n2.classList.remove('pop'); void n2.offsetWidth; n2.classList.add('pop'); }
+}
+function tbArmOff() {
+  TB_ARM = 0;
+  document.querySelectorAll('#tbBody [data-tb="reset"]').forEach(function (b) { b.textContent = 'تصفير'; });
 }
 function tbResetAsk() {
-  var b = el('tbReset');
-  if (!b) return;
-  if (b.getAttribute('data-armed') === '1') {
+  if (TB_ARM) {
+    clearTimeout(TB_ARM);
     TB.counts[tbCur().k] = 0;
-    tbSave(); renderTasbih();
-    b.removeAttribute('data-armed');
-    b.textContent = 'تصفير';
+    tbSave(); tbArmOff(); tbRefresh();
     toast('اتصفّر العداد');
     return;
   }
-  b.setAttribute('data-armed', '1');
-  b.textContent = 'متأكد؟ اضغط تاني للتصفير';
-  setTimeout(function () {
-    if (b.getAttribute('data-armed') === '1') { b.removeAttribute('data-armed'); b.textContent = 'تصفير'; }
-  }, 4000);
+  document.querySelectorAll('#tbBody [data-tb="reset"]').forEach(function (b) { b.textContent = 'متأكد؟ اضغط تاني للتصفير'; });
+  TB_ARM = setTimeout(tbArmOff, 4000);
+}
+function tbCarIndex() {
+  var car = el('tbCar'); if (!car) return 0;
+  var w = car.clientWidth || 1;
+  var i = Math.round(Math.abs(car.scrollLeft) / w);
+  return Math.max(0, Math.min(TB_STYLES.length - 1, i));
+}
+function tbNavMark(i) {
+  var nav = el('tbNav'); if (!nav) return;
+  nav.querySelectorAll('.tb-nav-d').forEach(function (b, k) { b.classList.toggle('on', k === i); });
+}
+function tbPick(i) {
+  if (!TB_STYLES[i]) return;
+  TB.style = TB_STYLES[i][0]; tbSave(); tbNavMark(i);
+}
+function tbGoto(i) {
+  var car = el('tbCar'); if (!car) return;
+  if (!car.querySelectorAll('.tb-slide')[i]) return;
+  try { car.scrollTo({ left: -i * car.clientWidth, behavior: 'smooth' }); } catch (e) { car.scrollLeft = -i * car.clientWidth; }
+  tbPick(i);
+}
+function tbBindCar() {
+  var car = el('tbCar'); if (!car || car._tbBound) return;
+  car._tbBound = true;
+  var t = null;
+  car.addEventListener('scroll', function () {
+    clearTimeout(t);
+    t = setTimeout(function () { tbPick(tbCarIndex()); }, 160);
+  }, { passive: true });
+  if ('onscrollend' in car) car.addEventListener('scrollend', function () { tbPick(tbCarIndex()); });
+  ['touchend', 'touchcancel', 'pointerup', 'mouseup'].forEach(function (ev) {
+    car.addEventListener(ev, function () { setTimeout(function () { tbPick(tbCarIndex()); }, 260); }, { passive: true });
+  });
+}
+function tbClick(e) {
+  var t = e.target.closest ? e.target.closest('[data-tb]') : null;
+  if (t) {
+    if (t.getAttribute('data-tb') === 'tap') tbAdd(); else tbResetAsk();
+    return;
+  }
+  var jump = e.target.closest ? e.target.closest('[data-jump]') : null;
+  if (jump) { tbGoto(+jump.getAttribute('data-jump')); return; }
+  var bc = e.target.closest ? e.target.closest('[data-bc]') : null;
+  if (bc) { TB.bcolor = bc.getAttribute('data-bc'); tbSave(); tbFillSlides(); tbVib(8); return; }
+  var chip = e.target.closest ? e.target.closest('[data-i]') : null;
+  if (chip) { TB.sel = +chip.getAttribute('data-i'); tbSave(); tbFillSlides(); return; }
+  var goal = e.target.closest ? e.target.closest('[data-g]') : null;
+  if (goal) { TB.targets[tbCur().k] = +goal.getAttribute('data-g'); tbSave(); tbFillSlides(); tbVib(8); return; }
 }
 
+
 function extraInit() {
-  var tap = el('tbTap');
-  if (tap) tap.onclick = tbAdd;
-  var rs = el('tbReset');
-  if (rs) rs.onclick = tbResetAsk;
+  var tbBody = el('tbBody');
+  if (tbBody) tbBody.addEventListener('click', tbClick);
   var fv = el('btnFavNav');
   if (fv) fv.onclick = function () { go('fav'); closeDrawer(); };
   var sh = el('nameSheet');
   if (sh) sh.querySelectorAll('[data-nmclose]').forEach(function (x) { x.onclick = closeNameSheet; });
   renderNames();
-  renderTasbih();
+  tbFillSlides();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', extraInit);
 else extraInit();
