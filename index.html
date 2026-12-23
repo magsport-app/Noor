@@ -726,21 +726,6 @@ hr.sep{border:0;height:1px;background:var(--line-faint);margin:16px 0}
 .tb-swipe-hint{margin-top:10px;text-align:center;font-size:11.5px;color:var(--muted-2);letter-spacing:.2px}
 .tb-nav-d{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid rgba(232,184,75,.45);background:rgba(232,184,75,.26);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tb-nav-d.on{background:var(--gold);border-color:transparent;box-shadow:0 0 10px rgba(232,184,75,.5)}
-.tb-beads,.tb-dots{position:absolute;inset:0;pointer-events:none}
-.tb-bead{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:rgba(232,184,75,.10);border:1px solid rgba(232,184,75,.30);transform:rotate(var(--a)) translateY(-112px) rotate(calc(-1 * var(--a)));transition:background .15s ease,box-shadow .15s ease,border-color .15s ease}
-.tb-bead.on{background:linear-gradient(180deg,var(--gold-2),var(--gold));border-color:transparent;box-shadow:0 0 10px rgba(232,184,75,.55)}
-.tb-bead.hit{animation:tbhit .32s ease}
-@keyframes tbhit{0%{transform:rotate(var(--a)) translateY(-112px) rotate(calc(-1 * var(--a))) scale(1.65)}100%{transform:rotate(var(--a)) translateY(-112px) rotate(calc(-1 * var(--a))) scale(1)}}
-.tb-beads.s99 .tb-bead{width:7px;height:7px;margin:-3.5px 0 0 -3.5px}
-.tb-dot{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:rgba(232,184,75,.16);transform:rotate(var(--a)) translateY(-104px) rotate(calc(-1 * var(--a)));transition:background .15s ease}
-.tb-dot.on{background:var(--gold-2);box-shadow:0 0 8px rgba(232,184,75,.6)}
-.tb-track-thin{fill:none;stroke:rgba(232,184,75,.14);stroke-width:2.4}
-.tb-fill-thin{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;transition:stroke-dashoffset .18s ease}
-.tb-num-sm{font-size:46px}
-.tb-flat-num{font-family:var(--kufi);font-size:92px;font-weight:700;color:var(--gold-2);line-height:1.05;margin:8px 0 0;font-variant-numeric:tabular-nums;text-shadow:0 0 30px rgba(232,184,75,.35)}
-.tb-flat-num.pop{animation:tbpop .18s ease}
-.tb-flat-tap{width:min(100%,330px);min-height:104px;margin-top:14px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(232,184,75,.18),rgba(232,184,75,.04));color:var(--gold-2);font-family:var(--kufi);font-size:17px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.tb-flat-tap:active{transform:scale(.99)}
 .tb-goals-seg{gap:0;border:1px solid var(--line-soft);border-radius:999px;padding:3px;background:rgba(255,255,255,.02)}
 .tb-goals-seg .tb-goal{border:0;background:transparent;min-width:58px;border-radius:999px}
 .tb-goals-seg .tb-goal.on{background:linear-gradient(180deg,rgba(232,184,75,.22),rgba(232,184,75,.07))}
@@ -2522,7 +2507,7 @@ body.ty-open{overflow:hidden}
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v195</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v197</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
     <button class="about-tanzil" id="aboutTanzil" type="button" aria-haspopup="dialog" aria-controls="tanzilSheet" aria-expanded="false">نص القرآن: مشروع تنزيل — tanzil.net — رخصة CC BY 3.0</button>
   </div>
@@ -6160,7 +6145,7 @@ var TASBIH = [
   { k: 'istighfar', t: 'أستغفر الله',             g: 100 },
   { k: 'salah',     t: 'الصلاة على النبي ﷺ',      g: 100 }
 ];
-var TB_STYLES = [['ring', 'حلقة'], ['beads', 'حبات'], ['flat', 'عدّاد'], ['dots', 'نقاط'], ['real', 'حبات حقيقية']];
+var TB_STYLES = [['ring', 'حلقة'], ['real', 'حبات حقيقية']];
 var TB = load('noor_tasbih', { sel: 0, counts: {}, targets: {}, style: 'ring' });
 if (!TB.counts || typeof TB.counts !== 'object') TB.counts = {};
 if (!TB.targets || typeof TB.targets !== 'object') TB.targets = {};
@@ -6189,25 +6174,12 @@ function tbGoalsHtml(g, seg) {
       return '<button class="tb-goal' + (g === o[0] ? ' on' : '') + '" type="button" data-g="' + o[0] + '" aria-pressed="' + (g === o[0]) + '">' + o[1] + '</button>';
     }).join('') + '</div>';
 }
-function tbBeadsHtml(g) {
-  if (!g) return '';
-  var n = Math.min(g, 99), out = '';
-  for (var i = 0; i < n; i++) out += '<i class="tb-bead" style="--a:' + (i * 360 / n).toFixed(2) + 'deg"></i>';
-  return '<div class="tb-beads' + (n > 40 ? ' s99' : '') + '" data-r="beads">' + out + '</div>';
-}
-function tbDotsHtml() {
-  var n = 33, out = '';
-  for (var i = 0; i < n; i++) out += '<i class="tb-dot" style="--a:' + (i * 360 / n).toFixed(2) + 'deg"></i>';
-  return '<div class="tb-dots" data-r="dots">' + out + '</div>';
-}
 function tbStageHtml(st, g) {
-  var svg = st === 'dots'
-    ? '<svg class="tb-svg" viewBox="0 0 260 260" aria-hidden="true"><circle class="tb-track-thin" cx="130" cy="130" r="118"/><circle class="tb-fill-thin" data-r="fill" cx="130" cy="130" r="118" stroke-dasharray="' + TB_C.toFixed(1) + '" stroke-dashoffset="' + TB_C.toFixed(1) + '"/></svg>'
-    : '<svg class="tb-svg" viewBox="0 0 260 260" aria-hidden="true"><circle class="tb-track" cx="130" cy="130" r="118"/>' +
-      (st === 'ring' ? '<circle class="tb-fill" data-r="fill" cx="130" cy="130" r="118"/>' : '') + '</svg>';
+  /* v197: الحلقة بس — حبات ونقاط وعدّاد اتشالوا */
+  var svg = '<svg class="tb-svg" viewBox="0 0 260 260" aria-hidden="true"><circle class="tb-track" cx="130" cy="130" r="118"/>' +
+    '<circle class="tb-fill" data-r="fill" cx="130" cy="130" r="118"/></svg>';
   return '<button class="tb-ring" data-tb="tap" type="button" aria-label="اضغط للعد">' + svg +
-    (st === 'beads' ? tbBeadsHtml(g) : '') + (st === 'dots' ? tbDotsHtml() : '') +
-    '<span class="tb-num' + (st === 'dots' ? ' tb-num-sm' : '') + '" data-r="num">٠</span>' +
+    '<span class="tb-num" data-r="num">٠</span>' +
     '<span class="tb-hint" data-r="hint">اضغط للبدء</span></button>';
 }
 var TB_COLORS = [['green', 'أخضر'], ['amber', 'عنبري'], ['black', 'أسود'], ['pearl', 'لؤلؤي']];
@@ -6240,19 +6212,14 @@ function tbRealHtml(d, g) {
     '<div class="tb-reset-row"><button class="btn ghost tb-reset-sm" data-tb="reset" type="button">تصفير</button></div></div>';
 }
 function tbSlideHtml(st, d, g) {
-  /* v194: الأذكار فوق، العدّاد تحت في متناول الإبهام، والتصفير آخر حاجة */
+  /* v197: شكلين بس، والتصفير صغير على الشمال في الاتنين */
   var head = '<div class="tb-dhikr" data-r="dhikr">' + esc(d.t) + '</div>';
   var chips = '<div class="tb-chips">' + tbChipsHtml() + '</div>';
   var left = '<div class="tb-left" data-r="left"></div>';
   var spacer = '<div class="tb-spacer"></div>';
-  var reset = '<button class="btn ghost tb-reset" data-tb="reset" type="button">تصفير</button>';
+  var reset = '<div class="tb-reset-row"><button class="btn ghost tb-reset-sm" data-tb="reset" type="button">تصفير</button></div>';
   if (st === 'real') return tbRealHtml(d, g);
-  if (st === 'flat') {
-    return '<div class="tb-slide" data-st="flat">' + chips + head + tbGoalsHtml(g, false) + left + spacer +
-      '<div class="tb-flat-num" data-r="num">٠</div>' +
-      '<button class="tb-flat-tap" data-tb="tap" type="button">اضغط للعد</button>' + reset + '</div>';
-  }
-  return '<div class="tb-slide" data-st="' + st + '">' + chips + head + tbGoalsHtml(g, st === 'dots') + left + spacer +
+  return '<div class="tb-slide" data-st="' + st + '">' + chips + head + tbGoalsHtml(g, false) + left + spacer +
     tbStageHtml(st, g) + reset + '</div>';
 }
 function tbFillSlides() {
@@ -6289,20 +6256,6 @@ function tbRefresh(hit) {
   root.querySelectorAll('[data-r="fill"]').forEach(function (f) {
     f.style.strokeDasharray = TB_C.toFixed(1);
     f.style.strokeDashoffset = (TB_C * (1 - p)).toFixed(1);
-  });
-  root.querySelectorAll('[data-r="beads"]').forEach(function (box) {
-    var n = box.children.length; if (!n) return;
-    var idx = g ? (c % g) : 0;
-    if (g && c > 0 && idx === 0) idx = g;
-    for (var i = 0; i < n; i++) box.children[i].classList.toggle('on', i < idx);
-    if (typeof hit === 'number' && hit >= 0 && hit < n) {
-      var b = box.children[hit];
-      b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
-    }
-  });
-  root.querySelectorAll('[data-r="dots"]').forEach(function (box) {
-    var n = box.children.length, f = Math.round(p * n);
-    for (var i = 0; i < n; i++) box.children[i].classList.toggle('on', i < f);
   });
   root.querySelectorAll('[data-r="rbeads"]').forEach(function (box) {
     var bs = box.querySelectorAll('.rb'), n = bs.length; if (!n) return;
