@@ -786,7 +786,9 @@ hr.sep{border:0;height:1px;background:var(--line-faint);margin:16px 0}
 .tb-real.c-amber{--bc-1:#e2a63a;--bc-2:#6d4410;--bc-glow:rgba(240,180,70,.55)}
 .tb-real.c-black{--bc-1:#3b3b42;--bc-2:#0a0a0c;--bc-glow:rgba(150,150,170,.40)}
 .tb-real.c-pearl{--bc-1:#f4eee2;--bc-2:#b9ab95;--bc-glow:rgba(255,246,225,.50)}
-.rb-colors{display:flex;gap:16px;justify-content:center;align-items:flex-start;margin:2px 0 0}
+/* v199: اختيار لون الخرز على الشمال، تحت بعضه */
+.tb-slide[data-st="real"]{position:relative}
+.rb-colors{position:absolute;left:9px;bottom:100px;display:flex;flex-direction:column;align-items:center;gap:9px;margin:0;z-index:5}
 .rb-col{display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rb-sw{width:27px;height:27px;border-radius:50%;border:1px solid rgba(232,184,75,.35);box-shadow:inset -2px -3px 6px rgba(0,0,0,.55),0 0 8px rgba(0,0,0,.4)}
 .rb-col.on .rb-sw{outline:2px solid var(--gold);outline-offset:2px}
@@ -2507,7 +2509,7 @@ body.ty-open{overflow:hidden}
     <div class="ab-brand"><b>ISLAMIC</b><span>تذكروا صغيري بدعوة</span></div>
     <p class="ab-p">تطبيق لمواقيت الصلاة والقبلة والأذكار والمصحف والرقية الشرعية، ويعمل بدون إنترنت بعد أول فتح.</p>
     <p class="ab-dua">صدقة جارية عني وعن والدى ووالدتي وزوجتي وابنتي العزيزه إيلاف واتمني من الله ان يحفظهم ويبارك فيهم ويجعل نصيبهم الجنة</p>
-    <div class="ab-row"><span>الإصدار</span><b id="abVer">v197</b></div>
+    <div class="ab-row"><span>الإصدار</span><b id="abVer">v199</b></div>
     <div class="ab-foot">Mohamed Elbishbeshy</div>
     <button class="about-tanzil" id="aboutTanzil" type="button" aria-haspopup="dialog" aria-controls="tanzilSheet" aria-expanded="false">نص القرآن: مشروع تنزيل — tanzil.net — رخصة CC BY 3.0</button>
   </div>
